@@ -20,7 +20,7 @@ import TABLE from './play.strings.js';
 /** @typedef {import('../types').Verdict} Verdict */
 /** @typedef {import('./play-sheet.js').SheetView} SheetView */
 
-const TIMER_MS = 40000;
+const TIMER_MS = 30000;
 const GRACE_MS = 6000;
 const TICK_FROM = 5;
 const REST_KEY = 'blackswan.rest';
@@ -365,6 +365,12 @@ export default async function mountPlay(root, ctx) {
     if (!ctx.settings.get().timer) { dry.classList.add('is-static'); return null; }
     let started = false, stopped = false, elapsed = 0, last = 0, ticked = TICK_FROM + 1;
     const html = document.documentElement;
+    // the seconds left, in mono at the dry end of the line
+    const clock = document.createElement('span');
+    clock.className = 'play-clock';
+    clock.setAttribute('aria-hidden', 'true');
+    clock.textContent = `${TIMER_MS / 1000} s`;
+    dry.append(clock);
     const graceId = window.setTimeout(() => start(), GRACE_MS);
     let loop = 0;
     function start() {
@@ -382,6 +388,8 @@ export default async function mountPlay(root, ctx) {
       const p = Math.min(1, elapsed / TIMER_MS);
       dry.style.setProperty('--dry', p.toFixed(4));
       const left = Math.ceil((TIMER_MS - elapsed) / 1000);
+      clock.textContent = `${Math.max(0, left)} s`;
+      if (left <= 10) clock.classList.add('is-late');
       if (left <= TICK_FROM && left >= 1 && left < ticked) {
         ticked = left;
         ctx.audio.play('tick');
@@ -397,7 +405,7 @@ export default async function mountPlay(root, ctx) {
       if (freeze) dry.classList.add('is-frozen');
     }
     const unsub = ctx.settings.subscribe((s) => {
-      if (!s.timer && !stopped) { stop(false); dry.style.setProperty('--dry', '0'); dry.classList.remove('is-drying'); dry.classList.add('is-static'); }
+      if (!s.timer && !stopped) { stop(false); clock.remove(); dry.style.setProperty('--dry', '0'); dry.classList.remove('is-drying'); dry.classList.add('is-static'); }
     });
     offs.push(unsub);
     return { kick: start, stop };

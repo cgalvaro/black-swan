@@ -36,7 +36,7 @@ A new day starts at 00:00 Europe/Madrid. Puzzle No. 1 was 2026-07-10. EN and ES 
 
 1. **Arrive** (0.9 s pan). The prompt fades up and a dry-brush rule sweeps under it. The answer field is focused.
 2. **Compose.** The player reads, thinks and types. One answer, 1 to 40 characters, up to 5 words.
-3. **The drying line** (soft timer, on by default, can be turned off). A brushed line under the field holds 40 seconds of ink. It starts drying on the first keystroke, or 6 seconds after the prompt appears, whichever comes first. It fades from black to pale, left to right. In the last 5 seconds a soft wooden tick sounds once a second. Nothing turns red, nothing shakes.
+3. **The drying line** (soft timer, on by default, can be turned off). A brushed line under the field holds 30 seconds of ink, with the seconds left shown as a number under it. It starts drying on the first keystroke, or 6 seconds after the prompt appears, whichever comes first. It fades from black to pale, left to right. In the last 5 seconds a soft wooden tick sounds once a second. Nothing turns red, nothing shakes.
 4. **Seal** (optional). `Tab` cycles a call: none, White, Pale, Grey, Dusk, Black. See 3.4.
 5. **Release.** `Enter`. The judge answers at once:
    - **Rejected** (empty, gibberish, echoes the prompt, or on the prompt's reject list): a dry one-line note appears under the field, the text stays selected, the line keeps drying. It costs nothing. Try again.

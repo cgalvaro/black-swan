@@ -40,7 +40,7 @@ export const STRINGS = {
     'how.seal.example': 'Called Grey, landed Grey: 122 m becomes 153 m.',
 
     'how.dry.h': 'The drying line',
-    'how.dry.p': 'Under the field, forty seconds of ink. It starts drying on your first key, or six seconds after the prompt lands. In the last five, a wooden tick. When it dries, an acceptable answer is released for you; an empty field is off the lake, 0 m.',
+    'how.dry.p': 'Under the field, thirty seconds of ink. It starts drying on your first key, or six seconds after the prompt lands. In the last five, a wooden tick. When it dries, an acceptable answer is released for you; an empty field is off the lake, 0 m.',
     'how.dry.off': 'It can be turned off in Settings. Then each sheet waits.',
 
     'how.trap.h': 'Too clever',
@@ -95,7 +95,7 @@ export const STRINGS = {
     'set.theme.d': 'Night darkens the desk. Paper stays paper.',
     'set.motion.d': 'Auto follows your system. Reduced keeps every result and drops the movement.',
     'set.sound.d': 'Brush, drop and tide, made in the browser. M switches it anywhere.',
-    'set.timer.d': 'Forty seconds of ink per sheet. Off, each sheet waits for you.',
+    'set.timer.d': 'Thirty seconds of ink per sheet. Off, each sheet waits for you.',
     'set.seal.h': 'Seal colour',
     'set.seal.d': 'Vermilion, or ink for a quieter page.',
     'set.erase': 'Erase my scroll',
@@ -144,7 +144,7 @@ export const STRINGS = {
     'how.seal.example': 'Apuestas Gris y cae en Gris: 122 m pasan a 153 m.',
 
     'how.dry.h': 'La línea que se seca',
-    'how.dry.p': 'Bajo el campo, cuarenta segundos de tinta. Empieza a secarse con tu primera tecla, o seis segundos después de que aparezca la pregunta. En los últimos cinco suena un tic de madera. Si se seca, una respuesta válida se suelta sola; un campo vacío queda fuera del lago, 0 m.',
+    'how.dry.p': 'Bajo el campo, treinta segundos de tinta. Empieza a secarse con tu primera tecla, o seis segundos después de que aparezca la pregunta. En los últimos cinco suena un tic de madera. Si se seca, una respuesta válida se suelta sola; un campo vacío queda fuera del lago, 0 m.',
     'how.dry.off': 'Puedes apagarla en Ajustes. Entonces cada hoja te espera.',
 
     'how.trap.h': 'Demasiado listo',
@@ -197,7 +197,7 @@ export const STRINGS = {
     'set.theme.d': 'De noche se oscurece la mesa. El papel sigue siendo papel.',
     'set.motion.d': 'Auto sigue a tu sistema. Reducido conserva cada resultado y quita el movimiento.',
     'set.sound.d': 'Pincel, gota y marea, hechos en el navegador. La M lo cambia en cualquier momento.',
-    'set.timer.d': 'Cuarenta segundos de tinta por hoja. Si la apagas, cada hoja te espera.',
+    'set.timer.d': 'Treinta segundos de tinta por hoja. Si la apagas, cada hoja te espera.',
     'set.seal.h': 'Color del sello',
     'set.seal.d': 'Bermellón, o tinta para una página más callada.',
     'set.erase': 'Borrar mi pergamino',

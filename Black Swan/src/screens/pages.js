@@ -162,7 +162,7 @@ function how(root, ctx) {
     h('figure', { class: 'pg-fig' }, h('div', { class: 'pg-fig-art' }, pressed.el), h('figcaption', null, t('how.seal.pressed'))));
 
   // ── the drying line ──
-  const dry = h('div', { class: 'pg-dry', 'aria-hidden': 'true' }, h('div', { class: 'pg-dry-rule' }, brushRule({ weight: 'bold', seed: 11 })), h('span', { class: 'pg-dry-s' }, '40 s'));
+  const dry = h('div', { class: 'pg-dry', 'aria-hidden': 'true' }, h('div', { class: 'pg-dry-rule' }, brushRule({ weight: 'bold', seed: 11 })), h('span', { class: 'pg-dry-s' }, '30 s'));
 
   // ── too clever and the gem ──
   const gemSwan = createSwan({ variant: 'mini', tone: 4 }); swans.push(gemSwan);

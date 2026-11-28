@@ -71,12 +71,25 @@
 .play-a .ui-field { gap: 2px; }
 .play-a .ui-field-count { bottom: auto; top: calc(100% + 6px); }
 
-/* the drying line: ink lifts from the left as the 40 seconds pass, black to pale, nothing turns red */
+/* the drying line: ink lifts from the left as the 30 seconds pass, black to pale, nothing turns red */
 .play-dry { transition: opacity var(--t-short) var(--ease-ink); }
 .ui-field-rule.is-drying .play-dry {
-  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .2) calc(var(--dry, 0) * 116% - 16%), #000 calc(var(--dry, 0) * 116%));
-  mask-image: linear-gradient(90deg, rgb(0 0 0 / .2) calc(var(--dry, 0) * 116% - 16%), #000 calc(var(--dry, 0) * 116%));
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / .09) calc(var(--dry, 0) * 105% - 5%), #000 calc(var(--dry, 0) * 105%));
 }
+.ui-field-rule.is-drying .play-dry {
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .09) calc(var(--dry, 0) * 105% - 5%), #000 calc(var(--dry, 0) * 105%));
+}
+/* the seconds left, under the dry end of the line */
+.ui-field-rule { position: relative; }
+.play-clock {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  font: var(--type-mono); font-size: 18px; font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+  transition: color var(--t-short) var(--ease-ink);
+}
+.play-clock.is-late { color: var(--fg); font-weight: 500; }
+.ui-field-rule.is-frozen .play-clock, .ui-field-rule.is-static .play-clock { display: none; }
+.play-a .ui-field-count { right: 56px; }
 .ui-field-rule.is-static .play-dry { opacity: .9; }
 
 /* the rejected answer: one dry strike under the words */

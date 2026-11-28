@@ -194,7 +194,7 @@ All components use tokens, have a visible focus ring (2 px `--fg`, offset 3 px) 
 | **Pill** | Radius 999, 1 px `--line`, 13.5 px, a 7 px ink dot. Puzzle number and date. |
 | **Chip** | Radius 999, 12.5 px 600, 1 px `--line-2`. The prompt's theme. |
 | **Answer field** | No box. The text sits on a brushed rule (the drying line). Inter Tight 550, 26 to 36 px. The caret is a 3 px ink bar with a slow blink (1.2 s). Placeholder in `--faint`. A character count in mono appears only past 30. |
-| **Drying line** | A `bold` brush rule under the field. Its ink fades from `--tone-4` to `--tone-1` left to right over 40 s. With the timer off it is a static rule. |
+| **Drying line** | A `bold` brush rule under the field. Its ink fades from `--tone-4` to `--tone-1` left to right over 30 s, with the seconds left in mono under its right end. With the timer off it is a static rule. |
 | **Seal picker** | Under the field: five tone dots (clear to black) with the tier name in mono under the selected one, and the seals left. `Tab` cycles. The selected dot gets a square outline like an uninked seal. Disabled look when no seals are left. |
 | **Seal blanks** | Three 14 px squares in the frame. Unused: 1 px outline. Hit: filled vermilion. Missed: outline with one diagonal dry stroke. |
 | **Verdict** | Verdict line, sub-line in `--muted`, metres in `--type-mono-lg` aligned right on the same baseline. |
