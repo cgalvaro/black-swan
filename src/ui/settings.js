@@ -21,16 +21,10 @@ export function queryLang() {
   return v === 'en' || v === 'es' ? v : null;
 }
 
-/** @returns {Lang} */
-function browserLang() {
-  const list = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
-  for (const l of list) { const p = String(l).toLowerCase(); if (p.startsWith('es')) return 'es'; if (p.startsWith('en')) return 'en'; }
-  return 'en';
-}
-
 /** @returns {Settings} */
 export function defaults() {
-  return { lang: queryLang() || browserLang(), theme: 'paper', motion: 'auto', sound: true, timer: true, monoSeal: false };
+  // English unless ?lang=es or the player picks Spanish in Settings; the browser language is not used
+  return { lang: queryLang() || 'en', theme: 'paper', motion: 'auto', sound: true, timer: true, monoSeal: false };
 }
 
 /** @param {any} raw @returns {Settings} */

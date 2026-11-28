@@ -16,8 +16,7 @@
     var h = location.hash, q = h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : '';
     var params = new URLSearchParams(location.search), hp = new URLSearchParams(q);
     var ql = hp.get('lang') || params.get('lang');
-    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
-    r.lang = ql === 'en' || ql === 'es' ? ql : s.lang === 'en' || s.lang === 'es' ? s.lang : nav.indexOf('es') === 0 ? 'es' : 'en';
+    r.lang = ql === 'en' || ql === 'es' ? ql : s.lang === 'en' || s.lang === 'es' ? s.lang : 'en';
     r.setAttribute('data-theme', s.theme === 'night' ? 'night' : 'paper');
     var reduce = s.motion === 'reduced' || (s.motion !== 'full' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     r.setAttribute('data-motion', reduce ? 'reduced' : 'full');
