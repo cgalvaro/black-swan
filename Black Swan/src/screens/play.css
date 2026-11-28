@@ -1,0 +1,233 @@
+﻿/* #/play: seven sheets on one handscroll. Left five columns: the question above the water, the answer
+   below it. Right seven columns: the stage (verdict, the swan on the water, the flock below).
+   One water line runs across the whole sheet at --water, the same height as on Today. */
+
+.play { container-type: size; }
+.play-track { position: absolute; inset: 0; overflow: hidden; }
+
+.play-sheet {
+  --water: 62cqh;
+  --gut: 24px;
+  --pad: max(var(--margin), calc((100cqw - var(--content)) / 2));
+  --col: calc((100cqw - 2 * var(--pad) - 11 * var(--gut)) / 12);
+  --left-w: calc(5 * var(--col) + 4 * var(--gut));
+  --stage-x: calc(var(--pad) + 5 * var(--col) + 5 * var(--gut));
+  --stage-w: calc(100cqw - var(--stage-x) - var(--pad));
+  --verdict-room: clamp(150px, 25cqh, 214px);
+  /* the stage swan: the column's width, never so tall it reaches into the verdict */
+  --sw: min(var(--stage-w), 820px, calc((var(--water) - var(--verdict-room)) / .399 + 92px));
+  --below: clamp(16px, 3cqh, 28px);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: background-color var(--t-medium) var(--ease-ink);
+}
+
+/* ── the water line ── */
+.play-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--water) - 6px);
+  height: 12px;
+  z-index: 0;
+}
+
+/* ═════════════ left: the question ═════════════ */
+.play-left {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  width: var(--left-w);
+  top: clamp(18px, 3.4cqh, 34px);
+  bottom: calc(100cqh - var(--water) + clamp(26px, 5cqh, 48px));
+}
+.play-q { display: flex; flex-direction: column; height: 100%; }
+.play-progress .ui-progress { gap: 8px; }
+.play-progress .ui-progress-slot { width: 40px; }
+.play-progress .ink-swan--mini { --ink-mini: 40px; display: block; }
+.play-q-body { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2.2cqh, 20px); }
+.play-prompt {
+  font: var(--type-prompt);
+  font-size: clamp(30px, min(3.3vw, 6.4cqh), 50px);
+  letter-spacing: var(--track-prompt);
+  color: var(--fg);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.play-prompt-rule { width: min(220px, 46%); height: 8px; margin-top: -2px; }
+.play-sheet.is-hidden-q .play-q-body { opacity: 0; }
+
+/* ═════════════ left, under the water: the answer ═════════════ */
+.play-a {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  width: var(--left-w);
+  top: calc(var(--water) + var(--below) - 6px);
+}
+.play-a-grid { position: absolute; inset: -40px -80px -48px -48px; --grid-x: 30%; --grid-y: 34%; --grid-rx: 60%; --grid-ry: 60%; z-index: -1; }
+.play-a .ui-field-input { min-height: 52px; }
+.play-a .ui-field { gap: 2px; }
+.play-a .ui-field-count { bottom: auto; top: calc(100% + 6px); }
+
+/* the drying line: ink lifts from the left as the 40 seconds pass, black to pale, nothing turns red */
+.play-dry { transition: opacity var(--t-short) var(--ease-ink); }
+.ui-field-rule.is-drying .play-dry {
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .2) calc(var(--dry, 0) * 116% - 16%), #000 calc(var(--dry, 0) * 116%));
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / .2) calc(var(--dry, 0) * 116% - 16%), #000 calc(var(--dry, 0) * 116%));
+}
+.ui-field-rule.is-static .play-dry { opacity: .9; }
+
+/* the rejected answer: one dry strike under the words */
+.play-strike { position: absolute; left: -2px; bottom: 6px; height: 12px; pointer-events: none; }
+/* a rejected answer stays selected in pale ink, so the strike reads through it */
+.play-a .ui-field-input::selection { background: var(--tone-1); color: var(--fg); }
+.play-strike:empty { display: none; }
+
+.play-hint { margin-top: clamp(8px, 1.6cqh, 14px); min-height: 22px; }
+.play-hint-text { font: var(--type-small); color: var(--muted); }
+.play-hint.is-quiet { visibility: hidden; }
+.play-reason { font-size: 14.5px; animation: play-in var(--t-short) var(--ease-ink) both; }
+
+.play-controls { display: flex; align-items: flex-start; gap: var(--s-6); margin-top: clamp(8px, 1.8cqh, 18px); }
+.play-controls.is-next { margin-top: clamp(12px, 2.4cqh, 24px); }
+.play-sealhint { max-width: 26ch; padding-top: 2px; font: var(--type-small); color: var(--fg-2); animation: play-in var(--t-medium) var(--ease-ink) var(--t-long) both; }
+
+/* ═════════════ right: the stage ═════════════ */
+.play-stage {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--stage-x) - var(--gut));
+  right: 0;
+  background-color: transparent;
+  transition: background-color var(--t-medium) var(--ease-ink);
+}
+.play-stage.scope-black, .play-sheet.scope-black { background-color: var(--sheet); }
+.play-sheet.is-instant, .play-sheet.is-instant .play-stage { transition: none; }
+.play-stage-inner { position: absolute; inset: 0; z-index: 1; }
+.play-stage-water { position: absolute; left: 0; right: 0; top: calc(var(--water) - 6px); height: 12px; opacity: 0; z-index: 1; }
+.play-stage.is-flooded .play-stage-water { opacity: 1; transition: opacity var(--t-medium) var(--ease-ink); }
+.play-sheet.is-flooded .play-stage-water { opacity: 0; }
+/* the tide passed every mark before the flood: they stay lit on the black */
+.is-flooded .ink-gauge-mark { color: var(--fg); }
+.is-flooded .ink-gauge-mark i { transform: scaleX(1.5); }
+
+.play-swan {
+  position: absolute;
+  right: var(--pad);
+  width: var(--sw);
+  top: calc(var(--water) - .39896 * (var(--sw) - 92px));
+  color: var(--fg);
+}
+
+/* the verdict: empty before release */
+.play-verdict {
+  position: absolute;
+  left: var(--gut);
+  right: var(--pad);
+  top: clamp(20px, 4cqh, 40px);
+  visibility: hidden;
+}
+.play-verdict.is-on { visibility: visible; }
+.play-tier {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 18px;
+  margin-bottom: clamp(6px, 1.4cqh, 12px);
+  font: var(--type-mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.play-tier-note { color: var(--muted); }
+.play-tier-note::before { content: "· "; }
+.play-verdict-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); }
+.play-line-wrap { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
+.play-line {
+  font: var(--type-verdict);
+  font-size: clamp(40px, min(4.4vw, 8.6cqh), 76px);
+  letter-spacing: var(--track-verdict);
+  line-height: .98;
+  color: var(--fg);
+  text-wrap: balance;
+  padding-bottom: .04em;
+}
+.play-seal { flex: none; align-self: center; }
+.play-seal:empty { display: none; }
+.play-metres {
+  flex: none;
+  padding-bottom: .3em;
+  font: var(--type-mono-lg);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.play-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--s-5);
+  margin-top: clamp(8px, 1.6cqh, 14px);
+}
+.play-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--s-4);
+  font: 400 15px/1.45 var(--font-sans);
+  color: var(--muted);
+}
+.play-count { font: var(--type-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.play-sealline { font: var(--type-small); color: var(--fg-2); }
+.play-sealline:empty { display: none; }
+
+/* under the water: the flock and the note */
+.play-under {
+  position: absolute;
+  left: var(--gut);
+  right: var(--pad);
+  top: calc(var(--water) + var(--below) + 4px);
+}
+.play-dist .ui-dist { gap: clamp(4px, .9cqh, 9px); }
+.play-dist .ui-dist-row { grid-template-columns: 16px minmax(0, 11em) minmax(0, 1fr) 4.4em; font-size: 14px; }
+.play-dist .ui-dist-bar { display: block; }
+.play-dist .ink-bar { height: clamp(14px, 2.2cqh, 18px); }
+.play-notes { display: grid; gap: 6px; margin-top: clamp(10px, 2cqh, 18px); }
+.play-notes:empty { display: none; }
+.play-note { font-size: 14.5px; max-width: 62ch; }
+.play-gem { display: flex; align-items: center; gap: var(--s-3); font: 600 14.5px/1.4 var(--font-sans); color: var(--fg); }
+.play-gem-mark { width: 30px; height: auto; color: var(--fg); }
+
+/* ── error ── */
+.play-error { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: var(--s-4); padding: var(--margin); }
+.play-error-title { font: var(--type-verdict); letter-spacing: var(--track-verdict); }
+.play-error-body { font: var(--type-lead); color: var(--muted); max-width: 36ch; margin-bottom: var(--s-4); }
+
+@keyframes play-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── short sheets (1024 x 640 and the like) ── */
+@container (max-height: 600px) {
+  .play-sheet { --water: 58cqh; --verdict-room: 142px; }
+  .play-hint { min-height: 20px; }
+  .play-sealhint { display: none; }
+  .play-pick-compact .ui-pick-label { display: none; }
+}
+
+/* ── narrow screens: stack and stay usable ── */
+@media (max-width: 1023.98px) {
+  .play { container-type: normal; }
+  .play-track { position: relative; inset: auto; }
+  .play-sheet { position: relative; inset: auto; display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-5) var(--margin) var(--s-8); --sw: 100%; }
+  .play-water, .play-stage-water, .play-a-grid { display: none; }
+  .play-stage, .play-stage-inner, .play-left, .play-a, .play-verdict, .play-swan, .play-under {
+    position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; width: auto;
+  }
+  .play-stage-inner { display: flex; flex-direction: column; gap: var(--s-5); }
+  .play-left { order: -2; }
+  .play-a { order: -1; }
+  .play-q-body { margin-top: var(--s-5); }
+}

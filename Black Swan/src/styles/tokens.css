@@ -1,0 +1,162 @@
+/* Black Swan design tokens. One brush, five inks.
+   Source of truth for colour, type, space, shape and motion. See docs/DESIGN_SYSTEM.md.
+   Rules: never hard-code a colour, radius, duration or easing in component CSS; use a token.
+   Scopes: .scope-paper is always a sheet of paper (dark ink on light). .scope-black is always
+   a black band (light ink on black). :root[data-mode="white"] is White Swan Sunday: everything inverts. */
+
+:root {
+  color-scheme: light;
+
+  /* ── paper ── */
+  --bg: #FAFAFA;            /* the desk the sheet lies on */
+  --surface: #FFFFFF;       /* cards */
+  --sheet: #FFFFFF;         /* paper that ink is painted on */
+  --sunk: #F4F4F6;
+  --line: #E8E8EC;          /* hairlines, card borders */
+  --line-2: #D9D9DF;
+  --grid: rgba(17, 18, 22, .05);  /* the practice grid */
+
+  /* ── text ── */
+  --fg: #0B0B0C;
+  --fg-2: #3A3B43;
+  --muted: #6C6D78;         /* 5.0:1 on white */
+  --faint: #9A9BA5;         /* decorative only, never body text */
+
+  /* ── ink: what the brush paints with ── */
+  --stroke: #0B0B0C;        /* the brush line */
+  --black: #060607;         /* full-bleed black, the reward */
+  --tone-0: transparent;    /* clear */
+  --tone-1: #D3D3D9;        /* pale */
+  --tone-2: #9A9BA5;        /* grey */
+  --tone-3: #494A53;        /* dusk */
+  --tone-4: #0B0B0C;        /* black */
+  /* wash opacities for the same tones when painted as translucent ink over paper grain */
+  --wash-1: .16;
+  --wash-2: .38;
+  --wash-3: .68;
+  --wash-4: 1;
+  --eye-on-ink: #FFFFFF;    /* the eye once the head is under ink */
+
+  /* ── the one seal: the only hue in the product ── */
+  --seal: #C8381F;
+  --seal-deep: #A52A16;
+  --seal-paper: #FFF7F2;    /* the reversed-out mark inside the seal */
+
+  /* ── on black ── */
+  --on-black: #F4F4F6;
+  --on-black-2: #9A9AA3;
+  --on-black-line: rgba(255, 255, 255, .14);
+
+  /* ── elevation ── */
+  --shadow-1: 0 1px 2px rgba(16, 17, 22, .04);
+  --shadow-2: 0 1px 2px rgba(16, 17, 22, .04), 0 10px 30px -16px rgba(16, 17, 22, .22);
+  --shadow-3: 0 2px 4px rgba(16, 17, 22, .05), 0 40px 80px -40px rgba(16, 17, 22, .35);
+
+  /* ── type ── */
+  --font-display: "Inter Tight", Inter, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --type-colossal: 700 clamp(120px, 17vw, 264px)/.86 var(--font-display);  /* day metres */
+  --type-hero: 700 clamp(64px, 8.4vw, 128px)/.94 var(--font-display);
+  --type-verdict: 700 clamp(52px, 6vw, 92px)/.96 var(--font-display);
+  --type-prompt: 650 clamp(32px, 3.3vw, 50px)/1.07 var(--font-display);
+  --type-answer: 550 clamp(26px, 2.5vw, 36px)/1.2 var(--font-display);
+  --type-title: 650 28px/1.15 var(--font-display);
+  --type-lead: 400 19px/1.5 var(--font-sans);
+  --type-body: 400 16px/1.6 var(--font-sans);
+  --type-ui: 600 15px/1 var(--font-sans);
+  --type-small: 400 13.5px/1.5 var(--font-sans);
+  --type-mono: 400 13px/1.4 var(--font-mono);
+  --type-mono-lg: 500 clamp(22px, 2.2vw, 32px)/1 var(--font-mono);
+  --type-colophon: 400 11.5px/1 var(--font-mono);
+
+  --track-colossal: -.065em;
+  --track-hero: -.055em;
+  --track-verdict: -.05em;
+  --track-prompt: -.04em;
+  --track-title: -.03em;
+  --track-body: -.006em;
+  --track-colophon: .08em;
+
+  /* ── space (4 px base) ── */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --margin: clamp(32px, 5vw, 80px);   /* sheet margin */
+  --content: 1320px;                  /* max content width */
+  --frame-top: 64px;                  /* top bar height */
+  --frame-bottom: 72px;               /* key bar + lake strip */
+
+  /* ── shape ── */
+  --r-kbd: 6px;
+  --r-control: 12px;
+  --r-card: 18px;
+  --r-pill: 999px;
+  --control-h: 46px;
+  --hairline: 1px;
+
+  /* ── motion ── */
+  --ease-ink: cubic-bezier(.3, .7, .1, 1);       /* settle, like ink into paper */
+  --ease-brush: cubic-bezier(.55, .05, .25, 1);  /* a stroke: slow start, committed end */
+  --ease-scroll: cubic-bezier(.7, 0, .2, 1);     /* the handscroll being pulled */
+  --t-micro: 160ms;
+  --t-short: 280ms;
+  --t-medium: 520ms;
+  --t-long: 900ms;       /* handscroll pan */
+  --t-tide: 2600ms;      /* the reveal tide, the suspense beat */
+  --t-draw: 3400ms;      /* the hero stroke */
+  --t-draw-short: 1200ms;
+
+  /* ── layers ── */
+  --z-sheet: 1; --z-frame: 10; --z-fx: 20; --z-menu: 30; --z-veil: 40; --z-toast: 50;
+}
+
+/* Night: the desk goes dark. Paper stays paper, black bands stay black. */
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0B0C0F;
+  --surface: #15161B;
+  --sunk: #1B1C22;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .16);
+  --grid: rgba(255, 255, 255, .04);
+  --fg: #F3F3F6;
+  --fg-2: #C9C9D3;
+  --muted: #9696A3;
+  --faint: #6F6F7C;
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -16px rgba(0, 0, 0, .6);
+}
+
+/* A sheet of paper, whatever the theme. */
+.scope-paper {
+  --bg: #FFFFFF; --surface: #FFFFFF; --sheet: #FFFFFF; --sunk: #F4F4F6;
+  --line: #E8E8EC; --line-2: #D9D9DF; --grid: rgba(17, 18, 22, .05);
+  --fg: #0B0B0C; --fg-2: #3A3B43; --muted: #6C6D78; --faint: #9A9BA5;
+  --stroke: #0B0B0C;
+  --tone-1: #D3D3D9; --tone-2: #9A9BA5; --tone-3: #494A53; --tone-4: #0B0B0C;
+  --eye-on-ink: #FFFFFF;
+  background: var(--sheet); color: var(--fg);
+}
+
+/* A black band: white ink on black. Also the Only one card. */
+.scope-black,
+:root[data-mode="white"],
+:root[data-mode="white"] .scope-paper {
+  --bg: #060607; --surface: #0E0E10; --sheet: #060607; --sunk: #15161B;
+  --line: rgba(255, 255, 255, .14); --line-2: rgba(255, 255, 255, .24); --grid: rgba(255, 255, 255, .05);
+  --fg: #F4F4F6; --fg-2: #C9C9D3; --muted: #9A9AA3; --faint: #6F6F7C;
+  --stroke: #F4F4F6;
+  --tone-1: #2C2D34; --tone-2: #696A75; --tone-3: #B6B7C1; --tone-4: #F4F4F6;
+  --eye-on-ink: #060607;
+  --shadow-2: none;
+}
+.scope-black, :root[data-mode="white"] .scope-paper { background: var(--sheet); color: var(--fg); }
+
+/* Owner switch: a monochrome seal. */
+:root[data-seal="mono"] { --seal: var(--stroke); --seal-deep: var(--stroke); --seal-paper: var(--sheet); }
+
+/* Reduced motion collapses every duration. JS must also check ctx.reducedMotion(). */
+:root[data-motion="reduced"] {
+  --t-micro: 0ms; --t-short: 0ms; --t-medium: 120ms; --t-long: 120ms;
+  --t-tide: 0ms; --t-draw: 0ms; --t-draw-short: 0ms;
+}

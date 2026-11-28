@@ -1,0 +1,152 @@
+﻿/* #/summary: the colophon. The painting runs across the top of the sheet; the type sits on the empty
+   water below its line, the actions at bottom right. Layout numbers (--sum-water, --sum-big) are set
+   by summary.js from the painting's real size. Class prefix sum-. */
+
+.sum {
+  --sum-water: 60vh;
+  --sum-big: 200px;
+  background: var(--sheet);
+  color: var(--fg);
+}
+
+.sum-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.sum-canvas { display: block; }
+
+/* ── the type, over the water ── */
+.sum-text {
+  position: absolute;
+  left: var(--margin);
+  top: calc(var(--sum-water) + 34px);
+  max-width: calc(100% - 2 * var(--margin));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-short) var(--ease-ink), visibility 0s linear var(--t-short);
+}
+.sum.is-settled .sum-text { opacity: 1; visibility: visible; transition: opacity var(--t-medium) var(--ease-ink); }
+
+.sum-drifted {
+  font: var(--type-lead);
+  letter-spacing: var(--track-body);
+  color: var(--fg-2);
+  margin: 0 0 2px 0.06em;
+}
+
+.sum-metres {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--s-4);
+  margin: 0;
+}
+.sum-numwrap {
+  display: inline-flex;
+  align-items: baseline;
+  font: var(--type-colossal);
+  font-size: var(--sum-big);
+  letter-spacing: var(--track-colossal);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  margin-left: -0.05em;
+}
+.sum-num { display: inline-block; text-align: left; white-space: nowrap; }
+.sum-unit {
+  font-size: 0.3em;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  margin-left: 0.14em;
+}
+.sum-from {
+  font: var(--type-lead);
+  letter-spacing: var(--track-body);
+  color: var(--fg-2);
+}
+
+.sum-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  /* clear the comma's tail under the colossal line */
+  margin-top: calc(var(--sum-big) * 0.1 + var(--s-3));
+}
+.sum-title {
+  font: var(--type-title);
+  letter-spacing: var(--track-title);
+  color: var(--fg);
+}
+.sum-pct {
+  font: var(--type-small);
+  color: var(--muted);
+}
+
+/* ── the side: seven minis, the actions, the countdown ── */
+.sum-side {
+  position: absolute;
+  right: var(--margin);
+  bottom: var(--s-5);
+  display: grid;
+  justify-items: end;
+  gap: var(--s-3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-short) var(--ease-ink), visibility 0s linear var(--t-short);
+}
+.sum.is-settled .sum-side { opacity: 1; visibility: visible; transition: opacity var(--t-medium) var(--ease-ink) 120ms; }
+/* where the actions sit over the painting (short screens), the ink there goes to mist behind them */
+.sum-side { isolation: isolate; }
+.sum-side::before {
+  content: "";
+  position: absolute;
+  inset: -64px -48px -24px -56px;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--sheet) 62%, transparent);
+  pointer-events: none;
+}
+
+.sum-minis {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-end;
+  padding: 0 2px var(--s-1);
+}
+.sum-mini {
+  --ink-mini: 40px;
+  position: relative;
+  display: grid;
+  place-items: end center;
+}
+
+.sum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}
+.sum-btn.ui-btn--line { background: var(--sheet); }
+
+.sum-next {
+  font: var(--type-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* reduced motion: no fades */
+.sum.is-still .sum-text,
+.sum.is-still .sum-side { transition: none; }
+
+/* narrow screens: stack below the painting, the page scrolls */
+.sum.is-narrow { position: relative; min-height: 100%; padding-bottom: var(--s-6); }
+.sum.is-narrow .sum-art { position: relative; }
+.sum.is-narrow .sum-text { position: relative; top: auto; left: auto; margin: var(--s-5) var(--margin) 0; }
+.sum.is-narrow .sum-side { position: relative; right: auto; bottom: auto; justify-items: start; margin: var(--s-5) var(--margin) 0; }
+.sum.is-narrow .sum-actions { justify-content: flex-start; }
+
+@media (max-width: 1180px) {
+  .sum-actions { display: grid; grid-template-columns: repeat(2, auto); }
+}

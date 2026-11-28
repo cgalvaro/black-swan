@@ -1,0 +1,128 @@
+﻿/* #/ Today. The first panel of the scroll: words above the water, the swan on it, the inscription below.
+   The water line sits at the same height as on every play sheet (--water), so it never breaks across the pan. */
+
+.today { container-type: size; }
+
+.today-sheet {
+  --water: 62cqh;
+  --pad: max(var(--margin), calc((100cqw - var(--content)) / 2));
+  /* the swan: as wide as the sheet allows, never so tall that its head leaves the paper */
+  --sw: min(940px, 56cqw, calc((var(--water) - 56px) / .399));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ── art ── */
+.today-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 72%;
+  --grid-x: 58%;
+  --grid-y: var(--water);
+  --grid-rx: 54%;
+  --grid-ry: 62%;
+}
+.today-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--water) - 6px);
+  height: 12px;
+}
+.today-art {
+  position: absolute;
+  right: var(--pad);
+  width: var(--sw);
+  top: calc(var(--water) - .39896 * var(--sw));
+  color: var(--fg);
+}
+.today-art.is-waiting { visibility: hidden; }
+
+/* ── words ── */
+.today-text {
+  position: absolute;
+  left: var(--pad);
+  bottom: calc(100cqh - var(--water) + clamp(36px, 6cqh, 64px));
+  width: min(40rem, calc(100cqw - 2 * var(--pad) - .7 * var(--sw) - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.today-pill { margin-bottom: clamp(20px, 3.4cqh, 36px); }
+.today-title {
+  font: var(--type-hero);
+  font-size: clamp(40px, min(4.6vw, 9.6cqh), 86px);
+  letter-spacing: var(--track-hero);
+  line-height: .95;
+  color: var(--fg);
+  text-wrap: balance;
+  max-width: 11.5em;
+}
+.today-title-line { display: block; }
+.today--es .today-title { font-size: clamp(38px, min(3.9vw, 8.4cqh), 74px); }
+.today-lead {
+  margin-top: clamp(14px, 2.4cqh, 24px);
+  font: var(--type-lead);
+  letter-spacing: var(--track-body);
+  color: var(--muted);
+  max-width: 40ch;
+}
+.today-first {
+  display: grid;
+  gap: 6px;
+  font: var(--type-small);
+  font-size: 14.5px;
+  color: var(--fg-2);
+}
+.today-first li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  animation: today-line var(--t-medium) var(--ease-ink) both;
+  animation-delay: calc(var(--t-long) + var(--i) * 140ms);
+}
+.today-first-no { font: var(--type-mono); font-size: 11.5px; color: var(--muted); }
+.today-sunday { max-width: 44ch; font-size: 14.5px; }
+.today-actions { display: flex; align-items: center; gap: var(--s-5); margin-top: clamp(22px, 4cqh, 40px); }
+
+/* ── under the water ── */
+.today-below {
+  position: absolute;
+  left: var(--pad);
+  top: calc(var(--water) + clamp(22px, 4cqh, 36px));
+  display: grid;
+  justify-items: start;
+  gap: clamp(16px, 3cqh, 28px);
+}
+.today-meta {
+  display: grid;
+  gap: 6px;
+  font: var(--type-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+}
+.today-meta-row { display: flex; align-items: center; gap: var(--s-4); }
+.today-meta-row--quiet { color: var(--muted); }
+.today-count { color: var(--fg); }
+.today-wake { display: inline-flex; align-items: center; gap: 5px; }
+
+@keyframes today-line { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ── short sheets ── */
+@container (max-height: 600px) {
+  .today-sheet { --water: 58cqh; }
+  .today-first { display: none; }
+}
+
+/* ── narrow screens: stack, stay usable ── */
+@media (max-width: 1023.98px) {
+  .today { container-type: normal; }
+  .today-sheet { position: relative; inset: auto; display: flex; flex-direction: column; padding: var(--s-6) var(--margin) var(--s-7); gap: var(--s-6); }
+  .today-grid, .today-water { display: none; }
+  .today-art, .today-text, .today-below { position: relative; inset: auto; width: 100%; top: auto; left: auto; right: auto; bottom: auto; }
+  .today-art { order: -1; max-width: 620px; }
+  .today-title { font-size: clamp(40px, 9vw, 64px); }
+}

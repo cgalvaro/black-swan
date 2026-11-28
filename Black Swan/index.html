@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="paper" data-motion="full" data-mode="black" data-seal="vermilion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Swan</title>
+<meta name="description" content="Seven prompts a day. Answer what nobody else would.">
+<meta name="theme-color" content="#FAFAFA">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<script>
+  // Paint the settings before the first frame: language, theme, motion, seal, and Sunday mode.
+  (function () {
+    var r = document.documentElement, s = {};
+    try { s = JSON.parse(localStorage.getItem('blackswan.settings') || '{}') || {}; } catch (e) {}
+    var h = location.hash, q = h.indexOf('?') > -1 ? h.slice(h.indexOf('?')) : '';
+    var params = new URLSearchParams(location.search), hp = new URLSearchParams(q);
+    var ql = hp.get('lang') || params.get('lang');
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    r.lang = ql === 'en' || ql === 'es' ? ql : s.lang === 'en' || s.lang === 'es' ? s.lang : nav.indexOf('es') === 0 ? 'es' : 'en';
+    r.setAttribute('data-theme', s.theme === 'night' ? 'night' : 'paper');
+    var reduce = s.motion === 'reduced' || (s.motion !== 'full' && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    r.setAttribute('data-motion', reduce ? 'reduced' : 'full');
+    r.setAttribute('data-seal', s.monoSeal ? 'mono' : 'vermilion');
+    var d = hp.get('date') || params.get('date'), iso;
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) iso = d;
+    else { try { iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { iso = ''; } }
+    if (iso) { var p = iso.split('-'); r.setAttribute('data-mode', new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay() === 0 ? 'white' : 'black'); }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="src/styles/app.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<div id="app" class="ui-app"></div>
+<noscript><p class="ui-noscript">Black Swan is painted with JavaScript. Please turn it on.</p></noscript>
+</body>
+</html>

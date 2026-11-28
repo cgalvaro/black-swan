@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=Inter+Tight:wght@550;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="./ink.css">
+  <style>html, body { margin: 0; background: var(--bg); } body { -webkit-font-smoothing: antialiased; }</style>
+</head>
+<body>
+  <main id="app"></main>
+  <script type="module">
+    // Standalone harness for the ink lab: mounts #/ink with a minimal fake AppContext.
+    import mount from './lab.js';
+    const ctx = {
+      lang: 'en', mode: 'black', params: {},
+      t: (k) => k,
+      fmt: { metres: (n) => `${n} m`, pct: (s) => `${Math.round(s * 100)}%`, date: (d) => d, int: (n) => String(n) },
+      navigate() {}, frame: { set() {}, patch() {} },
+      settings: { get: () => ({}), set() {}, subscribe: () => () => {} },
+      audio: { play: () => {} },
+      reducedMotion: () => false,
+      setMode() {}, now: () => new Date(), openMenu() {}, toast() {},
+    };
+    const handle = await mount(document.getElementById('app'), ctx);
+    window.__inkLab = handle;
+    addEventListener('keydown', (e) => {
+      if (e.target instanceof HTMLButtonElement && (e.key === 'Enter' || e.key === ' ')) return;
+      if (handle && handle.onKey && handle.onKey(e)) e.preventDefault();
+    });
+  </script>
+</body>
+</html>

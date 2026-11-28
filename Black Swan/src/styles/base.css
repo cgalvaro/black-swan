@@ -1,0 +1,186 @@
+/* Black Swan: base. Reset, type, the fixed stage (DESIGN_SYSTEM 5), grid helpers, scopes, focus,
+   selection, the practice grid, reduced motion and narrow screens. Values come from tokens.css. */
+
+/* ───────────── reset ───────────── */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+svg { overflow: visible; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; text-decoration: none; }
+hr { border: 0; margin: 0; }
+kbd { font: inherit; }
+[hidden] { display: none !important; }
+table { border-collapse: collapse; }
+
+/* ───────────── page ───────────── */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--line-2) transparent;
+}
+body {
+  font: var(--type-body);
+  letter-spacing: var(--track-body);
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss03";
+  overflow: hidden;
+  transition: background-color var(--t-short) var(--ease-ink), color var(--t-short) var(--ease-ink);
+}
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 650; text-wrap: balance; color: var(--fg); }
+p { text-wrap: pretty; }
+
+::selection { background: var(--fg); color: var(--bg); }
+
+/* one focus ring everywhere: 2 px of ink, 3 px away */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.ui-screen:focus-visible, [tabindex="-1"]:focus-visible { outline: none; }
+
+/* ───────────── type roles ───────────── */
+.ui-t-colossal { font: var(--type-colossal); letter-spacing: var(--track-colossal); font-variant-numeric: tabular-nums; }
+.ui-t-hero     { font: var(--type-hero); letter-spacing: var(--track-hero); text-wrap: balance; }
+.ui-t-verdict  { font: var(--type-verdict); letter-spacing: var(--track-verdict); }
+.ui-t-prompt   { font: var(--type-prompt); letter-spacing: var(--track-prompt); text-wrap: balance; max-width: 20ch; }
+.ui-t-answer   { font: var(--type-answer); letter-spacing: -.025em; }
+.ui-t-title    { font: var(--type-title); letter-spacing: var(--track-title); }
+.ui-t-lead     { font: var(--type-lead); letter-spacing: var(--track-body); }
+.ui-t-body     { font: var(--type-body); letter-spacing: var(--track-body); }
+.ui-t-small    { font: var(--type-small); }
+.ui-t-ui       { font: var(--type-ui); letter-spacing: -.01em; }
+.ui-t-mono, .ui-mono { font: var(--type-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.ui-t-mono-lg  { font: var(--type-mono-lg); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ui-t-colophon { font: var(--type-colophon); letter-spacing: var(--track-colophon); writing-mode: vertical-rl; }
+.ui-muted { color: var(--muted); }
+.ui-fg2 { color: var(--fg-2); }
+.ui-num { font-variant-numeric: tabular-nums; }
+
+.ui-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ───────────── the stage (DESIGN_SYSTEM 5) ─────────────
+   ┌──────────── top 64 ────────────┬──┐
+   │            stage               │co│
+   ├──────────── bottom 72 ─────────┤  │
+   └────────────────────────────────┴──┘ */
+.ui-app {
+  --colophon: 40px;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--colophon);
+  grid-template-rows: var(--frame-top) minmax(0, 1fr) var(--frame-bottom);
+  grid-template-areas: "top col" "stage col" "bottom col";
+  background: var(--bg);
+  color: var(--fg);
+}
+.ui-top { grid-area: top; }
+.ui-stage { grid-area: stage; }
+.ui-bottom { grid-area: bottom; }
+.ui-colophon { grid-area: col; }
+
+.ui-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: var(--z-sheet);
+}
+.ui-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+.ui-screen.is-entering { visibility: hidden; }
+.ui-screen--scrolls { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.ui-screen[inert] { pointer-events: none; }
+
+/* a veil used by the "veil" route transition */
+.ui-veil { position: absolute; inset: 0; z-index: var(--z-veil); background: var(--black); pointer-events: none; }
+
+/* ───────────── 12-column sheet grid ───────────── */
+.ui-sheet-pad { padding-inline: var(--margin); }
+.ui-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.ui-grid > * { grid-column: 1 / -1; }
+.ui-col-1 { grid-column: span 1; } .ui-col-2 { grid-column: span 2; } .ui-col-3 { grid-column: span 3; }
+.ui-col-4 { grid-column: span 4; } .ui-col-5 { grid-column: span 5; } .ui-col-6 { grid-column: span 6; }
+.ui-col-7 { grid-column: span 7; } .ui-col-8 { grid-column: span 8; } .ui-col-9 { grid-column: span 9; }
+.ui-col-10 { grid-column: span 10; } .ui-col-11 { grid-column: span 11; } .ui-col-12 { grid-column: span 12; }
+.ui-start-1 { grid-column-start: 1; } .ui-start-2 { grid-column-start: 2; } .ui-start-3 { grid-column-start: 3; }
+.ui-start-4 { grid-column-start: 4; } .ui-start-5 { grid-column-start: 5; } .ui-start-6 { grid-column-start: 6; }
+.ui-start-7 { grid-column-start: 7; } .ui-start-8 { grid-column-start: 8; } .ui-start-9 { grid-column-start: 9; }
+
+/* ───────────── the practice grid ─────────────
+   A faint 32 px grid, faded out radially. Place --grid-x / --grid-y to move its centre. */
+.ui-practice-grid { position: relative; isolation: isolate; }
+.ui-practice-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: var(--grid-x, 50%) var(--grid-y, 45%);
+  -webkit-mask-image: radial-gradient(ellipse var(--grid-rx, 58%) var(--grid-ry, 68%) at var(--grid-x, 50%) var(--grid-y, 45%), #000 28%, transparent 76%);
+  mask-image: radial-gradient(ellipse var(--grid-rx, 58%) var(--grid-ry, 68%) at var(--grid-x, 50%) var(--grid-y, 45%), #000 28%, transparent 76%);
+}
+
+/* ───────────── scopes: the frame follows the page, sheets carry their own ink ───────────── */
+.scope-paper, .scope-black { color: var(--fg); }
+
+/* ───────────── reduced motion ─────────────
+   Durations collapse through the tokens; this catches loops and anything keyed on literals. */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* ───────────── narrow screens: stack, keep it usable ───────────── */
+@media (max-width: 1023.98px) {
+  body { overflow: auto; }
+  .ui-app {
+    --colophon: 0px;
+    position: relative;
+    min-height: 100dvh;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--frame-top) minmax(calc(100dvh - var(--frame-top) - var(--frame-bottom)), 1fr) auto;
+    grid-template-areas: "top" "stage" "bottom";
+  }
+  .ui-colophon { display: none; }
+  .ui-top { position: sticky; top: 0; z-index: var(--z-frame); background: var(--bg); }
+  .ui-stage { overflow: visible; }
+  .ui-screen { position: relative; inset: auto; min-height: 100%; overflow: visible; }
+  .ui-screen--scrolls { overflow: visible; }
+  .ui-grid > [class*="ui-col-"] { grid-column: 1 / -1; }
+}
+
+.ui-noscript { padding: var(--s-8) var(--margin); font: var(--type-lead); }

@@ -1,0 +1,120 @@
+﻿/* #/ledger: a paper sheet laid over the finished painting. The painting stays put; the sheet scrolls
+   up over it. --led-water is set by ledger.js from the painting's size. Class prefix led-. */
+
+.led {
+  --led-water: 360px;
+  background-color: var(--sheet);
+}
+
+.led-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.led-canvas { display: block; }
+
+.led-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-padding: var(--s-6) 0;
+}
+.led-spacer { height: calc(var(--led-water) + 44px); pointer-events: none; }
+
+.led-sheet {
+  position: relative;
+  width: min(940px, calc(100% - 2 * var(--margin)));
+  margin: 0 auto var(--s-8);
+  padding: var(--s-7) var(--s-8) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-3);
+  color: var(--fg);
+}
+
+/* ── head ── */
+.led-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+.led-kicker { font: var(--type-mono); color: var(--muted); }
+.led-title {
+  font: var(--type-prompt);
+  letter-spacing: var(--track-prompt);
+  color: var(--fg);
+}
+.led-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); }
+.led-total-m { font: var(--type-mono-lg); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--fg); }
+.led-total-t { font: var(--type-small); color: var(--muted); }
+
+/* ── rows ── */
+.led-row .ui-ledger-head {
+  grid-template-columns: 2em minmax(0, 1.3fr) minmax(0, 1fr) 7.2em 16px;
+  text-align: left;
+}
+.led-row .ui-ledger-head { padding-bottom: var(--s-3); margin-bottom: var(--s-1); }
+.led-row .ui-ledger-head:focus-visible { outline-offset: 2px; }
+.led-row .ui-ledger-metres { display: inline-flex; justify-content: flex-end; align-items: center; gap: var(--s-2); }
+.led-row .ui-ledger-gem { padding-right: calc(7.2em + 16px + 2 * var(--s-5)); }
+/* a small seal pressed in ink: the vermilion one belongs to the painting */
+.led-seal { --ink-seal-size: 18px; --seal: var(--fg); --seal-deep: var(--fg); --seal-paper: var(--surface); transform: translateY(-1px); }
+.led-said { flex-basis: 100%; font: var(--type-mono); color: var(--muted); font-weight: 400; }
+.led-found { font: var(--type-small); font-weight: 600; color: var(--fg); }
+.led-row.is-off .ui-ledger-answer { color: var(--muted); font-weight: 400; }
+
+/* the flock's top ten, opened under a row */
+.led-top { display: grid; gap: var(--s-3); padding-top: var(--s-2); max-width: 640px; }
+.led-top-h { font: var(--type-small); color: var(--muted); }
+.led-dist .ui-dist-row { grid-template-columns: 16px minmax(0, 11em) minmax(0, 1fr) 4.4em; }
+.led-dist .ui-dist-answer { max-width: 22ch; }
+.led-rest { font: var(--type-small); color: var(--muted); }
+
+/* ── the flock's day ── */
+.led-curve { margin-top: var(--s-8); display: grid; gap: var(--s-2); }
+.led-h2 { font: var(--type-title); letter-spacing: var(--track-title); }
+.led-note { font: var(--type-small); color: var(--muted); }
+.led-chart { position: relative; margin-top: var(--s-6); padding-bottom: 26px; min-height: 194px; }
+.led-chart-canvas { display: block; }
+.led-base { height: 1px; background: var(--line-2); }
+.led-you {
+  position: absolute;
+  top: -6px;
+  left: var(--x);
+  transform: translate(6px, -100%);
+  white-space: nowrap;
+  font: var(--type-small);
+  color: var(--fg);
+}
+.led-you.is-right { transform: translate(calc(-100% - 6px), -100%); }
+.led-you-m { font: var(--type-mono); color: var(--fg-2); }
+.led-ticks { position: relative; height: 18px; margin-top: var(--s-2); }
+.led-tick {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+  font: var(--type-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.led-tick:first-child { transform: none; }
+.led-tick:last-child { transform: translateX(-100%); }
+.led-pct { font: var(--type-lead); color: var(--fg-2); margin-top: var(--s-2); }
+
+.led-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-7);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1023.98px) {
+  .led-scroll { position: relative; overflow: visible; }
+  .led-sheet { padding: var(--s-6) var(--s-5); }
+  .led-row .ui-ledger-head { grid-template-columns: 1.6em minmax(0, 1fr) 6em 14px; }
+  .led-row .ui-ledger-mine { grid-column: 2 / 3; }
+  .led-row .ui-ledger-gem { padding-right: 0; }
+}

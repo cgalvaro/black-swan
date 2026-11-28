@@ -1,0 +1,195 @@
+﻿/* #/scroll: the handscroll. Prefix scroll-. Stats in mono above, one paper band of paintings below.
+   The band is paper whatever the theme (paintings stay paper at night); the desk around it follows the theme. */
+
+.ui-screen.scroll {
+  --tile-h: clamp(200px, 46vh, 420px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───────────── head: title and the numbers ───────────── */
+.scroll-head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  align-items: end;
+  column-gap: var(--s-7);
+  padding: clamp(var(--s-5), 6vh, var(--s-8)) var(--margin) clamp(var(--s-5), 5vh, var(--s-7));
+}
+.scroll-intro { display: grid; gap: var(--s-2); align-self: end; }
+.scroll-title { font: var(--type-title); letter-spacing: var(--track-title); }
+.scroll-lead { font: var(--type-small); color: var(--muted); max-width: 34ch; }
+
+.scroll-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--s-5);
+}
+.scroll-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--s-2);
+  padding-left: var(--s-4);
+  border-left: var(--hairline) solid var(--line);
+}
+.scroll-stat dd {
+  font: 300 clamp(22px, 2.15vw, 32px)/1 var(--font-mono);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.scroll-stat dt { font: var(--type-small); color: var(--muted); white-space: nowrap; }
+
+/* ───────────── the band ───────────── */
+.scroll-band {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: var(--s-5);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scroll-band.is-dragging { cursor: grabbing; }
+.scroll-band.is-dragging .scroll-tile { pointer-events: none; }
+.scroll-track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  min-width: 100%;
+  will-change: transform;
+}
+
+/* paper pieces: the lead-in, the tail, and each painting's sheet sit edge to edge as one band */
+.scroll-piece { flex: none; }
+.scroll-piece--lead { width: var(--margin); }
+.scroll-piece--tail { width: max(46vw, 420px); }
+.scroll-paper, .scroll-sheet { position: relative; height: var(--tile-h); }
+.scroll-paper::after, .scroll-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 var(--hairline) 0 var(--line), inset 0 calc(-1 * var(--hairline)) 0 var(--line);
+}
+.scroll-piece--tail .scroll-paper {
+  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 96%);
+  mask-image: linear-gradient(to right, #000 30%, transparent 96%);
+}
+.scroll-water { position: absolute; left: 0; right: 0; }
+
+/* ───────────── a painting on the band ───────────── */
+.scroll-tile {
+  position: relative;
+  flex: none;
+  display: block;
+  width: calc(var(--tile-h) * 21 / 9);
+  text-align: left;
+  color: var(--fg);
+  border-radius: 0;
+}
+.scroll-tile:focus-visible { outline: none; }
+.scroll-sheet { overflow: hidden; }
+.scroll-sheet::before {
+  /* the seam where two sheets were mounted */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--hairline);
+  background: var(--line);
+  z-index: 1;
+}
+.scroll-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  transition: opacity var(--t-medium) var(--ease-ink);
+}
+.scroll-sheet.is-painted .scroll-canvas { opacity: 1; }
+.scroll-tile:focus-visible .scroll-sheet::after {
+  box-shadow: inset 0 0 0 2px var(--fg), inset 0 0 0 4px var(--sheet);
+}
+
+/* the caption under each painting: number, date, metres, title, in mono */
+.scroll-cap {
+  display: grid;
+  gap: 6px;
+  padding: var(--s-4) var(--s-4) 0;
+  font: var(--type-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--t-short) var(--ease-ink);
+}
+.scroll-cap p { display: flex; align-items: baseline; gap: var(--s-3); white-space: nowrap; overflow: hidden; }
+.scroll-cap-no { position: relative; font-weight: 500; color: var(--fg-2); }
+.scroll-cap-arch {
+  padding: 1px 8px;
+  border: var(--hairline) solid var(--line-2);
+  border-radius: var(--r-pill);
+  font: 500 11px/1.4 var(--font-sans);
+  color: var(--muted);
+}
+.scroll-cap-m { color: var(--fg-2); }
+.scroll-tile.is-sel .scroll-cap { color: var(--fg-2); }
+.scroll-tile.is-sel .scroll-cap-no, .scroll-tile.is-sel .scroll-cap-m { color: var(--fg); }
+.scroll-cap-no::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(-1 * var(--s-4) - 1px);
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fg);
+  transition: width var(--t-short) var(--ease-ink);
+}
+.scroll-tile.is-sel .scroll-cap-no::before { width: 100%; }
+.scroll-tile:hover .scroll-cap-no { color: var(--fg); }
+
+/* the far end of the scroll */
+.scroll-begins {
+  position: absolute;
+  left: var(--s-6);
+  top: calc(62% + var(--s-5));
+  display: grid;
+  gap: 4px;
+  font: var(--type-small);
+  color: var(--muted);
+}
+.scroll-begins-no { font: var(--type-mono); font-size: 12px; color: var(--faint); }
+
+/* ───────────── empty: one blank sheet ───────────── */
+.scroll-piece--empty { width: calc(var(--tile-h) * 21 / 9); }
+.scroll-sheet--empty { overflow: visible; }
+.scroll-blank { position: absolute; inset: 0; }
+.scroll-blank-water { position: absolute; left: 0; right: 0; }
+.scroll-empty {
+  position: absolute;
+  left: var(--s-6);
+  right: var(--s-6);
+  top: var(--s-6);
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  color: var(--fg);
+}
+.scroll-empty-title { font: var(--type-title); letter-spacing: var(--track-title); }
+.scroll-empty-body { font: var(--type-small); color: var(--muted); max-width: 46ch; }
+.scroll-empty-actions { margin-top: var(--s-3); }
+
+/* ───────────── narrow ───────────── */
+@media (max-width: 1023.98px) {
+  .ui-screen.scroll { --tile-h: 220px; min-height: calc(100dvh - var(--frame-top) - var(--frame-bottom)); }
+  .scroll-head { grid-template-columns: 1fr; row-gap: var(--s-5); }
+  .scroll-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s-4); }
+  .scroll-band { flex: none; height: calc(var(--tile-h) + 90px); }
+}

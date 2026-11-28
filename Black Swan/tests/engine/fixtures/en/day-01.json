@@ -1,0 +1,128 @@
+{
+  "lang": "en",
+  "day": 1,
+  "prompts": [
+    {
+      "id": "en-01-1", "theme": "everyday", "kind": "open", "level": "warm",
+      "text": "Something people keep in a drawer for ten years.",
+      "clusters": [
+        { "a": "Batteries", "w": 200, "alt": ["battery", "AA batteries", "old batteries"] },
+        { "a": "Keys", "w": 150, "alt": ["spare keys", "old keys"] },
+        { "a": "Rubber bands", "w": 100, "alt": ["elastic bands"] },
+        { "a": "Takeaway menus", "w": 90, "alt": ["take out menus", "menus"] },
+        { "a": "Phone chargers", "w": 80, "alt": ["charger", "cables"] },
+        { "a": "Instruction manuals", "w": 70, "alt": ["manuals", "user manual"] },
+        { "a": "Birthday candles", "w": 60 },
+        { "a": "Old phones", "w": 50, "alt": ["mobile phone"] },
+        { "a": "Love letters", "w": 40, "alt": ["letters"] },
+        { "a": "Foreign coins", "w": 30, "alt": ["coins"] },
+        { "a": "Matches", "w": 25, "alt": ["matchbox"] },
+        { "a": "Screwdriver", "w": 20 },
+        { "a": "Passport photos", "w": 18 },
+        { "a": "Allen keys", "w": 15, "alt": ["hex key", "allen wrench"] },
+        { "a": "Stamps", "w": 12 },
+        { "a": "Soy sauce packets", "w": 10, "alt": ["soy sauce"] },
+        { "a": "Chopsticks", "w": 8 },
+        { "a": "Warranty cards", "w": 7, "trap": true },
+        { "a": "Tealights", "w": 5 },
+        { "a": "Fuses", "w": 4 },
+        { "a": "Spare buttons", "w": 3 },
+        { "a": "Thermometer", "w": 2 },
+        { "a": "Pressed flowers", "w": 1, "gem": true, "note": "Pressed between the pages and forgotten, they keep their colour for decades." }
+      ],
+      "rejects": [
+        { "match": ["socks", "underwear"], "why": "That is what the drawer is for." }
+      ]
+    },
+    {
+      "id": "en-01-2", "theme": "nature", "kind": "open", "level": "medium",
+      "text": "Something you might see on a farm.",
+      "clusters": [
+        { "a": "Horse", "w": 300, "alt": ["pony"] },
+        { "a": "House", "w": 200, "alt": ["farmhouse"] },
+        { "a": "Mouse", "w": 150 },
+        { "a": "Moose", "w": 100 },
+        { "a": "Tractor", "w": 90, "alt": ["john deere"] },
+        { "a": "Scarecrow", "w": 80 },
+        { "a": "Barn owl", "w": 50 },
+        { "a": "Hay bale", "w": 20 },
+        { "a": "Weathervane", "w": 7, "alt": ["weather vane"] },
+        { "a": "Sheepdog", "w": 2, "gem": true, "note": "A good one answers to a dozen whistles." },
+        { "a": "Ferret", "w": 1 }
+      ],
+      "rejects": [
+        { "match": ["unicorn"], "why": "Not on any farm we know." }
+      ]
+    },
+    {
+      "id": "en-01-3", "theme": "food", "kind": "open", "level": "medium",
+      "text": "A food named after a place.",
+      "clusters": [
+        { "a": "Hamburger", "w": 400 },
+        { "a": "Frankfurter", "w": 250 },
+        { "a": "Champagne", "w": 150 },
+        { "a": "Cheddar", "w": 100 },
+        { "a": "Parmesan", "w": 60 },
+        { "a": "Brussels sprouts", "w": 30 },
+        { "a": "Bakewell tart", "w": 8 },
+        { "a": "Eccles cake", "w": 2, "gem": true, "note": "Named for a town near Manchester." }
+      ]
+    },
+    {
+      "id": "en-01-4", "theme": "science", "kind": "constraint", "level": "medium",
+      "text": "A chemical element you could find in a kitchen.",
+      "clusters": [
+        { "a": "Sodium", "w": 400 },
+        { "a": "Iron", "w": 250 },
+        { "a": "Oxygen", "w": 150 },
+        { "a": "Carbon", "w": 100 },
+        { "a": "Aluminium", "w": 60, "alt": ["aluminum"] },
+        { "a": "Copper", "w": 30 },
+        { "a": "Fluorine", "w": 8 },
+        { "a": "Potassium", "w": 2, "gem": true, "note": "Bananas carry plenty of it." }
+      ]
+    },
+    {
+      "id": "en-01-5", "theme": "history", "kind": "open", "level": "hard",
+      "text": "A famous thing that was invented by accident.",
+      "clusters": [
+        { "a": "Penicillin", "w": 400 },
+        { "a": "The microwave oven", "w": 250, "alt": ["microwave"] },
+        { "a": "Post-it notes", "w": 150, "alt": ["post it", "sticky notes"] },
+        { "a": "Velcro", "w": 100 },
+        { "a": "Potato chips", "w": 60, "alt": ["crisps"] },
+        { "a": "Superglue", "w": 30 },
+        { "a": "Saccharin", "w": 8 },
+        { "a": "Play-Doh", "w": 2, "gem": true, "note": "It was sold as wallpaper cleaner until children got hold of it." }
+      ]
+    },
+    {
+      "id": "en-01-6", "theme": "travel", "kind": "constraint", "level": "hard",
+      "text": "A capital city that isn't its country's largest city.",
+      "clusters": [
+        { "a": "Canberra", "w": 400, "trap": true },
+        { "a": "Ottawa", "w": 250 },
+        { "a": "Washington", "w": 150, "alt": ["washington dc"] },
+        { "a": "Brasilia", "w": 100 },
+        { "a": "Ankara", "w": 60 },
+        { "a": "Bern", "w": 30 },
+        { "a": "Wellington", "w": 8 },
+        { "a": "Naypyidaw", "w": 2, "gem": true, "note": "Built in secret and unveiled as capital in 2005." }
+      ]
+    },
+    {
+      "id": "en-01-7", "theme": "lateral", "kind": "lateral", "level": "lateral",
+      "text": "Something with teeth that can't bite.",
+      "clusters": [
+        { "a": "Comb", "w": 400 },
+        { "a": "Zip", "w": 250, "alt": ["zipper"] },
+        { "a": "Saw", "w": 150 },
+        { "a": "Gear", "w": 100, "alt": ["cog"] },
+        { "a": "Key", "w": 60 },
+        { "a": "Leaf", "w": 30 },
+        { "a": "Stamp", "w": 8 },
+        { "a": "A storm", "w": 2, "gem": true, "note": "The teeth of a gale bite only in metaphor." }
+      ]
+    }
+  ]
+}
