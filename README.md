@@ -2,7 +2,7 @@
 
 A daily word game where the rarest valid answer wins. Seven prompts a day, the same for everyone. White paper, black ink, one brush stroke.
 
-Play it: https://cgalvaro.github.io/Games/
+Play it: https://cgalvaro.github.io/black-swan/
 
 ## Run it
 
