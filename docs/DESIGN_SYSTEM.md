@@ -1,12 +1,12 @@
 # Black Swan: design system (v1.0)
 
-> **One brush, five inks.** A white sheet, black ink, one continuous stroke. This document defines how the game looks, moves and sounds. Tokens live in `src/styles/tokens.css` and are the only source of values. The living version of this system is in the app at `#/system` (tokens, type, components) and `#/ink` (every ink primitive, interactive).
+> **One brush, five inks.** A white sheet, black ink, one continuous stroke. This document defines how the game looks, moves and sounds (quietly). Tokens live in `src/styles/tokens.css` and are the only source of values. The living version of this system is in the app at `#/system` (tokens, type, components) and `#/ink` (every ink primitive, interactive).
 
 ## 1. Idea
 
 The base is a clean, modern product: white, Inter Tight set tight, soft rounded cards, a faint grid, generous air. On top of it sits one gesture: sumi ink from a single brush. The result must look like a designer made it by hand, never like a template and never like a themed restaurant menu. No bamboo, no fake calligraphy fonts, no kanji used as decoration, no paper-yellow backgrounds.
 
-**Reference for immersion, not for looks:** krillion.io. We take from it the persistent world, progress as position, the held reveal, procedural sound and the second payoff at the end. We take nothing of its pixel art, colours, copy or ocean.
+**Reference for immersion, not for looks:** krillion.io. We take from it the persistent world, progress as position, the held reveal, procedural music and the second payoff at the end. We take nothing of its pixel art, colours, copy or ocean.
 
 ## 2. Principles
 
@@ -134,19 +134,19 @@ Three curves and a short list of durations (tokens). `--ease-ink` settles, `--ea
 
 `t = 0` is the accepted `Enter`. The verdict is already known; it is withheld on purpose.
 
-| t (ms) | What happens | Sound |
-|---|---|---|
-| 0 | The field text settles to 60%, the caret stops. The drying line freezes. | `release` |
-| 80 to 620 | A drop of ink leaves the end of the answer and arcs to the swan's body. | `drop` at landing |
-| 620 | One thin ripple spreads on the water line where the drop landed. | |
-| 700 to 3300 | **The tide.** Ink rises from the water line. It slows as it nears each gauge mark, as if it might stop there, then passes or settles. Each passed mark darkens and ticks. Tone deepens as it rises. A White answer: the tide swells 6% and sinks back. | `tide` under it, `mark` at each tick |
-| settle | The tide stops. 180 ms of stillness. | |
-| +180 | The verdict line appears: clip-revealed from its baseline, 420 ms. Then the sub-line. | `verdict`, or `black` for Black and Only one |
-| +400 | Metres count up in mono, 700 ms, ease-out. | |
-| +600 | The distribution: four brushed bars and the player's row, 70 ms apart. The player's row comes last after a 200 ms pause. | |
-| +900 | If sealed and correct: the seal is pressed beside the verdict (scale 1.12 to 1, 140 ms, 4° off axis), and the metres tick up by the bonus. | `seal` |
-| +1000 | The lake strip: the mini swan glides to the new total and leaves a tone dot. | |
-| +1200 | The note (if the cluster has one) fades in under the distribution. The "Next sheet" hint appears. | |
+| t (ms) | What happens |
+|---|---|
+| 0 | The field text settles to 60%, the caret stops. The drying line freezes. |
+| 80 to 620 | A drop of ink leaves the end of the answer and arcs to the swan's body. |
+| 620 | One thin ripple spreads on the water line where the drop landed. |
+| 700 to 3300 | **The tide.** Ink rises from the water line. It slows as it nears each gauge mark, as if it might stop there, then passes or settles. Each passed mark darkens. Tone deepens as it rises. A White answer: the tide swells 6% and sinks back. |
+| settle | The tide stops. 180 ms of stillness. |
+| +180 | The verdict line appears: clip-revealed from its baseline, 420 ms. Then the sub-line. |
+| +400 | Metres count up in mono, 700 ms, ease-out. |
+| +600 | The distribution: four brushed bars and the player's row, 70 ms apart. The player's row comes last after a 200 ms pause. |
+| +900 | If sealed and correct: the seal is pressed beside the verdict (scale 1.12 to 1, 140 ms, 4° off axis), and the metres tick up by the bonus. |
+| +1000 | The lake strip: the mini swan glides to the new total and leaves a tone dot. |
+| +1200 | The note (if the cluster has one) fades in under the distribution. The "Next sheet" hint appears. |
 
 Total about 3.4 s for a Black answer and 2.2 s for a White one: rarer answers take longer, which is the suspense. `Enter` at any time jumps to the final state. With reduced motion the final state appears at once with a 120 ms fade.
 
@@ -162,26 +162,16 @@ Idle motion is almost none: the swan's 2 px breath, the slow slide of the wash e
 
 `:root[data-motion="reduced"]`: strokes appear complete, tides sit at their level, pans become 120 ms cross-fades, no drops, no ripples, no breathing. The game must be fully playable and lose no information.
 
-## 9. Sound
+## 9. Music
 
-On by default, with a visible toggle in the frame and `M`. All sounds are synthesised with the Web Audio API; there are no audio files. Quiet (master gain about 0.25), dry, short. Audio starts only after the first user gesture.
+There are no sound effects. The game has quiet background music, on by default, with a visible toggle in the frame (labelled Music) and `M`. It is generated with the Web Audio API; there are no audio files and no network. It starts only after the first user gesture, and only if the setting is on. The setting is still stored as `sound`.
 
-| Id | When | Recipe |
-|---|---|---|
-| `brush` | a stroke draws (hero, rules) | band-passed noise, 900 to 2,400 Hz sweep, soft attack, length of the stroke |
-| `key` | a character typed | 30 ms noise tick, very quiet, slight random pitch |
-| `release` | accepted Enter | brush swish, 180 ms |
-| `drop` | the drop lands | sine 620 to 310 Hz, 140 ms, plus a tiny noise click |
-| `tide` | the tide rises | low-passed noise swell under 400 Hz, follows the tide |
-| `mark` | a gauge mark is passed | wood-block tick: sine 880 Hz, 40 ms; each mark one step lower than the last |
-| `verdict` | verdict lands | soft low tok: sine 180 to 120 Hz, 160 ms |
-| `black` | Black or Only one | a struck bowl: sines at 196, 293.7 and 392 Hz, 2.4 s decay |
-| `seal` | the seal is pressed | thock: sine 90 Hz, 120 ms, plus a click |
-| `reject` | rejected answer | dry short brush, 90 ms |
-| `tick` | last 5 s of the drying line | wood-block, once a second, quiet |
-| `page` | the scroll pans | paper slide: band-passed noise 300 to 1,200 Hz, 600 ms |
-
-`depth` (0 to 1, the day's progress) lowers the pitch of `drop`, `mark` and `verdict` by up to a fourth, so the day sounds deeper as it goes on.
+- **Feel:** calm lo-fi, for focusing. A soft electric-piano voice and a deep sine bass play slow extended chords (maj7, maj9, min7, min9, add9) at 60 to 70 BPM, in four to eight beat bars. Long attacks and releases, a dark low-pass (about 1.9 kHz), a slow tape wobble in pitch (a few cents), and a soft synthetic reverb. Now and then one or two quiet pentatonic notes sit over the top. No drums.
+- **Variation:** a seeded random walk over five related diatonic progressions, with occasional key moves (by fourths, fifths or seconds) and a tempo that drifts inside 60 to 70 BPM. It does not loop.
+- **Level:** low, under the game. Master gain 0.3, with a safety compressor. It fades in over 4 s when it starts and out over 1.5 s when it is turned off or the tab is hidden, and back in when the tab is visible.
+- **Cost:** notes are scheduled about 1.5 s ahead from a 300 ms timer. Scheduling stops and the context is suspended when the music is off or the tab is hidden.
+- **Safety:** every envelope starts and ends at silence, so nothing clicks. `ctx.audio.play()` still exists and does nothing.
+- Music is never the only signal.
 
 ## 10. Components
 
@@ -243,7 +233,7 @@ The painting paints itself in that order. It exports as a 2,520 × 1,080 PNG. On
 | **Archive** `#/archive` | A row of day cards (number, date, mini painting or blank sheet). `Enter` plays one. |
 | **Duel** `#/duel/:code` | Two columns of seven minis facing each other, metres per sheet between them, both totals in colossal at half size. |
 | **Menu** | Today, The scroll, Archive, How it works, Settings, About the flock. |
-| **How, About, Settings** | Paper sheets from the menu. Settings: language, theme, motion, sound, timer, seal colour, share link. |
+| **How, About, Settings** | Paper sheets from the menu. Settings: language, theme, motion, music, timer, seal colour, share link. |
 | **System** `#/system`, **Ink lab** `#/ink` | The living design system. |
 
 ## 14. Accessibility
@@ -254,7 +244,7 @@ The painting paints itself in that order. It exports as a 2,520 × 1,080 PNG. On
 - The verdict region is `aria-live="polite"` and reads: verdict, share, metres.
 - Decorative ink is `aria-hidden`. The swan has a label only where it carries meaning ("Your swan: grey ink, half full").
 - `prefers-reduced-motion` is honoured by default and can be overridden in settings.
-- Sound is never the only signal.
+- Music carries no information.
 
 ## 15. Do and do not
 

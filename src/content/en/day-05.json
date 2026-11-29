@@ -68,6 +68,16 @@
       ],
       "rejects": [
         { "match": ["pear", "pears"], "why": "Sounds right. Isn't." }
+      ],
+      "lexicon": [
+        "Adrenal glands", "Andirons", "Ankles", "Antennae", "Arm warmers", "Arms", "Bongos", "Brain hemispheres",
+        "Brogues", "Cheekbones", "Cheeks", "Clogs", "Congas", "Cowboy spurs", "Crutches", "Duelling pistols",
+        "Eardrums", "Earplugs", "Elbow pads", "Elbows", "Espadrilles", "Eye sockets", "Eyebrows", "Feet", "Flippers",
+        "Goalposts", "Headlights", "Hearing aids", "Heart atria", "Heart ventricles", "Hips", "Ice skates",
+        "Knee pads", "Kneecaps", "Knees", "Leg warmers", "Legs", "Loafers", "Ovaries", "Parentheses", "Parents",
+        "Quotation marks", "Roller skates", "Rollerblades", "Shins", "Shoulders", "Ski poles", "Slippers", "Snowshoes",
+        "Stilettos", "Stirrups", "Stockings", "Thighs", "Timbales", "Twin beds", "Vocal cords", "Wellies",
+        "Window shutters", "Wing mirrors", "Wrists"
       ]
     },
     {
@@ -125,6 +135,10 @@
         { "match": ["ice hockey", "boxing", "sumo", "wrestling", "roller derby"], "why": "A rink or a ring, not a court." },
         { "match": ["golf", "football", "soccer", "cricket", "rugby", "baseball"], "why": "Played on a pitch or a course." },
         { "match": ["court of law", "law", "jury", "trial"], "why": "A different kind of court." }
+      ],
+      "lexicon": [
+        "Beach handball", "Crossminton", "Four square", "Grass volleyball", "Kho kho", "Paddleball", "Snow volleyball",
+        "Speedminton", "Wallyball"
       ]
     },
     {
@@ -188,6 +202,19 @@
       "rejects": [
         { "match": ["atlantis"], "why": "It has to have existed first." },
         { "match": ["empire state building"], "why": "A building. Still standing." }
+      ],
+      "lexicon": [
+        "The Abbasid Caliphate", "The Aksumite Empire", "The Almohad Empire", "The Almoravid Empire",
+        "The Angevin Empire", "The Bulgarian Empire", "The Chimu Empire", "The Chola Empire", "The Durrani Empire",
+        "The Empire of Nicaea", "The Empire of Vietnam", "The Fatimid Caliphate", "The Gallic Empire",
+        "The Ghaznavid Empire", "The Ghurid Empire", "The Hephthalite Empire", "The Hunnic Empire",
+        "The Kanem-Bornu Empire", "The Khwarazmian Empire", "The Kushan Empire", "The Latin Empire", "The Luba Empire",
+        "The Lunda Empire", "The Majapahit Empire", "The Maratha Empire", "The Median Empire", "The Mutapa Empire",
+        "The Oyo Empire", "The Pala Empire", "The Palmyrene Empire", "The Rashtrakuta Empire", "The Safavid Empire",
+        "The Satavahana Empire", "The Second French Empire", "The Seljuk Empire", "The Serbian Empire",
+        "The Shunga Empire", "The Sikh Empire", "The Sokoto Caliphate", "The Srivijaya Empire", "The Swedish Empire",
+        "The Third Reich", "The Tibetan Empire", "The Tiwanaku Empire", "The Toltec Empire", "The Tukulor Empire",
+        "The Umayyad Caliphate", "The Wari Empire", "The Xiongnu Empire"
       ]
     },
     {
@@ -246,6 +273,15 @@
         { "match": ["venus flytrap", "flytrap", "pitcher plant", "sundew"], "why": "Only if you are a fly." },
         { "match": ["mushroom", "mushrooms", "toadstool", "fly agaric", "death cap"], "why": "A fungus, not a plant." },
         { "match": ["aloe vera", "aloe", "lavender"], "why": "It soothes. That is the whole point." }
+      ],
+      "lexicon": [
+        "Ackee", "Amaryllis", "Autumn crocus", "Barberry", "Bittersweet nightshade", "Black nightshade", "Bluebells",
+        "Boxwood", "Bracken", "Cherry laurel", "Chinaberry", "Cocklebur", "Cow parsley", "Cycad", "Death camas",
+        "Dumb cane", "Hellebore", "Henbane", "Horse chestnut", "Jerusalem cherry", "Lantana", "Larkspur",
+        "Lords and ladies", "Lupins", "Mandrake", "Mayapple", "Mistletoe", "Morning glory", "Mountain laurel",
+        "Opium poppy", "Pampas grass", "Peace lily", "Pennyroyal", "Philodendron", "Physic nut", "Pokeweed", "Pothos",
+        "Raw kidney beans", "Rhododendron", "Rosary pea", "Sawgrass", "Snowdrops", "Strychnine tree", "Wisteria",
+        "Yucca"
       ]
     },
     {
@@ -318,6 +354,21 @@
         { "match": ["perrier"], "why": "Named after a doctor, Louis Perrier." },
         { "match": ["cava"], "why": "Cava means cellar. Not a place." },
         { "match": ["rum"], "why": "Nobody agrees where the word came from." }
+      ],
+      "lexicon": [
+        "Alsace", "Anjou", "Asti", "Baltic porter", "Bandol", "Banyuls", "Barbados rum", "Barbaresco", "Bardolino",
+        "Barsac", "Batavia arrack", "Beaune", "Bergerac", "Berliner Weisse", "Bock", "Bronx cocktail",
+        "Brooklyn cocktail", "Brunello di Montalcino", "Cahors", "Canadian whisky", "Chartreuse",
+        "Châteauneuf-du-Pape", "Colombian coffee", "Constantia", "Côte-Rôtie", "Cuban rum", "Curaçao", "Dao",
+        "Demerara rum", "Douro", "Ethiopian coffee", "Franciacorta", "Frascati", "Frontignan", "Gaillac", "Gattinara",
+        "Gavi", "Gevrey-Chambertin", "Gigondas", "Hermitage", "India pale ale", "Irish cream", "Irish whiskey",
+        "Japanese whisky", "Jumilla", "Jurançon", "Keemun", "Kenyan coffee", "London dry gin", "Lynchburg lemonade",
+        "Mâcon", "Madiran", "Málaga", "Malvern water", "Margaux", "Martinique rum", "Médoc", "Meursault",
+        "Monbazillac", "Navarra", "New York sour", "Nilgiri tea", "Nuits-Saint-Georges", "Orvieto", "Pauillac",
+        "Penedès", "Pisco", "Pomerol", "Pommard", "Pouilly-Fuissé", "Pouilly-Fumé", "Priorat", "Pu'er tea",
+        "Puerto Rican rum", "Puligny-Montrachet", "Rhine wine", "Rueda", "Saint-Émilion", "Samos", "Santorini",
+        "Saumur", "Soave", "Speyside whisky", "Sumatra coffee", "Taurasi", "Tavel", "Uji matcha", "Valdepeñas",
+        "Valpolicella", "Vienna lager", "Volnay", "Vosne-Romanée", "Vouvray", "Yunnan tea"
       ]
     },
     {
@@ -380,6 +431,15 @@
       "rejects": [
         { "match": ["evolution", "population", "revolution", "various", "mysterious", "sequential", "adventurous", "hilarious", "courageous", "outrageous", "ingenious"], "why": "Count again. One vowel is missing." },
         { "match": ["aeiou", "vowels"], "why": "That is just the vowels." }
+      ],
+      "lexicon": [
+        "Adulteration", "Aeronautical", "Audiophile", "Authentication", "Autoimmune", "Automotive", "Behavioural",
+        "Bouillabaisse", "Bureaucratisation", "Communicative", "Commutative", "Computerisation", "Deputation",
+        "Dishonourable", "Emulation", "Enumeration", "Enunciation", "Equalisation", "Equatorial", "Equinoctial",
+        "Equivocate", "Evaluation", "Hallucinogenic", "Instantaneous", "Manoeuvrability", "Manoeuvring", "Mozambique",
+        "Oleaginous", "Pasteurisation", "Permutation", "Persuasion", "Pneumonia", "Precaution", "Questionable",
+        "Ratatouille", "Recuperation", "Renunciation", "Reputation", "Sacrilegious", "Unaccompanied", "Unemotional",
+        "Unfashionable", "Unintentional", "Unobtainable", "Unprofessional", "Vexatious", "Vituperation"
       ]
     },
     {
@@ -441,6 +501,11 @@
       "rejects": [
         { "match": ["thumb", "finger", "hand"], "why": "A thumb is a finger, by most counts." },
         { "match": ["venus", "mars", "earth", "the moon"], "why": "No rings there." }
+      ],
+      "lexicon": [
+        "A fairy ring", "A log", "A ring binder", "A tree stump", "Blue-ringed octopus", "Chinese rings", "Chiron",
+        "Coati", "Haumea", "Hoag's Object", "Quaoar", "Ring-tailed cat", "Ringed seal", "Stacking rings",
+        "The Cartwheel Galaxy"
       ]
     }
   ]

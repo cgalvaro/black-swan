@@ -3,7 +3,7 @@
 // Additions beyond the contract: setLoader, loadIndex, setJudge, resolveUncharted, newSession, recordSheet.
 import { EPOCH, today, dayInfo, archiveDays } from './calendar.js';
 import { loadDay, loadIndex, setLoader } from './content.js';
-import { judge } from './match.js';
+import { judge, suggest } from './match.js';
 import { FLOCK_SIZE, SEALS_PER_DAY, miss, seal, titleFor } from './score.js';
 import { flockTotals, percentile } from './flock.js';
 import { store, newSession, recordSheet } from './store.js';
@@ -56,7 +56,7 @@ export function gems(day) {
 
 export {
   EPOCH, SEALS_PER_DAY, FLOCK_SIZE,
-  today, dayInfo, archiveDays, loadDay, judge, miss, seal, titleFor,
+  today, dayInfo, archiveDays, loadDay, judge, suggest, miss, seal, titleFor,
   flockTotals, percentile, shareText, glyph, duel, store,
   setLoader, loadIndex, setJudge, resolveUncharted, newSession, recordSheet,
 };
@@ -66,7 +66,7 @@ export {
  *   resolveUncharted: typeof resolveUncharted, newSession: typeof newSession, recordSheet: typeof recordSheet }} */
 const engine = {
   EPOCH, SEALS_PER_DAY, FLOCK_SIZE,
-  today, dayInfo, archiveDays, loadDay, judge, miss, seal, titleFor,
+  today, dayInfo, archiveDays, loadDay, judge, suggest, miss, seal, titleFor,
   flockTotals, percentile, finish, gems, shareText, glyph, duel, store,
   setLoader, loadIndex, setJudge, resolveUncharted, newSession, recordSheet,
 };

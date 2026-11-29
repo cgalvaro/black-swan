@@ -49,13 +49,8 @@ export default async function mountLedger(root, ctx) {
   }
 
   const mode = result.mode;
-  const sunday = mode === 'white';
   ctx.setMode(mode);
   const no = t('led.no', { n: result.puzzleNo });
-  const metresText = ctx.fmt.metres(result.total);
-  const titleText = T(`title.${result.title}`);
-  const pct = Math.round(result.percentile);
-  const pctText = sunday ? t('led.percentile.sunday', { n: pct }) : T('summary.percentile', { n: pct });
 
   /** @type {number[]} */ const marks = [];
   let cum = 0;
@@ -79,6 +74,79 @@ export default async function mountLedger(root, ctx) {
   const canvas = h('canvas', { class: 'led-canvas', 'aria-hidden': 'true' });
   const art = h('div', { class: 'led-art scope-paper' }, canvas);
   Object.assign(art.style, paperCSS(mode));
+  const scroller = h('div', { class: 'led-scroll' }, h('div', { class: 'led-spacer', 'aria-hidden': 'true' }));
+  root.append(art, scroller);
+  const view = renderLedger(scroller, ctx, { result, day });
+  const heads = view.heads;
+  const focusRow = view.focusRow;
+
+  // ── layout and paint ──
+  let paintedWidth = 0;
+  const abort = new AbortController();
+  function layout() {
+    const W = root.clientWidth;
+    if (W < 10) return;
+    const ph = (W * 9) / 21;
+    root.style.setProperty('--led-water', `${Math.round(ph * 0.62)}px`);
+    if (Math.abs(W - paintedWidth) >= 1) {
+      paintedWidth = W;
+      paint(canvas, { result: /** @type {DayResult} */ (result), width: W, signal: abort.signal });
+    }
+  }
+  const ro = new ResizeObserver(() => layout());
+  ro.observe(root);
+  layout();
+
+  // ── keys ──
+  const back = () => ctx.navigate(`/summary${dayQuery}`);
+
+  return {
+    onKey(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return false;
+      if (e.key === 'Escape' || e.key === 'Backspace') { back(); return true; }
+      const at = heads.indexOf(/** @type {any} */ (document.activeElement));
+      if (e.key === 'ArrowDown') { focusRow(at < 0 ? 0 : at + 1); return true; }
+      if (e.key === 'ArrowUp') { focusRow(at < 0 ? heads.length - 1 : at - 1); return true; }
+      if (e.key === 'Home') { focusRow(0); return true; }
+      if (e.key === 'End') { focusRow(heads.length - 1); return true; }
+      if (e.key === 'Enter') {
+        if (e.repeat) return true;
+        if (at >= 0) { heads[at].click(); return true; }
+        if (document.activeElement && document.activeElement !== root && root.contains(document.activeElement)) return false;
+        focusRow(0);
+        return true;
+      }
+      return false;
+    },
+    unmount() {
+      abort.abort();
+      ro.disconnect();
+      view.destroy();
+      if (!OURS.includes(document.documentElement.dataset.route || '')) ctx.setMode(today.mode);
+    },
+  };
+}
+
+
+/**
+ * The ledger's content, the sheet-by-sheet record of a finished day, rendered into `host`: the seven
+ * rows (each opens to the flock's top ten) and the flock's day as a brushed histogram. Used by the
+ * #/ledger route and as the lower half of the summary page. The host must be attached to the document.
+ * @param {HTMLElement} host
+ * @param {AppContext} ctx
+ * @param {{ result: DayResult, day: DayContent, embedded?: boolean }} opts
+ * @returns {{ heads: HTMLButtonElement[], focusRow(i: number): void, destroy(): void }}
+ */
+export function renderLedger(host, ctx, { result, day, embedded = false }) {
+  const t = withTable(ctx, STRINGS);
+  const T = ctx.t;
+  const mode = result.mode;
+  const sunday = mode === 'white';
+  const no = t('led.no', { n: result.puzzleNo });
+  const metresText = ctx.fmt.metres(result.total);
+  const titleText = T(`title.${result.title}`);
+  const pct = Math.round(result.percentile);
+  const pctText = sunday ? t('led.percentile.sunday', { n: pct }) : T('summary.percentile', { n: pct });
 
   const gems = engine.gems(day);
   /** "n of 1,000 said it", singular when it was one. @param {number} n */
@@ -148,32 +216,20 @@ export default async function mountLedger(root, ctx) {
         h('span', { class: 'led-total-t' }, titleText))),
     h('section', { class: 'led-rows', 'aria-label': t('led.rows') }, rows),
     curve,
-    h('footer', { class: 'led-foot' },
+    embedded ? null : h('footer', { class: 'led-foot' },
       keyHint(`${T('key.up')} ${T('key.down')}`, T('hint.move')),
       keyHint(T('key.enter'), T('hint.expand')),
       keyHint(T('key.esc'), T('hint.back'))));
-  const scroller = h('div', { class: 'led-scroll' }, h('div', { class: 'led-spacer', 'aria-hidden': 'true' }), sheet);
-  root.append(art, scroller);
+  host.append(sheet);
 
-  // ── layout and paint ──
-  let paintedWidth = 0, chartWidth = 0;
-  const abort = new AbortController();
-  function layout() {
-    const W = root.clientWidth;
-    if (W < 10) return;
-    const ph = (W * 9) / 21;
-    root.style.setProperty('--led-water', `${Math.round(ph * 0.62)}px`);
-    if (Math.abs(W - paintedWidth) >= 1) {
-      paintedWidth = W;
-      paint(canvas, { result: /** @type {DayResult} */ (result), width: W, signal: abort.signal });
-    }
+
+  // ── the chart follows its width ──
+  let chartWidth = 0;
+  const ro = new ResizeObserver(() => {
     const cw = chart.clientWidth;
     if (cw > 10 && Math.abs(cw - chartWidth) >= 1) { chartWidth = cw; drawChart(); }
-  }
-  const ro = new ResizeObserver(() => layout());
-  ro.observe(root);
+  });
   ro.observe(chart);
-  layout();
 
   /**
    * The flock's top ten for a prompt as brushed bars, yours marked; your answer added below when it
@@ -275,7 +331,7 @@ export default async function mountLedger(root, ctx) {
     chart.append(h('div', { class: 'led-base', 'aria-hidden': 'true' }), tag, ticks);
   }
 
-  // ── keys ──
+  /** @param {number} i */
   function focusRow(i) {
     const n = heads.length;
     if (!n) return;
@@ -283,31 +339,11 @@ export default async function mountLedger(root, ctx) {
     heads[j].focus();
     heads[j].scrollIntoView({ block: 'nearest', behavior: ctx.reducedMotion() ? 'auto' : 'smooth' });
   }
-  const back = () => ctx.navigate(`/summary${dayQuery}`);
 
   return {
-    onKey(e) {
-      if (e.ctrlKey || e.metaKey || e.altKey) return false;
-      if (e.key === 'Escape' || e.key === 'Backspace') { back(); return true; }
-      const at = heads.indexOf(/** @type {any} */ (document.activeElement));
-      if (e.key === 'ArrowDown') { focusRow(at < 0 ? 0 : at + 1); return true; }
-      if (e.key === 'ArrowUp') { focusRow(at < 0 ? heads.length - 1 : at - 1); return true; }
-      if (e.key === 'Home') { focusRow(0); return true; }
-      if (e.key === 'End') { focusRow(heads.length - 1); return true; }
-      if (e.key === 'Enter') {
-        if (e.repeat) return true;
-        if (at >= 0) { heads[at].click(); return true; }
-        if (document.activeElement && document.activeElement !== root && root.contains(document.activeElement)) return false;
-        focusRow(0);
-        return true;
-      }
-      return false;
-    },
-    unmount() {
-      abort.abort();
-      ro.disconnect();
-      if (!OURS.includes(document.documentElement.dataset.route || '')) ctx.setMode(today.mode);
-    },
+    heads,
+    focusRow,
+    destroy() { ro.disconnect(); sheet.remove(); },
   };
 }
 

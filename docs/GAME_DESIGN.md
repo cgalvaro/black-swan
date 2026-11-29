@@ -27,19 +27,19 @@ A session takes three to five minutes. Everything is playable from the keyboard.
 | **Today** | The swan draws itself in one stroke. Puzzle number, date, streak, yesterday's result. | `Enter` begins |
 | **Sheet 1 to 7** | The scroll pans. The prompt settles onto the paper. | type, `Tab` to seal, `Enter` to release |
 | **Reveal** | A drop falls into the swan, the tide rises past the tier marks, the verdict lands, the swan drifts. | `Enter` skips, then `Enter` for the next sheet |
-| **Colophon** | The scroll pans to the finished painting: metres, title, percentile, the wake of seven answers. | `S` share, `D` duel link, `L` ledger |
-| **Ledger** | Per prompt: your answer, how many of the flock said it, the gem, the top of the flock. | `↑` `↓`, `Enter` expands |
+| **Colophon** | The scroll pans to the finished painting: metres, title, percentile, the wake of seven answers. | `S` share, `D` duel link, `L` scrolls to the ledger. One continuous page: the painting and totals, then (if the visitor arrived by a duel link) the duel comparison, then the ledger, with a quiet "Your ledger ↓" cue. |
+| **Ledger** | Below the summary on the same page (and still at `#/ledger`). Per prompt: your answer, how many of the flock said it, the gem, the top of the flock. | `↑` `↓`, `Enter` expands |
 
 A new day starts at 00:00 Europe/Madrid. Puzzle No. 1 was 2026-07-10. EN and ES have separate, natively written prompts and the same numbering.
 
 ### 2.1 One sheet, beat by beat
 
 1. **Arrive** (0.9 s pan). The prompt fades up and a dry-brush rule sweeps under it. The answer field is focused.
-2. **Compose.** The player reads, thinks and types. One answer, 1 to 40 characters, up to 5 words.
-3. **The drying line** (soft timer, on by default, can be turned off). A brushed line under the field holds 30 seconds of ink, with the seconds left shown as a number under it. It starts drying on the first keystroke, or 6 seconds after the prompt appears, whichever comes first. It fades from black to pale, left to right. In the last 5 seconds a soft wooden tick sounds once a second. Nothing turns red, nothing shakes.
+2. **Compose.** The player reads, thinks and types. One answer, 1 to 40 characters, up to 5 words, from the lake's closed list. From the second letter up to five suggestions appear under the line (see 3.3).
+3. **The drying line** (soft timer, on by default, can be turned off). A brushed line under the field holds 30 seconds of ink, with the seconds left shown as a number under it. It starts drying on the first keystroke, or 6 seconds after the prompt appears, whichever comes first. It fades from black to pale, left to right. Nothing turns red, nothing shakes.
 4. **Seal** (optional). `Tab` cycles a call: none, White, Pale, Grey, Dusk, Black. See 3.4.
 5. **Release.** `Enter`. The judge answers at once:
-   - **Rejected** (empty, gibberish, echoes the prompt, or on the prompt's reject list): a dry one-line note appears under the field, the text stays selected, the line keeps drying. It costs nothing. Try again.
+   - **Rejected** (empty, too long, on the prompt's reject list, or not on the answer list at all): a dry one-line note appears under the field ("Not on our list." with the closest suggestions, when the answer is simply unknown), the text stays selected, the line keeps drying. It costs nothing. Try again.
    - **Accepted:** the answer is final. The reveal starts.
 6. **Time runs out.** If the field holds an acceptable answer it is released automatically. Otherwise the sheet is a miss: Off the lake, 0 m.
 7. **Reveal** (about 3.4 s, skippable with `Enter` at any moment, see `DESIGN_SYSTEM.md` section 8.2).
@@ -79,10 +79,12 @@ Ink painting works with five tones of one ink. They are the tiers.
 | Dusk | 0.5% to 3% | 3 dusk | 0.76 | Few saw it. / Pocos lo vieron. |
 | Black | under 0.5% | 4 black | 1.0 | Black swan. / Cisne negro. |
 | Only one | nobody in the flock (verified answers only, see below) | 4 black | 1.0, the whole sheet inverts | Only one. / Solo tú. |
-| Uncharted | not in the flock table, looks plausible | 2 grey, dry-brush | 0.52 | Uncharted water. / Aguas sin cartografiar. |
+| Uncharted | on the answer list, but nobody in the flock said it | 2 grey, dry-brush | 0.52 | Uncharted water. / Aguas sin cartografiar. |
 | Off the lake | a miss | none, outline turns faint | 0 | That one doesn't swim. / Ese no nada. |
 
-**Uncharted.** This build has no language-model judge, so it cannot confirm an answer the flock table does not know. Such an answer is accepted if it looks like a real answer, scores a flat **150 m**, is marked provisional and is painted as dry-brush streaks instead of a solid wash. Its sub-line says so plainly: "The flock never said it. Counted as grey, unconfirmed." When a remote judge is connected later (see `ARCHITECTURE.md` section 7) it resolves to Only one (400 m) or a rejection. So in this build Only one is awarded only when a remote judge confirms an unlisted answer; without one, the top tier a player can reach is Black (300 m).
+**The closed list.** Every answer must come from the lake's own list: the flock's answers (with their variants) plus a lexicon of further valid answers nobody in the flock gave. While you type, up to five suggestions appear under the line. Arrow keys move through them, Tab or a click fills the field, Enter releases the highlighted one (or what you typed), Esc closes the list. Suggestions are ordered by how well they match what you typed, then alphabetically, never by how common an answer is, so they say nothing about what is rare. A word that is not on the list is not accepted: the lake says "Not on our list." / "No está en nuestra lista.", offers the closest suggestions, costs nothing, and you may try again while the ink lasts.
+
+**Uncharted.** An answer on the list that the flock never said cannot be placed on the tide, and this build has no language-model judge to confirm it. It scores a flat **150 m**, is marked provisional and is painted as dry-brush streaks instead of a solid wash. Its sub-line says so plainly: "The flock never said it. Counted as grey, unconfirmed." When a remote judge is connected later (see `ARCHITECTURE.md` section 7) it resolves to Only one (400 m) or a rejection. So in this build Only one is awarded only when a remote judge confirms a lexicon answer; without one, the top tier a player can reach is Black (300 m).
 
 **Too clever.** Some clusters are flagged as traps: the famously obscure answer everybody reaches for ("tomato" for a fruit people think is a vegetable). Scoring does not change, the share already punishes it. The verdict line is replaced by "Too clever." / "Demasiado listo." and the wash is painted with a blot.
 
@@ -126,7 +128,7 @@ Consecutive Madrid days with a finished daily. Archive plays do not count.
 | **Daily** | The seven sheets of the day. One run. A refresh resumes where you were. |
 | **Archive** | The previous days that have content. Free to replay, no streak, marked as archive. |
 | **White Swan Sunday** | Every Sunday the page inverts: black paper, white ink. The most common answer wins. `metres = round(400 × sqrt(share / top share))`. The tide is white ink and rises the closer you are to the flock. Verdicts: "Heart of the flock.", "In formation.", "On the edge.", "Straggler.", "Alone out there." (ES: "En el corazón de la bandada.", "En formación.", "En el borde.", "Rezagado.", "Solo ahí fuera."). Seals work the same way. An uncharted answer scores 20 m. |
-| **Duel by link** | After finishing, `D` copies a link that carries the player's result without answers. Opening it shows both days side by side, sheet by sheet, or invites the visitor to play first. |
+| **Duel by link** | After finishing, `D` copies a link that carries the player's result without answers. Opening it shows both days side by side, sheet by sheet, or invites the visitor to play first; the link is remembered (`blackswan.duel`, latest only, scoped to its puzzle) so the comparison appears on the summary under the totals when they finish. |
 | **The scroll** | Every finished day is a painting. The profile joins them into one long handscroll, most recent first, with stats. |
 
 Out of scope for this build: accounts, real-player blending, live multiplayer, themed packs.
@@ -172,6 +174,7 @@ Short, dry, calm. The game speaks in the language of the lake and the brush: flo
 | reveal.next | Next sheet | Siguiente hoja |
 | reject.empty | Nothing to release. | Nada que soltar. |
 | reject.gibberish | That isn't a word the lake knows. | El lago no conoce esa palabra. |
+| reject.unknown (play screen) | Not on our list. | No está en nuestra lista. |
 | reject.echo | That's the question, not an answer. | Esa es la pregunta, no una respuesta. |
 | reject.too-long | Shorter. One answer. | Más corto. Una respuesta. |
 | miss | Time dried up. | Se secó la tinta. |
@@ -197,7 +200,7 @@ Numbers: EN `1,180 m` and `0.4%`; ES `1.180 m` and `0,4 %`.
 | `Tab` / `Shift+Tab` | Sheet, before release | cycle the seal call |
 | `Enter` | Sheet | release; during reveal, skip; after reveal, next sheet |
 | `Esc` | anywhere | open or close the menu |
-| `M` | anywhere outside the field | sound on or off |
+| `M` | anywhere outside the field | music on or off |
 | `S` `P` `D` `L` | Colophon | share text, save painting, copy duel link, open ledger |
 | `←` `→` | Scroll, archive | move along the scroll |
 | `?` | anywhere outside the field | how it works |

@@ -64,6 +64,20 @@
       ],
       "rejects": [
         { "match": ["soup", "cereal", "jelly", "custard", "yoghurt", "yogurt"], "why": "Not without making a scene." }
+      ],
+      "lexicon": [
+        "A bagel", "A calzone", "A choc ice", "A crumpet", "A dosa", "A flapjack", "A gingerbread man", "A lollipop",
+        "A panini", "A pickled egg", "A quesadilla", "A scone", "An ice lolly", "Arancini", "Beef jerky", "Beignets",
+        "Biltong", "Borek", "Breadsticks", "Brownies", "Bruschetta", "Candy floss", "Carrot sticks", "Chelsea buns",
+        "Cherry tomatoes", "Chicken goujons", "Chicken nuggets", "Churros", "Cinnamon buns", "Corn dogs", "Crackers",
+        "Crayfish", "Crostini", "Dorayaki", "Eccles cakes", "Fish and chips", "Fish fingers", "Focaccia",
+        "Garlic bread", "Gummy bears", "Hash browns", "Hot cross buns", "Jalapeño poppers", "Jam tarts", "Kati roll",
+        "Lahmacun", "Langoustines", "Lobster rolls", "Manakish", "Marshmallows", "Mince pies", "Mochi",
+        "Mozzarella sticks", "Oatcakes", "Onigiri", "Onion bhajis", "Onion rings", "Pain au chocolat", "Pakoras",
+        "Pani puri", "Paratha", "Pigs in blankets", "Poppadoms", "Pork scratchings", "Potato wedges", "Prawn crackers",
+        "Pupusas", "Rice cakes", "Shawarma", "Shortbread", "Simit", "Sunflower seeds", "Taiyaki", "Tamales",
+        "Taquitos", "Teacakes", "Temaki", "Toffee apple", "Tostadas", "Turkey legs", "Vada pav", "Whitebait",
+        "Yakitori"
       ]
     },
     {
@@ -120,6 +134,13 @@
       ],
       "rejects": [
         { "match": ["dolphin", "shark", "whale", "seal"], "why": "Too big for the pool." }
+      ],
+      "lexicon": [
+        "Ballan wrasse", "Beadlet anemone", "Bottle tops", "Carrageen", "Channelled wrack", "Coralline algae",
+        "Corkwing wrasse", "Crisp packets", "Driftwood", "Dulse", "Egg wrack", "Flatworms", "Gutweed", "Hairy crab",
+        "Hornwrack", "Oysters", "Plankton", "Porcelain crab", "Rock gunnel", "Sea glass", "Sea scorpion",
+        "Sea squirts", "Serrated wrack", "Snakelocks anemone", "Spider crab", "Sticklebacks", "Sugar kelp",
+        "Thongweed", "Water", "Worms"
       ]
     },
     {
@@ -192,6 +213,24 @@
       ],
       "rejects": [
         { "match": ["shakespeare", "mozart", "beethoven", "einstein", "newton", "darwin", "churchill"], "why": "A surname. He had a first name too." }
+      ],
+      "lexicon": [
+        "Aeschylus", "Aesop", "Aetius", "Agrippa", "Akbar", "Alaric", "Alcuin", "Anaximander", "Apuleius",
+        "Aristarchus", "Aristides", "Aristophanes", "Arminius", "Aryabhata", "Ashurbanipal", "Averroes", "Babur",
+        "Basho", "Bede", "Belisarius", "Blackbeard", "Boethius", "Botticelli", "Brahmagupta", "Callimachus",
+        "Canaletto", "Canute", "Caracalla", "Caratacus", "Catullus", "Chanakya", "Chandragupta", "Cicero", "Cimabue",
+        "Clovis", "Commodus", "Cuauhtémoc", "Democritus", "Demosthenes", "Diocletian", "Djoser", "Domitian", "Draco",
+        "Elagabalus", "Empedocles", "Epicurus", "Erasmus", "Eratosthenes", "Euripides", "Ferdowsi", "Galen", "Hadrian",
+        "Hafez", "Hatshepsut", "Heraclitus", "Hesiod", "Hideyoshi", "Hipparchus", "Hiroshige", "Hokusai", "Horace",
+        "Hulagu", "Hypatia", "Ieyasu", "Jesus", "Juvenal", "Kalidasa", "Kanishka", "Khosrow", "Khufu", "Lalibela",
+        "Laozi", "Lenin", "Livy", "Lucretius", "Maimonides", "Martial", "Menander", "Mencius", "Menelik", "Menes",
+        "Miltiades", "Mirabai", "Mithridates", "Mozi", "Narmer", "Nebuchadnezzar", "Nerva", "Netzahualcóyotl",
+        "Nzinga", "Odoacer", "Offa", "Origen", "Osceola", "Pachacuti", "Panini", "Paracelsus", "Parmenides",
+        "Petrarch", "Petronius", "Pindar", "Plotinus", "Plutarch", "Pompey", "Protagoras", "Pyrrho", "Pyrrhus",
+        "Rollo", "Rurik", "Sacagawea", "Sargon", "Sejong", "Seneca", "Sequoyah", "Shaka", "Shapur", "Shivaji",
+        "Sneferu", "Solon", "Sophocles", "Stalin", "Stilicho", "Suetonius", "Suleiman", "Sulla", "Sundiata", "Tacitus",
+        "Tecumseh", "Thales", "Themistocles", "Theodoric", "Theodosius", "Thucydides", "Tintoretto", "Tito", "Tomyris",
+        "Trajan", "Valmiki", "Vercingetorix", "Vespasian", "Xenophon", "Zeno", "Zenobia", "Zhuangzi"
       ]
     },
     {
@@ -271,6 +310,20 @@
       "rejects": [
         { "match": ["colonel"], "why": "Nothing silent there. Just pronounced strangely." },
         { "match": ["silent"], "why": "Every letter of it is spoken." }
+      ],
+      "lexicon": [
+        "Almond", "Balm", "Behalf", "Benign", "Beret", "Bought", "Bouquet", "Bright", "Brought", "Build", "Cabaret",
+        "Calf", "Campaign", "Caught", "Chalk", "Christen", "Circuit", "Colleague", "Condemn", "Cough", "Coup",
+        "Croquet", "Crumb", "Cupboard", "Daughter", "Debut", "Design", "Dialogue", "Eight", "Epistle", "Fasten",
+        "Feign", "Fight", "Folk", "Foreign", "Freight", "Friend", "Glisten", "Gnarled", "Gnash", "Gnaw", "Gneiss",
+        "Gnocchi", "Gnu", "Gourmet", "Guard", "Guess", "Guest", "Guilt", "Guitar", "Halve", "Hasten", "Height", "Isle",
+        "Jostle", "Knack", "Knapsack", "Knead", "Kneel", "Knell", "Knelt", "Knickers", "Knit", "Knob", "Knoll", "Knot",
+        "Knuckle", "League", "Light", "Limb", "Moisten", "Night", "Numb", "Palm", "Parfait", "Plague", "Pneumonia",
+        "Psalm", "Pseudonym", "Psyche", "Psychic", "Reign", "Rhapsody", "Rheumatism", "Rhino", "Rhubarb", "Right",
+        "Rogue", "Sight", "Sign", "Sleigh", "Soften", "Sorbet", "Stalk", "Taught", "Though", "Thought", "Through",
+        "Tight", "Tongue", "Two", "Viscount", "Vogue", "Weigh", "Weight", "Who", "Whole", "Womb", "Wrangle", "Wrap",
+        "Wrath", "Wreath", "Wreck", "Wren", "Wrench", "Wrestle", "Wriggle", "Wring", "Wrinkle", "Writer", "Wry",
+        "Yolk"
       ]
     },
     {
@@ -327,6 +380,12 @@
       "rejects": [
         { "match": ["bullfighting", "bull fighting", "bullfight"], "why": "The lake sits this one out." },
         { "match": ["fishing", "angling"], "why": "The fish did not agree to compete." }
+      ],
+      "lexicon": [
+        "Bullock cart racing", "Camel wrestling", "Cat agility", "Cattle shows", "Chariot racing", "Disc dog",
+        "Dog obedience", "Dog surfing", "Dog weight pulling", "Donkey racing", "Gundog trials", "Gymkhana",
+        "Horse pulling", "Horse shows", "Lure coursing", "Mule racing", "Ox pulling", "Pole bending", "Pony racing",
+        "Rabbit shows", "Reining", "Skijoring", "Team penning"
       ]
     },
     {
@@ -388,6 +447,23 @@
       ],
       "rejects": [
         { "match": ["hello", "thank you", "love", "goodbye"], "why": "English manages that one." }
+      ],
+      "lexicon": [
+        "Abbiocco", "Arrebato", "Art de vivre", "Attaccabottoni", "Aufschieberitis", "Bahala na", "Bella figura",
+        "Campanilismo", "Chiripa", "Coup de foudre", "Culaccino", "Cwtch", "Cynefin", "Dépaysement", "Desenrascanço",
+        "Drachenfutter", "Dreich", "Dreikäsehoch", "Dugnad", "Estrenar", "Eudaimonia", "Feierabend", "Filotimo",
+        "Fingerspitzengefühl", "Fjaka", "Flâner", "Forelsket", "Fremdschämen", "Friolero", "Gaman", "Ganbaru",
+        "Gesamtkunstwerk", "Gökotta", "Gotong royong", "Guanxi", "Han", "Hiya", "Ho'oponopono", "Hundewetter", "Iki",
+        "Indaba", "Innerer Schweinehund", "Jeitinho", "Jeong", "Jugaad", "Kaamos", "Kairos", "Kapwa", "Kefi", "Kepo",
+        "Kiasu", "Kilig", "Kodawari", "Kopfkino", "Kuchisabishii", "L'appel du vide", "Lepak", "Lichtblick",
+        "Lusco-fusco", "Madrugar", "Maktub", "Manaakitanga", "Mångata", "Mehfil", "Menefreghismo", "Mianzi",
+        "Mono no aware", "Mot juste", "Mottainai", "Nakama", "Nemawashi", "Ngabuburit", "Nunchi", "Ojalá",
+        "Omotenashi", "Pakikisama", "Poshlost", "Ppalli ppalli", "Prkotina", "Pundonor", "Querencia", "Reisefieber",
+        "Retrouvailles", "Salero", "Scarpetta", "Schabernack", "Schmerzgrenze", "Schnapsidee", "Sehnsucht", "Shibui",
+        "Shinrin-yoku", "Shoganai", "Sitzfleisch", "Smultronställe", "Stammtisch", "Sukoon", "Sungkan", "Taarof",
+        "Tamasha", "Tampo", "Tarab", "Tertulia", "Tokimeki", "Trasnochar", "Tutoyer", "Ukiyo", "Verschlimmbessern",
+        "Vorfreude", "Wanderjahr", "Weltschmerz", "Whakapapa", "Whanaungatanga", "Wu wei", "Xodó", "Ya'aburnee",
+        "Yuanfen", "Yugen", "Zeitnot"
       ]
     },
     {
@@ -447,6 +523,12 @@
       ],
       "rejects": [
         { "match": ["bucket", "boat", "balloon", "tyre", "tire"], "why": "Holes are the end of that one." }
+      ],
+      "lexicon": [
+        "A bird feeder", "A cribbage board", "A drain cover", "A fly swatter", "A food mill", "A garlic press",
+        "A hairnet", "A loofah", "A pegboard", "A pizza screen", "A potato ricer", "A salad spinner", "A skimmer",
+        "A soaker hose", "A spaetzle maker", "A steamer basket", "A tea infuser", "A washing machine drum",
+        "An English muffin", "Injera", "Jarlsberg", "Matzo"
       ]
     }
   ]

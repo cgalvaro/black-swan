@@ -60,6 +60,25 @@
       ],
       "rejects": [
         { "match": ["nothing"], "why": "Everyone forgets something." }
+      ],
+      "lexicon": [
+        "After-sun", "Aftershave", "Alarm clock", "Aloe vera gel", "Antihistamines", "Antiseptic cream", "Baby wipes",
+        "Backpack", "Bandages", "Beach bag", "Beanie", "Belt", "Bin bags", "Blanket", "Bluetooth speaker",
+        "Body lotion", "Bottle opener", "Bottled water", "Bra", "Camera", "Chewing gum", "Chocolate", "Coffee",
+        "Concealer", "Condoms", "Corkscrew", "Cotton buds", "Cotton wool", "Curling tongs", "Dental floss", "Dress",
+        "Dressing gown", "Duct tape", "Dummy", "Earrings", "Extension lead", "Eye drops", "Eye mask", "Eyeliner",
+        "Face wash", "Foreign currency", "Foundation", "Glasses case", "Gloves", "Guidebook", "Hair clips", "Hair gel",
+        "Hair straighteners", "Hairspray", "Hand cream", "Hand sanitiser", "Handbag", "Heels", "Hiking boots",
+        "Hoodie", "Hot water bottle", "ID card", "Inhaler", "Itinerary", "Jewellery", "Laptop", "Lipstick", "Magazine",
+        "Map", "Mints", "Mobile phone", "Moisturiser", "Motion sickness tablets", "Mouthwash", "Multitool", "Nappies",
+        "Nasal spray", "Notebook", "Packed lunch", "Padlock", "Painkillers", "Perfume", "Pet food", "Phone case",
+        "Phrasebook", "Pillowcase", "Playing cards", "Presents", "Protein bars", "Raincoat", "Rehydration sachets",
+        "Retainer", "Reusable bag", "Reusable cup", "Safety pins", "Sanitary towels", "Sarong", "Scarf", "Scissors",
+        "Sewing kit", "Shaving foam", "Shirt", "Shoes", "Shorts", "Shower cap", "Shower gel", "SIM card",
+        "Ski goggles", "Skirt", "Sleeping bag", "Slippers", "Snorkel", "Soap", "Sports kit", "Suit", "Suitcase",
+        "Sweets", "Swimming goggles", "T-shirts", "Tampons", "Tea bags", "Thermals", "Thermometer", "Tie", "Tights",
+        "Toilet roll", "Torch", "Tote bag", "Trainers", "Travel documents", "Trousers", "Vest", "Vitamins", "Watch",
+        "Wet wipes"
       ]
     },
     {
@@ -117,6 +136,13 @@
       ],
       "rejects": [
         { "match": ["tea"], "why": "That would be a different drink entirely." }
+      ],
+      "lexicon": [
+        "Advocaat", "Allspice", "Aspartame", "Black pepper", "Cashew milk", "Cloves", "Coconut cream", "Coconut milk",
+        "Coffee creamer", "Dulce de leche", "Erythritol", "Evaporated milk", "Frangelico", "Ghee", "Ginger",
+        "Goat's milk", "Half and half", "Hazelnut milk", "Hazelnut spread", "Hemp milk", "Lavender", "Macadamia milk",
+        "Mint", "Molasses", "Monk fruit", "Rice milk", "Rosewater", "Star anise", "Tequila", "Treacle", "Vodka",
+        "Xylitol"
       ]
     },
     {
@@ -171,6 +197,15 @@
       "rejects": [
         { "match": ["maginot line"], "why": "A line of forts, not a wall." },
         { "match": ["wonderwall"], "why": "A song, and not about a wall at all." }
+      ],
+      "lexicon": [
+        "Aigues-Mortes walls", "Conwy town walls", "Derry city walls", "East Side Gallery", "Hue Citadel walls",
+        "The Mur des Fédérés", "The Peace Wall", "The US Mexico border wall", "The Vietnam Veterans Memorial",
+        "The walls of Cádiz", "The walls of Diyarbakır", "The walls of Famagusta", "The walls of Fez",
+        "The walls of Jaipur", "The walls of Jericho", "The walls of Jerusalem", "The walls of Kotor",
+        "The walls of Marrakesh", "The walls of Mdina", "The walls of Pompeii", "The walls of Rhodes",
+        "The walls of Sacsayhuamán", "The walls of Toledo", "The walls of Uruk", "The walls of Verona",
+        "The Western Wall", "Trajan's Wall"
       ]
     },
     {
@@ -239,6 +274,49 @@
       ],
       "rejects": [
         { "match": ["messi", "lionel messi", "ronaldo", "cristiano ronaldo", "pele", "maradona", "mbappe", "beckham", "zidane", "haaland", "ronaldinho"], "why": "A footballer. That one is excluded." }
+      ],
+      "lexicon": [
+        "Adam Gilchrist", "Adam Peaty", "Al Oerter", "Alain Prost", "Alastair Cook", "Alberto Tomba",
+        "Alexander Popov", "Allen Iverson", "Allyson Felix", "Aly Raisman", "Amir Khan", "Andre Agassi",
+        "Andrew Flintoff", "Andy Murray", "Andy Roddick", "Annika Sorenstam", "Anthony Joshua", "Armand Duplantis",
+        "Arnold Palmer", "Arthur Ashe", "Ashleigh Barty", "Ben Hogan", "Ben Johnson", "Ben Stokes", "Bernard Hinault",
+        "Beryl Burton", "Bill Russell", "Billie Jean King", "Bob Beamon", "Bobby Jones", "Bode Miller", "Boris Becker",
+        "Bradley Wiggins", "Brian Lara", "Brian O'Driscoll", "Bryan Habana", "Caeleb Dressel", "Canelo Alvarez",
+        "Carlos Alcaraz", "Charles Barkley", "Charles Leclerc", "Chris Evert", "Chris Froome", "Christopher Dean",
+        "Coco Gauff", "Colin Montgomerie", "Dale Earnhardt", "Daley Thompson", "Damon Hill", "Dan Carter",
+        "David Coulthard", "Dawn Fraser", "Dennis Rodman", "Dick Fosbury", "Dirk Nowitzki", "Dorothy Hamill",
+        "Duncan Goodhew", "Dwyane Wade", "Edwin Moses", "Emerson Fittipaldi", "Eric Heiden", "Eric Liddell",
+        "Ernie Els", "Evander Holyfield", "Evonne Goolagong", "Fausto Coppi", "Floyd Mayweather", "Frank Bruno",
+        "Franz Klammer", "Gabby Douglas", "Gareth Edwards", "Garfield Sobers", "Gary Player", "George Foreman",
+        "Giannis Antetokounmpo", "Glenn McGrath", "Goran Ivanisevic", "Graham Hill", "Greg LeMond", "Greg Norman",
+        "Greg Rusedski", "Gustavo Kuerten", "Hakeem Olajuwon", "Henry Cooper", "Hermann Maier", "Hicham El Guerrouj",
+        "Ian Botham", "Iga Swiatek", "Ilie Nastase", "Imran Khan", "Ivan Lendl", "Jack Nicklaus",
+        "Jackie Joyner-Kersee", "Jackie Stewart", "Jacques Anquetil", "Jacques Kallis", "Jake LaMotta",
+        "James Anderson", "James Harden", "Jan Ullrich", "Janet Evans", "Jannik Sinner", "Jason Kenny",
+        "Jason Robinson", "Jayne Torvill", "Jean-Claude Killy", "Jennifer Capriati", "Jenson Button", "Jim Clark",
+        "Jimmy Connors", "Jimmy White", "Joe Frazier", "Joe Louis", "Joe Root", "John McEnroe", "John Stockton",
+        "Johnny Weissmuller", "Jonah Lomu", "Jonathan Edwards", "Jordan Spieth", "Juan Manuel Fangio", "Julius Erving",
+        "Justin Gatlin", "Justine Henin", "Kareem Abdul-Jabbar", "Karl Malone", "Katarina Witt", "Kelly Holmes",
+        "Ken Rosewall", "Kenenisa Bekele", "Kevin Durant", "Kevin Garnett", "Kevin Pietersen", "Kim Clijsters",
+        "Kimi Raikkonen", "Kip Keino", "Kohei Uchimura", "Kristi Yamaguchi", "Lando Norris", "Larisa Latynina",
+        "Larry Bird", "Laura Kenny", "Lawrence Dallaglio", "Lee Trevino", "Lennox Lewis", "Leon Marchand",
+        "Lindsay Davenport", "Lindsey Vonn", "Linford Christie", "Lleyton Hewitt", "Lydia Ko", "Manny Pacquiao",
+        "Marat Safin", "Margaret Court", "Maria Sharapova", "Marianne Vos", "Mario Andretti", "Marion Jones",
+        "Mark Cavendish", "Mark Webber", "Martin Johnson", "Martina Hingis", "Mary Lou Retton", "Maurice Greene",
+        "Max Verstappen", "Max Whitlock", "Michael Clarke", "Michael Johnson", "Michelle Kwan", "Mika Hakkinen",
+        "Mikaela Shiffrin", "Missy Franklin", "Monica Seles", "MS Dhoni", "Nancy Kerrigan", "Naomi Osaka",
+        "Naoya Inoue", "Nastia Liukin", "Nelson Piquet", "Nick Faldo", "Nigel Mansell", "Niki Lauda", "Nikola Jokic",
+        "Oksana Chusovitina", "Olga Korbut", "Oscar De La Hoya", "Oscar Robertson", "Paavo Nurmi",
+        "Padraig Harrington", "Patrick Ewing", "Patrick Rafter", "Pete Sampras", "Phil Mickelson", "Phil Taylor",
+        "Rebeca Andrade", "Rebecca Adlington", "Richie Benaud", "Richie McCaw", "Ricky Hatton", "Ricky Ponting",
+        "Rocky Marciano", "Rod Laver", "Ronnie O'Sullivan", "Ryan Lochte", "Sam Snead", "Sanya Richards-Ross",
+        "Sarah Sjostrom", "Scottie Pippen", "Sebastian Vettel", "Shane Williams", "Shaun White", "Shawn Johnson",
+        "Shelly-Ann Fraser-Pryce", "Sonja Henie", "Sonny Bill Williams", "Sonny Liston", "Stefan Edberg",
+        "Stephen Curry", "Stephen Hendry", "Steve Cram", "Steve Davis", "Steve Ovett", "Steve Waugh", "Stuart Broad",
+        "Sugar Ray Robinson", "Summer McIntosh", "Sunisa Lee", "Tadej Pogacar", "Tim Duncan", "Tim Henman",
+        "Tom Watson", "Tyson Fury", "Victoria Pendleton", "Vincenzo Nibali", "Viv Richards", "Walter Hagen",
+        "Wasim Akram", "Wilma Rudolph", "Wilt Chamberlain", "Yannick Noah", "Yao Ming", "Yelena Isinbayeva",
+        "Yohan Blake", "Yuzuru Hanyu"
       ]
     },
     {
@@ -311,6 +389,26 @@
       ],
       "rejects": [
         { "match": ["hamburger", "champagne", "cologne", "denim", "jeans", "tangerine"], "why": "Named after a place, not a person." }
+      ],
+      "lexicon": [
+        "Addison's disease", "Adelaide", "Alberta", "Alzheimer's disease", "Ampere", "Angstrom", "Asperger's syndrome",
+        "Beaufort scale", "Béchamel", "Becquerel", "Beef Stroganoff", "Bell's palsy", "Bobby", "Bougainvillea",
+        "Bowie knife", "Brisbane", "Broca's area", "Brougham", "Brucellosis", "Buddleia", "Bunsen burner", "Camellia",
+        "Carolina", "Casanova", "Chateaubriand", "Chauvinism", "Chesterfield", "Clementine", "Copernicium", "Coulomb",
+        "Crohn's disease", "Curie", "Curium", "Dalton", "Darwin", "Decibel", "Derringer", "Dewar flask",
+        "Doppler effect", "Down syndrome", "Draconian", "Einsteinium", "Epicurean", "Erlenmeyer flask",
+        "Eustachian tube", "Fallopian tube", "Farad", "Fermium", "Forsythia", "Freesia", "Freudian slip",
+        "Gatling gun", "Gauss", "Geiger counter", "Georgia", "Gerrymander", "Golgi apparatus", "Graves' disease",
+        "Hansom cab", "Hertz", "Hobart", "Hobson's choice", "Hodgkin's lymphoma", "Huntington's disease",
+        "Jacquard loom", "Joule", "Kaposi's sarcoma", "Kelvin", "Lamington", "Listeria", "Lobelia", "Louisiana",
+        "Macadam", "Mackintosh", "Mae West", "Maecenas", "Maryland", "Masochism", "Maudlin", "Mauritius", "Mausoleum",
+        "Maxim gun", "Maxwell", "Melbourne", "Mendelevium", "Mohs scale", "Molotov cocktail", "Morse code", "Newton",
+        "Nobelium", "Oersted", "Ohm", "Pap smear", "Parkinson's disease", "Pascal", "Pennsylvania", "Petri dish",
+        "Philippines", "Pitot tube", "Ponzi scheme", "Purkinje cell", "Pyrrhic victory", "Quisling", "Raglan",
+        "Rankine", "Réaumur", "Rhodesia", "Richter scale", "Roentgen", "Sadism", "Salmonella", "Scrooge", "Sequoia",
+        "Shigella", "Shirley Temple", "Sievert", "Simony", "Socratic method", "Sousaphone", "Stradivarius", "Svengali",
+        "Sydney", "Tasmania", "Tawdry", "Tesla", "Tourette's syndrome", "Vancouver", "Venturi effect", "Victoria",
+        "Washington", "Weber", "Wisteria", "Zinnia"
       ]
     },
     {
@@ -375,6 +473,15 @@
       "rejects": [
         { "match": ["dog", "dogs", "cat", "cats"], "why": "Pets, not wild animals." },
         { "match": ["lion", "tiger", "elephant", "giraffe", "penguin"], "why": "Only in the zoo." }
+      ],
+      "lexicon": [
+        "Ants", "Beetles", "Black redstarts", "Blackbirds", "Blackcaps", "Blue tits", "Bluebottles", "Bullfinches",
+        "Bumblebees", "Butterflies", "Canada geese", "Centipedes", "Chaffinches", "Chiffchaffs", "Cicadas",
+        "Collared doves", "Coots", "Crickets", "Dunnocks", "Earwigs", "Flies", "Geese", "Goldfinches", "Great tits",
+        "Greenfinches", "Harvestmen", "Hooded crows", "House martins", "Hoverflies", "Ladybirds", "Little egrets",
+        "Little owls", "Long-tailed tits", "Millipedes", "Moorhens", "Mosquitoes", "Moths", "Newts", "Pied wagtails",
+        "Ravens", "Rooks", "Shrews", "Silverfish", "Slow worms", "Sparrowhawks", "Stag beetles", "Swallows",
+        "Thrushes", "Voles", "Wood mice", "Wood pigeons", "Woodlice", "Woodpeckers", "Wrens"
       ]
     },
     {
@@ -429,6 +536,15 @@
       "rejects": [
         { "match": ["clouds", "cloud", "fog", "mist"], "why": "Climb a mountain and you are standing in one." },
         { "match": ["back of your head", "wind", "air", "music"], "why": "Wrong way round. You can feel that one, but not see it." }
+      ],
+      "lexicon": [
+        "A blood moon", "A constellation", "A glint", "A glory", "A glow", "A hallucination", "A lens flare",
+        "A light pillar", "A nebula", "A spectrum", "A subsun", "A supermoon", "A transit of Venus", "Aldebaran",
+        "An illusion", "Antares", "Arcturus", "Augmented reality", "Betelgeuse", "Bokeh", "Canopus", "Capella",
+        "Cassiopeia", "Caustics", "Crepuscular rays", "Gegenschein", "Glare", "Moon dogs", "Orion", "Orion's belt",
+        "Pegasus", "Phosphenes", "Polaris", "Rigel", "Saturn's rings", "Scorpius", "Sirius", "Sunspots",
+        "The harvest moon", "The Orion Nebula", "The Southern Cross", "The sun's corona", "The vanishing point",
+        "Twilight", "Ursa Major", "Vega", "Zodiacal light"
       ]
     }
   ]

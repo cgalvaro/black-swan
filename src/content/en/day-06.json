@@ -63,6 +63,20 @@
       ],
       "rejects": [
 
+      ],
+      "lexicon": [
+        "A Bible", "A bin", "A cot", "A door", "A painting", "A toilet", "A vase", "A window", "Air freshener",
+        "Armchair", "Ashtray", "Bath mat", "Bathroom cabinet", "Bed sheets", "Bedside table", "Bedspread", "Beer",
+        "Blinds", "Body lotion", "Bunk beds", "Carpet", "Ceiling fan", "Ceiling light", "Chandelier",
+        "Chest of drawers", "Chocolate bars", "Clothes rail", "Coat hooks", "Coffee sachets", "Coffee table", "Comb",
+        "Conditioner", "Crisps", "Cushions", "Deadbolt", "Door chain", "Dressing table", "Drinking glasses", "Duvet",
+        "Earplugs", "Ethernet port", "Eye mask", "Feedback card", "Floor lamp", "Flowers", "Fruit bowl", "Grab rail",
+        "Hairbrush", "Hand sanitiser", "Headboard", "Heater", "Information folder", "Light bulbs", "Light switch",
+        "Mattress", "Microwave", "Milk pots", "Mini bottles of spirits", "Mugs", "Ottoman", "Peanuts", "Phone charger",
+        "Pillowcases", "Power sockets", "Radiator", "Razor", "Rollaway bed", "Rug", "Shaving kit", "Shoe rack",
+        "Shower", "Shower curtain", "Shower gel", "Shower head", "Shutters", "Sink", "Sofa", "Sofa bed", "Soft drinks",
+        "Sprinkler", "Sugar sachets", "Taps", "Tea bags", "Thermostat", "Tiles", "Tissues", "Toaster", "Toilet paper",
+        "Toilet seat", "Umbrella", "USB port", "Wall lights", "Wallpaper", "Wine glasses"
       ]
     },
     {
@@ -135,6 +149,33 @@
       "rejects": [
         { "match": ["einstein", "albert einstein", "newton", "isaac newton"], "why": "That one is excluded." },
         { "match": ["frankenstein", "doctor frankenstein"], "why": "Fictional. So is the monster." }
+      ],
+      "lexicon": [
+        "Abdus Salam", "Al-Biruni", "Albert Michelson", "Alfred Nobel", "Alfred Russel Wallace", "Alfred Wegener",
+        "Andreas Vesalius", "Annie Jump Cannon", "Antonie van Leeuwenhoek", "Arthur Eddington",
+        "Augustin-Jean Fresnel", "Barbara McClintock", "Benjamin Franklin", "Bernhard Riemann", "Blaise Pascal",
+        "Carl Woese", "Caroline Herschel", "Cecilia Payne-Gaposchkin", "Charles Babbage", "Charles Lyell",
+        "Charles Richter", "Chien-Shiung Wu", "Christiaan Huygens", "Claude Bernard", "Claude Shannon",
+        "Claudius Ptolemy", "Clyde Tombaugh", "Craig Venter", "CV Raman", "David Hilbert", "Dorothy Hodgkin",
+        "Edward Jenner", "Edward O. Wilson", "Edward Teller", "Edward Witten", "Émilie du Châtelet", "Enrico Fermi",
+        "Eratosthenes", "Ernest Lawrence", "Ernst Haeckel", "Ernst Mayr", "Évariste Galois", "Francis Collins",
+        "Francis Galton", "François Englert", "Fritz Haber", "Galen", "Georg Cantor", "George Gamow", "Georges Cuvier",
+        "Georges Lemaître", "Gertrude Elion", "Gottfried Leibniz", "Grace Hopper", "Hans Bethe",
+        "Hans Christian Ørsted", "Henri Becquerel", "Henri Poincaré", "Henrietta Swan Leavitt", "Henry Cavendish",
+        "Hermann von Helmholtz", "Homi Bhabha", "Humphry Davy", "Ignaz Semmelweis", "Irène Joliot-Curie",
+        "Jacques Cousteau", "Jagadish Chandra Bose", "James Clerk Maxwell", "Jean-Baptiste Lamarck", "Jennifer Doudna",
+        "JJ Thomson", "Jocelyn Bell Burnell", "John Herschel", "John von Neumann", "Jonas Salk", "Jöns Berzelius",
+        "Joseph Fourier", "Joseph Lister", "Joseph Priestley", "Joseph-Louis Lagrange", "Julian Huxley", "Kary Mullis",
+        "Katherine Johnson", "Kurt Gödel", "Lev Landau", "Linus Pauling", "Lord Kelvin", "Louis de Broglie",
+        "Louis Leakey", "Ludwig Boltzmann", "Lynn Margulis", "Marcello Malpighi", "Maria Goeppert Mayer",
+        "Marie Tharp", "Mary Leakey", "Maurice Wilkins", "Max Born", "Mikhail Lomonosov", "Murray Gell-Mann",
+        "Nikolai Lobachevsky", "Nikolai Vavilov", "Norbert Wiener", "Norman Borlaug", "Oliver Sacks", "Otto Hahn",
+        "Paul Dirac", "Paul Ehrlich", "Paul Erdős", "Pierre Curie", "Pierre de Fermat", "Pierre-Simon Laplace",
+        "Rachel Carson", "René Descartes", "Richard Dawkins", "Richard Owen", "Rita Levi-Montalcini", "Robert Koch",
+        "Robert Millikan", "Ronald Fisher", "Sheldon Glashow", "Sofia Kovalevskaya", "Sophie Germain",
+        "Stephen Jay Gould", "Steven Weinberg", "Subrahmanyan Chandrasekhar", "Svante Arrhenius", "Sylvia Earle",
+        "Theodosius Dobzhansky", "Thomas Henry Huxley", "Thomas Hunt Morgan", "Tim Berners-Lee", "Tu Youyou",
+        "Vera Rubin", "Wilhelm Röntgen", "William Harvey", "William Herschel", "Wolfgang Pauli", "Zhang Heng"
       ]
     },
     {
@@ -195,6 +236,18 @@
         { "match": ["eggs"], "why": "Sold by the dozen, mostly." },
         { "match": ["milk", "petrol", "gas", "water", "wine", "beer"], "why": "Sold by volume." },
         { "match": ["carpet", "fabric", "rope"], "why": "Sold by the metre." }
+      ],
+      "lexicon": [
+        "Aluminium", "Bacon", "Beeswax", "Beetroot", "Bird seed", "Boiled sweets", "Brie", "Broccoli", "Cabbage",
+        "Cement", "Charcoal", "Cheddar", "Chickpeas", "Chilli flakes", "Cinnamon", "Clams", "Cobalt", "Cocoa beans",
+        "Cod", "Courgettes", "Couscous", "Cumin", "Dates", "Dog food", "Dried fruit", "Dry ice", "Duck", "Fertiliser",
+        "Fudge", "Granola", "Gummy bears", "Haddock", "Hazelnuts", "Iron ore", "Jelly beans", "Kidney beans", "Lead",
+        "Leeks", "Liquorice", "Lithium", "Liver", "Mackerel", "Maize", "Marshmallows", "Marzipan", "Muesli", "Mussels",
+        "Mutton", "Nickel", "Nougat", "Oats", "Octopus", "Oranges", "Paprika", "Parmesan", "Parsnips", "Pâté",
+        "Peaches", "Pears", "Pistachios", "Platinum", "Plums", "Popcorn", "Prosciutto", "Pumpkin seeds", "Quinoa",
+        "Raisins", "Roast beef", "Salt", "Sausages", "Semolina", "Sherbet", "Soybeans", "Split peas", "Squid", "Steel",
+        "Strawberries", "Sultanas", "Sunflower seeds", "Sweet potatoes", "Tin", "Tobacco", "Toffee", "Tuna", "Turkey",
+        "Turmeric", "Uranium", "Veal", "Venison", "Walnuts", "Wood pellets", "Zinc"
       ]
     },
     {
@@ -255,6 +308,21 @@
       ],
       "rejects": [
         { "match": ["violin", "viola", "cello", "double bass", "flute", "oboe", "clarinet", "bassoon", "trumpet", "french horn", "horn", "trombone", "tuba", "timpani", "harp", "piano", "triangle", "cymbals", "xylophone", "celesta", "glockenspiel", "piccolo"], "why": "That one is in the orchestra." }
+      ],
+      "lexicon": [
+        "Alphorn", "Archlute", "Aulos", "Autoharp", "Baglama", "Bajo sexto", "Balafon", "Bandoneon", "Bandura",
+        "Banhu", "Banjolele", "Bansuri", "Baritone horn", "Barrel organ", "Bawu", "Bayan", "Berimbau", "Bombo",
+        "Bones", "Bugle", "Calliope", "Cavaquinho", "Cimbalom", "Cittern", "Clavichord", "Concertina", "Conch shell",
+        "Cornet", "Crumhorn", "Crwth", "Cuatro", "Cuica", "Darbuka", "Dhol", "Dholak", "Dizi", "Domra", "Drum machine",
+        "Electronic drum pad", "Euphonium", "Fife", "Flugelhorn", "Frame drum", "Gamelan", "Gaohu", "Gayageum",
+        "Geomungo", "Ghatam", "Gittern", "Glass harmonica", "Guitarron", "Guqin", "Gusle", "Haegeum",
+        "Hardanger fiddle", "Harmonium", "Hichiriki", "Hulusi", "Jug", "Kanjira", "Kantele", "Kemence", "Khartal",
+        "Kithara", "Kobza", "Kora", "Liuqin", "Lute", "Lyre", "Mandocello", "Mandola", "Marimbula", "Melodeon",
+        "Mridangam", "Ney", "Ngoni", "Nyckelharpa", "Pakhawaj", "Pandeiro", "Panpipes", "Pipa", "Pochette", "Psaltery",
+        "Qanun", "Quena", "Rackett", "Rebec", "Requinto", "Riq", "Ruan", "Sampler", "Santoor", "Sarod", "Saz",
+        "Shakuhachi", "Shawm", "Shehnai", "Shekere", "Sheng", "Sho", "Shofar", "Slide whistle", "Suona", "Surdo",
+        "Tabor", "Taiko", "Talking drum", "Tamborim", "Tanpura", "Theorbo", "Tiple", "Tongue drum", "Udu", "Veena",
+        "Vihuela", "Viol", "Washtub bass", "Xun", "Yangqin", "Zampona", "Zurna"
       ]
     },
     {
@@ -309,6 +377,9 @@
       "rejects": [
         { "match": ["mood ring", "traffic lights", "leaves", "autumn leaves", "hair"], "why": "Not an animal." },
         { "match": ["polar bear"], "why": "White all year. Its skin is black, though." }
+      ],
+      "lexicon": [
+        "Blue-ringed octopus", "Brill", "Turbot"
       ]
     },
     {
@@ -372,6 +443,12 @@
         { "match": ["umbrella", "spectacles", "printing press", "clock", "compass"], "why": "Centuries older." },
         { "match": ["typewriter"], "why": "From the 1860s, yes, but hardly used every day now." },
         { "match": ["internet", "television", "tv", "smartphone", "aeroplane", "plane"], "why": "Twentieth century." }
+      ],
+      "lexicon": [
+        "A mackintosh", "A postbox", "A thermostat", "An electric drill", "An electric fan", "Cash register",
+        "Cornflakes", "Crisps", "Dental floss", "Linoleum", "Motorcycle", "Peanut butter", "Petroleum jelly",
+        "Portland cement", "Revolving door", "The QWERTY keyboard", "The train", "The underground railway",
+        "Worcestershire sauce"
       ]
     },
     {
@@ -429,6 +506,14 @@
       ],
       "rejects": [
         { "match": ["plate", "egg", "vase", "window", "bone", "bones", "pencil", "mirror"], "why": "That one needs a hand, or a floor." }
+      ],
+      "lexicon": [
+        "A barrier", "A budget", "A ceasefire", "A chain", "A commandment", "A connection", "A diet", "A dream",
+        "A drought", "A fever", "A formula", "A friendship", "A glass ceiling", "A heatwave", "A lockdown", "A lull",
+        "A partnership", "A password", "A plateau", "A precedent", "A quarantine", "A relationship", "A resolution",
+        "A rhythm", "A sequence", "A signal", "A stereotype", "A taboo", "A treaty", "A trend", "A truce", "An alibi",
+        "An alliance", "An embargo", "An engagement", "An impasse", "Clouds", "Composure", "Concentration",
+        "Encryption", "Momentum", "Morale", "The calm", "The mood", "The peace", "The tension", "Your stride"
       ]
     }
   ]

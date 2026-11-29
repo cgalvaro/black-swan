@@ -10,6 +10,7 @@ import { SEALS_PER_DAY } from './score.js';
 
 export const RESULTS_KEY = 'blackswan.results.v1';
 export const SESSION_KEY = 'blackswan.session.v1';
+export const DUEL_KEY = 'blackswan.duel';
 
 /** @type {Map<string, string>} */
 const memory = new Map();
@@ -115,12 +116,28 @@ export function stats(lang, now = new Date()) {
   };
 }
 
-/** Forget every result and session. */
+/**
+ * Remember the duel link a visitor arrived by before playing, so the comparison can be shown when they
+ * finish. Only the most recent one is kept (one slot, scoped to its puzzle and language).
+ * @param {Lang} lang @param {number} puzzleNo @param {string} code
+ */
+export function rememberDuel(lang, puzzleNo, code) {
+  write(DUEL_KEY, { lang, puzzleNo, code });
+}
+
+/** The remembered duel code for this puzzle, or null (another date or language is ignored). @param {Lang} lang @param {number} puzzleNo */
+export function getDuel(lang, puzzleNo) {
+  const d = read(DUEL_KEY);
+  return d.lang === lang && d.puzzleNo === puzzleNo && typeof d.code === 'string' ? d.code : null;
+}
+
+/** Forget every result, session and remembered duel. */
 export function reset() {
   memory.delete(RESULTS_KEY);
   memory.delete(SESSION_KEY);
+  memory.delete(DUEL_KEY);
   const ls = storage();
-  try { ls?.removeItem(RESULTS_KEY); ls?.removeItem(SESSION_KEY); } catch { /* blocked */ }
+  try { ls?.removeItem(RESULTS_KEY); ls?.removeItem(SESSION_KEY); ls?.removeItem(DUEL_KEY); } catch { /* blocked */ }
 }
 
 /**
@@ -146,4 +163,4 @@ export function recordSheet(session, sheet) {
   return next;
 }
 
-export const store = { getSession, saveSession, clearSession, getResult, saveResult, allResults, stats, reset };
+export const store = { getSession, saveSession, clearSession, getResult, saveResult, allResults, stats, reset, rememberDuel, getDuel };

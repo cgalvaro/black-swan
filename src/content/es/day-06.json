@@ -59,6 +59,34 @@
         { "a": "Cantar", "w": 1, "alt": ["cantar en la ducha"] }
       ],
       "rejects": [
+
+      ],
+      "lexicon": [
+        "Abrir el grifo", "Abrir la nevera", "Acariciar al gato", "Acariciar al perro", "Apartar la manta",
+        "Atarme los cordones", "Batido de proteínas", "Calentar el coche", "Calentar leche",
+        "Cambiar agua de la pecera", "Cambiar el pañal", "Carraspear", "Churros con chocolate", "Comer bizcocho",
+        "Comer bollería", "Comer cereales", "Comer fruta", "Comer galletas", "Comer magdalenas", "Comer pan",
+        "Comer yogur", "Contestar mensajes", "Dar de comer al perro", "Dar el biberón", "Encender el portátil",
+        "Encender la calefacción", "Encender la luz", "Enjuagarme la boca", "Escuchar mensajes de voz",
+        "Escuchar podcasts", "Estornudar", "Exprimir naranjas", "Frotarme los ojos", "Hacer abdominales",
+        "Hacer gofres", "Hacer huevos revueltos", "Hacer la lista de tareas", "Hacer sentadillas", "Hacer tortitas",
+        "Hervir agua", "Huevos fritos", "Ir a por el pan", "Lavarme el pelo", "Lavarme las manos",
+        "Limpiar la arenera", "Limpiar las gafas", "Llamar a mi madre", "Medirme la glucemia",
+        "Medirme la temperatura", "Mirar el calendario", "Mirar la fecha", "Mirar las redes sociales",
+        "Mirar por la ventana", "Mirarme en el espejo", "Moler el café", "Muesli", "Oler el café",
+        "Ordenar la habitación", "Pan con aceite", "Pan con mantequilla", "Pasar el hilo dental",
+        "Pensar en el trabajo", "Pintarme los labios", "Planchar", "Planificar el día", "Poner el lavavajillas",
+        "Ponerme crema hidratante", "Ponerme desodorante", "Ponerme el reloj", "Ponerme el sujetador",
+        "Ponerme el uniforme", "Ponerme la bata", "Ponerme la camiseta", "Ponerme la insulina",
+        "Ponerme las lentillas", "Ponerme las medias", "Ponerme los auriculares", "Ponerme los calcetines",
+        "Ponerme los pantalones", "Ponerme los pendientes", "Ponerme los zapatos", "Ponerme perfume",
+        "Ponerme protector solar", "Ponerme ropa de deporte", "Preparar la mochila", "Quitar la escarcha del coche",
+        "Quitarme el antifaz", "Quitarme el pijama", "Quitarme las legañas", "Quitarme los tapones", "Respirar hondo",
+        "Rezar", "Sacar la basura", "Secarme el pelo", "Sentarme en la cama", "Silbar", "Sonreír", "Suspirar",
+        "Tachar el día del calendario", "Tararear", "Tender la ropa", "Tomar cacao", "Tomar leche", "Tomar mate",
+        "Tomar té", "Tomar una infusión", "Tomar vitaminas", "Tomar zumo de naranja", "Tomarme la tensión",
+        "Tomarme las pastillas", "Tortilla francesa", "Toser", "Tostadas con mermelada", "Usar el inhalador",
+        "Vaciar el lavavajillas", "Ver vídeos", "Vestir a los niños"
       ]
     },
     {
@@ -112,6 +140,9 @@
       "rejects": [
         { "match": ["manzana", "pera", "melocoton", "uva", "fresa", "ciruela", "cereza", "albaricoque"], "why": "Esa se come con piel." },
         { "match": ["kumquat"], "why": "El kumquat se come entero, con piel y todo." }
+      ],
+      "lexicon": [
+        "Atemoya", "Duku", "Lansón", "Tangelo"
       ]
     },
     {
@@ -188,6 +219,22 @@
       "rejects": [
         { "match": ["batman", "superman", "spiderman", "harry potter"], "why": "Ese es el bueno." },
         { "match": ["shrek"], "why": "Ogro, sí. Villano, no." }
+      ],
+      "lexicon": [
+        "Bane", "Barón Harkonnen", "Biff Tannen", "Brainiac", "Bruja de Hansel y Gretel", "Buffalo Bill",
+        "Calavera Roja", "Candyman", "Capitán Barbossa", "Chernabog", "Chucky", "Claude Frollo", "Clayton",
+        "Conde Dooku", "Conde Orlok", "Cutler Beckett", "Damien", "Davy Jones", "Doctor Evil", "Doctor Facilier",
+        "Doctor Muerte", "Doctor No", "Doctor Octopus", "Doctor Robotnik", "Dos Caras", "Duende Verde", "Ego",
+        "El Acertijo", "El Buitre", "El Espantapájaros", "El gigante de las habichuelas", "El Pingüino", "Frank Booth",
+        "General Grievous", "General Zod", "Ghostface", "Gobernador Ratcliffe", "Gordon Gekko",
+        "Gríma Lengua de Serpiente", "Hans Gruber", "Hela", "Hopper", "Jabba el Hutt", "Jack Torrance", "Jareth",
+        "Jason Voorhees", "Jigsaw", "Killmonger", "Kylo Ren", "Lady Tremaine", "Le Chiffre", "Leatherface",
+        "Lex Luthor", "Lord Business", "Lord Shen", "Madame Medusa", "Mal", "Margaret White", "Max Zorin",
+        "Mefistófeles", "Michael Myers", "Ming el Misericordioso", "Miss Hannigan", "Mr. Big", "Mr. Freeze",
+        "Mysterio", "Oddjob", "Oogie Boogie", "Patrick Bateman", "Pete el Pata", "Pinhead", "Príncipe Juan",
+        "Ra's al Ghul", "Ratigan", "Rey Brujo de Angmar", "Ronan el Acusador", "Sadako", "Samara", "Scaramanga",
+        "Señora Danvers", "Shan Yu", "Sheriff de Nottingham", "Sinestro", "Snoke", "Stromboli", "Tai Lung", "Ultrón",
+        "Vector", "Wilson Fisk", "Yago", "Zemo", "Zira"
       ]
     },
     {
@@ -261,6 +308,17 @@
         { "match": ["che"], "why": "En Valencia también se dice, y mucho." },
         { "match": ["coche", "movil", "ordenador", "zumo", "vale"], "why": "Esa es de aquí." },
         { "match": ["carro", "plata", "jugo", "manejar", "saco", "cuadra", "departamento", "pararse", "camion", "vaina", "mina", "colectivo", "pitillo", "pana", "banqueta", "ahorita", "frijol", "chequear"], "why": "En España también se dice, aunque a veces signifique otra cosa." }
+      ],
+      "lexicon": [
+        "Abarrotes", "Ajiaco", "Ándale", "Anticucho", "Atole", "Audífonos", "Bandeja paisa", "Betabel", "Billetera",
+        "Brasier", "Cachapa", "Cajeta", "Cajuela", "Calabacita", "Camote", "Capulín", "Cempasúchil", "Cenote",
+        "Chacra", "Chamarra", "Chamoy", "Champurrado", "Changarro", "Chequera", "Chícharo", "Chilaquiles", "Clóset",
+        "Comal", "Compa", "Cubrebocas", "Cuy", "Ejote", "Enchilada", "Engrapadora", "Epazote", "Esquites", "Frazada",
+        "Gaveta", "Gripa", "Guajolote", "Güero", "Hacer fila", "Hallaca", "Híjole", "Huitlacoche", "Jocoque",
+        "Lavamanos", "Lonchera", "Malteada", "Mande", "Maní", "Mezclilla", "Michelada", "Molcajete", "Ni modo",
+        "Nomás", "Ñapa", "Ocote", "Orita", "Overol", "Pantaloneta", "Parquear", "Pebre", "Pizarrón", "Ponchar",
+        "Pozole", "Pulpería", "Pulque", "Pupusa", "Qué onda", "Quilombo", "Quinceañera", "Tamal", "Tejocote", "Tereré",
+        "Tianguis", "Vato", "Vuelto", "Zanate", "Zopilote", "Zorrillo"
       ]
     },
     {
@@ -327,6 +385,15 @@
       "rejects": [
         { "match": ["romero", "tomillo", "menta", "albahaca", "laurel", "oregano"], "why": "Esa también se come, aunque sea en un guiso." },
         { "match": ["olivo", "girasol", "trigo", "maiz", "vid"], "why": "Su fruto o su semilla se come." }
+      ],
+      "lexicon": [
+        "Abacá", "Alerce", "Alhelí", "Anturio", "Árnica", "Aspidistra", "Azalea", "Balsa", "Buganvilla", "Cala",
+        "Calathea", "Carrizo", "Cedro", "Ceiba", "Cortadera", "Crotón", "Dedalera", "Equiseto", "Estramonio",
+        "Filodendro", "Fresno", "Gardenia", "Gladiolo", "Glicina", "Gualda", "Guayule", "Gutapercha", "Hamamelis",
+        "Hortensia", "Iroko", "Jacinto", "Jara", "Jojoba", "Kenaf", "Lirio", "Mandrágora", "Musgo esfagno", "Narciso",
+        "Olmo", "Pachulí", "Palisandro", "Palo de Campeche", "Palo santo", "Petunia", "Quina", "Rafia", "Ramio",
+        "Retama", "Rododendro", "Rubia", "Sándalo", "Saponaria", "Sauce", "Secuoya", "Teca", "Tejo", "Tung",
+        "Valeriana", "Vetiver", "Ylang-ylang"
       ]
     },
     {
@@ -383,6 +450,14 @@
         { "match": ["real"], "why": "El real brasileño se usa, y mucho." },
         { "match": ["peso"], "why": "Medio continente sigue pagando en pesos." },
         { "match": ["bitcoin"], "why": "Esa se usa, para bien o para mal." }
+      ],
+      "lexicon": [
+        "Altyn", "Anna", "Antoniniano", "Ardite", "As romano", "Asignado", "Áureo", "Blanca", "Bolívar soberano",
+        "Chervonets", "Cornado", "Corona austrohúngara", "Corona checoslovaca", "Cruzado", "Cruzado novo", "Dárico",
+        "Denga", "Denier", "Dinar yugoslavo", "Dobla", "Dólar continental", "Estátera", "Excelente", "Farthing",
+        "Folis", "Groschen", "Guinea", "Heller", "Karbovanets", "Kreuzer", "Lev búlgaro", "Libra israelí",
+        "Medio duro", "Mil réis", "Mon", "Napoleón", "Ostmark", "Pengő", "Pfennig", "Pice", "Quinario", "Reichsmark",
+        "Ryō", "Siclo", "Sol de oro", "Sólidus", "Sou", "Sueldo", "Tetradracma", "Tornés", "Zaire"
       ]
     },
     {
@@ -435,6 +510,10 @@
       ],
       "rejects": [
         { "match": ["perro", "gato", "caballo", "mono", "renacuajo", "lagartija"], "why": "Eso es un animal." }
+      ],
+      "lexicon": [
+        "Constelación de Escorpio", "Espermatozoide", "Lazo", "Letra g", "Letra j", "Letra p", "Letra y", "Monopatín",
+        "Peine de cola", "Tabla de surf"
       ]
     }
   ]

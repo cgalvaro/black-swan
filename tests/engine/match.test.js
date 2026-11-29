@@ -1,7 +1,7 @@
 // @ts-check
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judge, setJudge, resolveUncharted } from '../../src/engine/index.js';
+import { judge, suggest, setJudge, resolveUncharted } from '../../src/engine/index.js';
 import { damerau } from '../../src/engine/match.js';
 import { fixtureDay } from './helpers.js';
 /** @typedef {import('../../src/types').Prompt} Prompt */
@@ -69,7 +69,7 @@ test('accents, articles and Spanish plurals', () => {
   assert.equal(ok(cajon, 'encendedores', 'es').display, 'Mecheros');
   assert.equal(ok(cajon, 'cartas de amor', 'es').display, 'Cartas de amor');
   assert.equal(reason(cajon, 'los calcetines', 'es'), 'listed');
-  assert.equal(reason(cajon, 'un cajón', 'es'), 'echo');
+  assert.equal(reason(cajon, 'un cajón', 'es'), 'unknown');
 });
 
 test('fuzzy accepts one slip on 5 to 8 letters and two on longer keys', () => {
@@ -84,11 +84,11 @@ test('fuzzy accepts one slip on 5 to 8 letters and two on longer keys', () => {
 });
 
 test('fuzzy refuses short keys, too many slips and numbers', () => {
-  assert.equal(ok(drawer, 'kees').tier, 'uncharted'); // "key" is too short to fuzz
-  assert.equal(ok(farm, 'trectar').tier, 'uncharted'); // two slips on 7 letters
+  assert.equal(reason(drawer, 'kees'), 'unknown'); // "key" is too short to fuzz
+  assert.equal(reason(farm, 'trectar'), 'unknown'); // two slips on 7 letters
   /** @type {Prompt} */
   const years = { id: 'en-x-1', theme: 'history', kind: 'open', level: 'hard', text: 'A year to remember.', clusters: [{ a: '1984', w: 900 }, { a: '1066', w: 100 }] };
-  assert.equal(ok(years, '1985').tier, 'uncharted');
+  assert.equal(reason(years, '1985'), 'unknown');
   assert.equal(ok(years, '1984').display, '1984');
 });
 
@@ -97,7 +97,8 @@ test('an exact key always beats a fuzzy neighbour, and fuzzy ties go to the heav
   assert.equal(ok(farm, 'house').display, 'House');
   assert.equal(ok(farm, 'moose').display, 'Moose');
   assert.equal(ok(farm, 'mouse').display, 'Mouse');
-  assert.equal(ok(farm, 'mice').tier, 'uncharted');
+  assert.equal(ok(farm, 'mice').tier, 'uncharted'); // on the lexicon, not in the flock
+  assert.equal(ok(farm, 'mice').display, 'Mice');
   assert.equal(ok(farm, 'hoose').display, 'Horse'); // one slip from horse, house and moose
   assert.equal(ok(farm, 'mousse').display, 'Mouse'); // one from mouse, two from moose
   assert.equal(damerau('hoose', 'house', 1), 1);
@@ -110,8 +111,8 @@ test('containment: a known key of 4+ letters with at most two extra words', () =
   assert.equal(v.matchKind, 'fuzzy');
   assert.equal(ok(farm, 'barn owl chick').display, 'Barn owl');
   assert.equal(ok(farm, 'old john deere').display, 'Tractor');
-  assert.equal(ok(farm, 'very big red tractor').tier, 'uncharted'); // three extra words
-  assert.equal(ok(drawer, 'car keys').tier, 'uncharted'); // "key" is under 4 letters
+  assert.equal(reason(farm, 'very big blue tractor'), 'unknown'); // three extra words
+  assert.equal(ok(drawer, 'car keys').tier, 'uncharted'); // on the lexicon; "key" is under 4 letters, so no containment
 });
 
 test('reject list carries its reason', () => {
@@ -120,25 +121,94 @@ test('reject list carries its reason', () => {
   assert.equal(reason(farm, 'the unicorns'), 'listed');
 });
 
-test('empty, too long, gibberish and echo', () => {
+test('empty and too long are rejected; anything off the list is unknown', () => {
   assert.equal(reason(drawer, ''), 'empty');
   assert.equal(reason(drawer, '    '), 'empty');
   assert.equal(reason(drawer, 'x'.repeat(20) + ' ' + 'y'.repeat(20)), 'too-long'); // 41 chars
   assert.equal(reason(drawer, 'one two three four five six'), 'too-long');
-  assert.equal(ok(drawer, 'one two three four five').tier, 'uncharted');
-  for (const g of ['xkcdqwrtz', 'aaaa', 'a', '!!!', 'astrnghtsk', 'zzzz zzzz']) {
-    assert.equal(reason(drawer, g), 'gibberish', g);
+  assert.equal(ok(drawer, 'one two three four five').tier, 'uncharted'); // on the lexicon
+  for (const g of ['xyz', 'xkcdqwrtz', 'aaaa', 'a', '!!!', 'zzzz zzzz', 'a drawer', 'ten years', 'people keep things', 'drawer liner']) {
+    assert.equal(reason(drawer, g), 'unknown', g);
   }
-  assert.equal(reason(drawer, 'a drawer'), 'echo');
-  assert.equal(reason(drawer, 'ten years'), 'echo');
-  assert.equal(reason(drawer, 'people keep things'), 'echo');
-  assert.equal(ok(drawer, 'drawer liner paper').tier, 'uncharted'); // shares 1 of 3 words
+  assert.equal(ok(drawer, 'drawer liner paper').tier, 'uncharted');
+  assert.equal(reason(farm, 'the unicorns'), 'listed'); // the reject list still comes first
+});
+
+test('a missing or empty lexicon changes nothing', () => {
+  const bare = { ...drawer, lexicon: undefined };
+  const empty = { ...drawer, lexicon: [] };
+  for (const p of [bare, empty]) {
+    assert.equal(ok(p, 'batteries').display, 'Batteries');
+    assert.equal(reason(p, 'a broken umbrella'), 'unknown');
+    assert.deepEqual(suggest(p, 'en', 'umb'), []);
+    assert.deepEqual(suggest(p, 'en', 'bat'), ['Batteries']);
+  }
+});
+
+test('lexicon hits are uncharted and show the lexicon entry', () => {
+  const v = ok(drawer, 'broken umbrella'); // article folded
+  assert.equal(v.tier, 'uncharted');
+  assert.equal(v.display, 'A broken umbrella');
+  assert.equal(v.raw, 'broken umbrella');
+  assert.equal(v.canonical, null);
+  assert.equal(ok(drawer, 'umbrella old').display, 'Old umbrella'); // token set
+  assert.equal(ok(drawer, 'ice cube tary').display, 'Ice cube tray'); // fuzzy
+  assert.equal(ok(drawer, 'an old umbrella handle').display, 'Old umbrella'); // containment
+  assert.equal(ok(farm, 'a goat shed', 'en', 'white').baseMetres, 20);
+});
+
+test('a cluster beats a lexicon entry that matches equally', () => {
+  /** @type {Prompt} */
+  const both = { ...drawer, lexicon: ['Keys', 'Battery', 'Batteries!', 'Rubber bandz'] };
+  const k = ok(both, 'keys');
+  assert.equal(k.tier, 'pale'); // cluster "Keys" (150), not an uncharted lexicon hit
+  assert.equal(k.canonical, 'Keys');
+  assert.equal(ok(both, 'battery').canonical, 'Batteries'); // alias beats lexicon on the same key
+  assert.equal(ok(both, 'rubber bands').canonical, 'Rubber bands'); // exact cluster beats a fuzzy lexicon neighbour
+  assert.equal(ok(both, 'rubber bandx').matchKind, 'fuzzy'); // one slip from both; the cluster wins the tie
+  assert.equal(ok(both, 'rubber bandx').canonical, 'Rubber bands');
+  assert.equal(ok(both, 'rubber bandz').tier, 'uncharted'); // an exact lexicon hit beats a fuzzy cluster
+});
+
+test('suggest: prefixes first, then word prefixes, then fuzzy; alphabetical, never by weight', () => {
+  assert.deepEqual(suggest(drawer, 'en', 'b'), []); // fewer than two letters
+  assert.deepEqual(suggest(drawer, 'en', ' b '), []);
+  assert.deepEqual(suggest(drawer, 'en', ''), []);
+  // whole-answer prefix first (alphabetical), then a word prefix
+  assert.deepEqual(suggest(drawer, 'en', 'ba'), ['Batteries', 'Rubber bands']);
+  const ke = suggest(drawer, 'en', 'ke');
+  assert.deepEqual(ke, ['Keys', 'Allen keys', 'Car keys']); // Keys (prefix), then word-prefix matches A to Z
+  // an alias returns its cluster's canonical text, once
+  assert.deepEqual(suggest(drawer, 'en', 'elastic'), ['Rubber bands']);
+  assert.deepEqual(suggest(drawer, 'en', 'take out'), ['Takeaway menus']);
+  // lexicon entries are candidates, accents and case do not matter
+  assert.deepEqual(suggest(drawer, 'en', 'UMBRE'), ['A broken umbrella', 'Old umbrella']);
+  assert.deepEqual(suggest(cajon, 'es', 'bateri'), ['Pilas']);
+  // fuzzy, same distance rules as the judge
+  assert.deepEqual(suggest(drawer, 'en', 'baterys'), ['Batteries']);
+  assert.deepEqual(suggest(drawer, 'en', 'xyz'), []);
+  assert.equal(suggest(drawer, 'en', 'ke', 2).length, 2);
+});
+
+test('suggest never ranks or filters by weight', () => {
+  const heavy = JSON.parse(JSON.stringify(drawer));
+  const light = JSON.parse(JSON.stringify(drawer));
+  // swap the weights of every cluster pair: the suggestions must not change
+  const ws = heavy.clusters.map((/** @type {any} */ c) => c.w);
+  light.clusters.forEach((/** @type {any} */ c, /** @type {number} */ i) => { c.w = ws[ws.length - 1 - i]; });
+  for (const q of ['ke', 'ba', 'pr', 'ol', 'ch', 'st', 'ma']) {
+    assert.deepEqual(suggest(heavy, 'en', q, 8), suggest(light, 'en', q, 8), q);
+  }
+  // the heaviest and the gem are treated alike: both surface for their own prefix
+  assert.deepEqual(suggest(drawer, 'en', 'pre'), ['Pressed flowers']);
+  assert.deepEqual(suggest(drawer, 'en', 'bat'), ['Batteries']);
 });
 
 test('uncharted answers are provisional and flat', () => {
   const v = ok(drawer, '  A broken umbrella ');
   assert.equal(v.tier, 'uncharted');
   assert.equal(v.display, 'A broken umbrella');
+  assert.equal(v.raw, 'A broken umbrella');
   assert.equal(v.baseMetres, 150);
   assert.equal(v.tone, 2);
   assert.equal(v.level, 0.52);

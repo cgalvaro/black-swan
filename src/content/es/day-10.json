@@ -67,6 +67,22 @@
       "rejects": [
         { "match": ["reflejo", "tu reflejo"], "why": "Eso se ve en la ventanilla, no desde ella." },
         { "match": ["revisor", "asientos"], "why": "Eso está dentro del tren." }
+      ],
+      "lexicon": [
+        "Acantilados", "Acequias", "Adosados", "Águilas", "Alcázar", "Alcornoques", "Almacenes", "Apeaderos",
+        "Áreas de servicio", "Arroyo", "Arrozales", "Aspersores", "Autobuses", "Aviones", "Azoteas", "Bañistas",
+        "Barcos", "Barrancos", "Bicicletas", "Burros", "Cabras", "Camiones", "Cascada", "Castaños", "Catedral",
+        "Cebada", "Cerezos", "Chalés", "Charcos", "Chatarra", "Chimeneas", "Chiringuitos", "Chopos", "Ciclistas",
+        "Cipreses", "Colegios", "Colinas", "Conejos", "Contenedores", "Corderos", "Cosechadoras", "Cuervos",
+        "Depósitos de agua", "Desierto", "Dunas", "Estadio", "Estanques", "Estatuas", "Eucaliptos", "Faro", "Fuentes",
+        "Furgonetas", "Gallinas", "Garzas", "Gaviotas", "Globos aerostáticos", "Golondrinas", "Grúas", "Halcones",
+        "Helicópteros", "Higueras", "Hospitales", "Hoteles", "Humedal", "Humo", "Jardines", "Lago", "Lavandales",
+        "Letreros", "Liebres", "Limoneros", "Llanura", "Lluvia", "Luna", "Maizales", "Mandarinos", "Marismas",
+        "Melocotoneros", "Melonares", "Mezquitas", "Motos", "Murales", "Muralla", "Niebla", "Obras", "Olas", "Pájaros",
+        "Palacio", "Palmeras", "Páramo", "Parques", "Paso de peatones", "Patos", "Peatones", "Perros", "Pescadores",
+        "Piscinas", "Puerto", "Rascacielos", "Robles", "Ropa tendida", "Rotondas", "Salinas", "Sauces", "Semáforos",
+        "Señales de tráfico", "Señales ferroviarias", "Sol", "Sombrillas", "Taxis", "Tejados", "Terrazas", "Tormenta",
+        "Universidad", "Urracas", "Vallas publicitarias", "Valle", "Veleros", "Vertederos", "Vías", "Yates", "Zorros"
       ]
     },
     {
@@ -123,6 +139,11 @@
       "rejects": [
         { "match": ["voley playa", "voleibol de playa"], "why": "Eso es en la arena." },
         { "match": ["patinaje sobre hielo", "hockey sobre hielo", "curling"], "why": "Agua, sí. Pero dura." }
+      ],
+      "lexicon": [
+        "Aquabike", "Aquaspinning", "Eslalon en aguas bravas", "Espeleobuceo", "Kitefoil", "Natación con monoaleta",
+        "Pesca con mosca", "Pesca de altura", "Pesca de fondo", "Remo oceánico", "Surf de remolque", "Surfski",
+        "Voleibol acuático", "Wakesurf", "Yoga sobre tabla"
       ]
     },
     {
@@ -182,6 +203,17 @@
       "rejects": [
         { "match": ["tarjeta de credito", "cinta de casete", "vhs"], "why": "Va magnetizada, pero no lleva un imán." },
         { "match": ["iman"], "why": "Eso es el imán, no lo que lo lleva." }
+      ],
+      "lexicon": [
+        "Abrelatas eléctrico", "Afeitadora eléctrica", "Aire acondicionado", "Amoladora", "Aspiradora",
+        "Atornillador eléctrico", "Barra de sonido", "Bicicleta eléctrica", "Bomba de agua", "Campana extractora",
+        "Cinta de correr", "Coche de juguete", "Coche híbrido", "Congelador", "Cortacésped", "Cortapelos",
+        "Disquetera", "Dron", "Elevalunas", "Equipo de música", "Exprimidor eléctrico", "Freno magnético",
+        "Implante coclear", "Impresora", "Lavavajillas", "Licuadora", "Lijadora", "Limpiaparabrisas",
+        "Máquina de coser", "Molinillo de café eléctrico", "Moto eléctrica", "Ordenador", "Patinete eléctrico",
+        "Purificador de aire", "Radio", "Reloj de cuarzo", "Robot aspirador", "Robot de cocina", "Secadora",
+        "Sierra de calar", "Sierra eléctrica", "Soplador de hojas", "Subwoofer", "Tableta", "Televisor", "Velocímetro",
+        "Violín eléctrico", "Walkie-talkie"
       ]
     },
     {
@@ -256,6 +288,14 @@
         { "match": ["solo"], "why": "La RAE ya no le pide tilde." },
         { "match": ["cafe", "sofa"], "why": "Sin tilde, no significa nada." },
         { "match": ["guion", "truhan"], "why": "Esas ya no llevan tilde." }
+      ],
+      "lexicon": [
+        "Abusó", "Afectó", "Ahorró", "Anunció", "Apoyó", "Arregló", "Asombró", "Avisó", "Bautizó", "Brilló", "Cambió",
+        "Caminó", "Cantó", "Cargó", "Cerró", "Chocó", "Clavó", "Cortó", "Costó", "Cuadró", "Cultivó", "Desgarró",
+        "Dibujó", "Ensayó", "Estudió", "Gastó", "Gritó", "Gustó", "Hurtó", "Inició", "Insultó", "Jugó", "Limpió",
+        "Logró", "Mandó", "Marcó", "Ocultó", "Pactó", "Pagó", "Paró", "Pesó", "Pinchó", "Pintó", "Pisó", "Porqué",
+        "Premió", "Pulsó", "Quedó", "Reflejó", "Reinó", "Remó", "Reparó", "Retó", "Rezó", "Robó", "Sabía", "Sacó",
+        "Sopló", "Suspiró", "Tardó", "Tenía", "Tiró", "Trabajó", "Trató", "Usó", "Votó"
       ]
     },
     {
@@ -318,6 +358,35 @@
         { "match": ["abderraman iii", "abderraman", "almanzor"], "why": "Califa o caudillo, pero no rey." },
         { "match": ["el cid", "rodrigo diaz de vivar"], "why": "Conquistó Valencia, pero nunca fue rey." },
         { "match": ["carlomagno"], "why": "Ese reinó al otro lado de los Pirineos." }
+      ],
+      "lexicon": [
+        "Agila I", "Agila II", "Al-Mamún de Toledo", "Al-Mutadid de Sevilla", "Al-Mutamid de Sevilla",
+        "Alfonso I el Católico", "Alfonso II de Aragón", "Alfonso II de Portugal", "Alfonso II el Casto",
+        "Alfonso III de Aragón", "Alfonso III de Portugal", "Alfonso III el Magno", "Alfonso IV de Aragón",
+        "Alfonso IV de Portugal", "Alfonso IV el Monje", "Alfonso IX de León", "Alfonso V de Aragón",
+        "Alfonso V de Portugal", "Alfonso V el Noble", "Alfonso VI de Portugal", "Alfonso VII el Emperador",
+        "Alfonso VIII de Castilla", "Alfonso XI el Justiciero", "Atanagildo", "Aurelio de Asturias",
+        "Bermudo I el Diácono", "Bermudo II el Gotoso", "Bermudo III de León", "Blanca I de Navarra",
+        "Carlos I de Portugal", "Carlos II de Navarra", "Carlos III de Navarra", "Catalina I de Navarra",
+        "Chindasvinto", "Chintila", "Dionisio I de Portugal", "Duarte I de Portugal", "Égica", "El Zagal",
+        "Enrique I de Castilla", "Enrique I de Navarra", "Enrique I de Portugal", "Enrique II de Castilla",
+        "Enrique II de Navarra", "Enrique III el Doliente", "Ervigio", "Felipe I de Castilla", "Fernando I de Aragón",
+        "Fernando I de Portugal", "Fernando I el Magno", "Fernando II de León", "Fernando IV el Emplazado",
+        "Fernando VI", "Fruela I de Asturias", "Fruela II de León", "García I de León", "García Íñiguez",
+        "García Sánchez I de Navarra", "García Sánchez III de Navarra", "Gundemaro", "Hermerico", "Jaime II de Aragón",
+        "José I de Portugal", "Juan I de Aragón", "Juan I de Castilla", "Juan I de Portugal", "Juan II de Aragón",
+        "Juan II de Portugal", "Juan III de Navarra", "Juan III de Portugal", "Juan IV de Portugal",
+        "Juan V de Portugal", "Juan VI de Portugal", "Liuva I", "Liuva II", "Luis I de Portugal",
+        "Manuel II de Portugal", "María I de Portugal", "María II de Portugal", "Miro", "Mohamed I de Granada",
+        "Muhammad V de Granada", "Muley Hacén", "Ordoño I de Asturias", "Ordoño II de León", "Ordoño III de León",
+        "Ordoño IV el Malo", "Pedro I de Aragón", "Pedro I de Portugal", "Pedro II de Aragón", "Pedro II de Portugal",
+        "Pedro III de Aragón", "Pedro IV de Aragón", "Pedro IV de Portugal", "Pedro V de Portugal",
+        "Ramiro I de Aragón", "Ramiro I de Asturias", "Ramiro II el Grande", "Ramiro III de León", "Recesvinto",
+        "Rechiario", "Remismundo", "Requila", "Sancho I de Aragón", "Sancho I de Navarra", "Sancho I de Portugal",
+        "Sancho I el Craso", "Sancho II de Castilla", "Sancho II de Navarra", "Sancho II de Portugal",
+        "Sancho III el Deseado", "Sancho IV de Navarra", "Sancho IV el Bravo", "Sancho VI el Sabio",
+        "Silo de Asturias", "Sisebuto", "Sisenando", "Suintila", "Teobaldo I de Navarra", "Teobaldo II de Navarra",
+        "Teudis", "Teudiselo", "Tulga", "Witerico", "Witiza", "Yusuf I de Granada"
       ]
     },
     {
@@ -393,6 +462,24 @@
         { "match": ["tesla"], "why": "Nikola Tesla murió mucho antes de que existiera." },
         { "match": ["carlsberg"], "why": "Carl era el hijo del fundador." },
         { "match": ["mercedes"], "why": "Mercedes era la hija de un cliente, no la fundadora." }
+      ],
+      "lexicon": [
+        "Abercrombie & Fitch", "Adolfo Domínguez", "Audemars Piguet", "Austin", "Bajaj", "Bang & Olufsen",
+        "Baskin-Robbins", "Ben & Jerry's", "Benelli", "Bentley", "Bic", "Black & Decker", "Bose", "Boucheron", "Braun",
+        "Breguet", "Breitling", "Brooks Brothers", "Buick", "Bulova", "Burberry", "Callaway", "Calvin Klein",
+        "Campagnolo", "Campari", "Chopard", "Christian Louboutin", "Chrysler", "Clarins", "Colgate", "Daimler",
+        "Dodge", "Dolce & Gabbana", "Donna Karan", "Dyson", "Elizabeth Arden", "Ermenegildo Zegna", "Estée Lauder",
+        "Faber-Castell", "Fender", "Fendi", "Firestone", "Franck Muller", "Gallo", "Gibson", "Gillette", "Givenchy",
+        "González Byass", "Grundig", "Guerlain", "Harrods", "Hasselblad", "Helena Rubinstein", "Hennessy",
+        "Hewlett-Packard", "Hilti", "Hilton", "Hormel", "Illy", "Jaeger-LeCoultre", "Jimmy Choo", "Johnson & Johnson",
+        "Kawasaki", "Kenzo", "Kiehl's", "Kraft", "Krug", "Lavazza", "Lipton", "Lladró", "Loewe", "Macy's", "Mahindra",
+        "Marks & Spencer", "Marriott", "Marshall", "Martell", "Mary Kay", "Maserati", "Max Factor", "Michael Kors",
+        "Miele", "Missoni", "Mizuno", "Morris", "Oscar de la Renta", "Oscar Mayer", "Parker", "Patek Philippe",
+        "Paul Smith", "Philips", "Piaget", "Piaggio", "Pinarello", "Pirelli", "Procter & Gamble", "Ralph Lauren",
+        "Rémy Martin", "Sainsbury's", "Saint Laurent", "Sears", "Selfridges", "Shimano", "Siemens", "Singer",
+        "Smirnoff", "Spalding", "Steinway", "Stella McCartney", "Suchard", "Suzuki", "Tanqueray", "Tata", "Tiffany",
+        "Tissot", "Tommy Hilfiger", "Twinings", "Vacheron Constantin", "Valentino", "Van Cleef & Arpels",
+        "Vivienne Westwood", "Wrigley's", "Yamaha", "Zeiss"
       ]
     },
     {
@@ -450,6 +537,20 @@
       "rejects": [
         { "match": ["loro", "cotorra"], "why": "Ese sí habla." },
         { "match": ["television", "radio"], "why": "Habla, pero no tiene lengua." }
+      ],
+      "lexicon": [
+        "Águila", "Ajolote", "Alce", "Alpaca", "Anaconda", "Antílope", "Ardilla", "Armadillo", "Avestruz", "Babosa",
+        "Babuino", "Bisonte", "Boa", "Botín", "Búfalo", "Búho", "Buitre", "Burro", "Cabra", "Cachalote", "Camello",
+        "Canario", "Canguro", "Caracol", "Castor", "Cebra", "Chimpancé", "Ciervo", "Cigüeña", "Cisne", "Cobaya",
+        "Cobra", "Comadreja", "Cóndor", "Conejo", "Corno inglés", "Delfín", "Dragón de Komodo", "Dromedario",
+        "Dugongo", "Elefante", "Equidna", "Erizo", "Fagot", "Faisán", "Flamenco", "Foca", "Gacela", "Gallina", "Gallo",
+        "Ganso", "Garza", "Golondrina", "Gorila", "Gorrión", "Grulla", "Guepardo", "Halcón", "Hámster", "Hebilla",
+        "Hiena", "Hipopótamo", "Iguana", "Jaguar", "Jilguero", "Koala", "Lémur", "Leopardo", "Liebre", "Lince", "Lobo",
+        "Mamba", "Manatí", "Mapache", "Martín pescador", "Mocasín", "Mono", "Morsa", "Mula", "Musaraña", "Nutria",
+        "Ñu", "Ocelote", "Orangután", "Orca", "Ornitorrinco", "Oso", "Oso panda", "Oveja", "Paloma", "Pangolín",
+        "Pato", "Pavo", "Pelícano", "Perezoso", "Petirrojo", "Pingüino", "Pinzón", "Pitón", "Puercoespín", "Puma",
+        "Quetzal", "Rata", "Ratón", "Reno", "Rinoceronte", "Ruiseñor", "Salamandra", "Tapir", "Tejón", "Topo", "Tucán",
+        "Varano", "Vicuña", "Wombat", "Yak", "Zarigüeya", "Zorro"
       ]
     }
   ]

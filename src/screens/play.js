@@ -142,6 +142,7 @@ export default async function mountPlay(root, ctx) {
       onInput: () => onInput(),
       onCall: (v) => { if (cur) cur.call = v; },
     });
+    view.suggest.onPick((text) => pick(view, text));
     return view;
   }
 
@@ -234,9 +235,25 @@ export default async function mountPlay(root, ctx) {
     if (!cur || cur.phase !== 'compose') return;
     ctx.audio.play('key');
     cur.timer?.kick();
-    const { view } = cur;
+    const { view, index } = cur;
     if (view.strikeSlot.firstChild) view.strikeSlot.textContent = '';
     if (view.hint.querySelector('.play-reason')) view.setHint(T('play.hint'));
+    const typed = view.field.input.value;
+    view.suggest.set(engine.suggest(day.prompts[index], lang, typed), typed);
+  }
+
+  /** A suggestion chosen (click, Tab or Enter): it becomes the answer, the list rests. @param {SheetView} view @param {string} text */
+  function pick(view, text) {
+    if (!cur || cur.view !== view || cur.phase !== 'compose') return;
+    const input = view.field.input;
+    input.value = text;
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(text.length, text.length);
+    view.suggest.close();
+    view.field.refresh();
+    if (view.strikeSlot.firstChild) view.strikeSlot.textContent = '';
+    if (view.hint.querySelector('.play-reason')) view.setHint(T('play.hint'));
+    ctx.audio.play('key');
   }
 
   /** @param {boolean} fromTimeout */
@@ -245,6 +262,7 @@ export default async function mountPlay(root, ctx) {
     const { view, index } = cur;
     const prompt = day.prompts[index];
     const raw = view.field.input.value;
+    view.suggest.close();
     const j = engine.judge(prompt, raw, lang, mode);
     if (j.kind === 'reject') {
       if (fromTimeout) return commit(engine.miss(prompt, raw, mode));
@@ -258,9 +276,17 @@ export default async function mountPlay(root, ctx) {
     if (!cur) return;
     const { view } = cur;
     ctx.audio.play('reject');
-    const reason = j.reason === 'listed' && j.why ? j.why : T(`reject.${j.reason}`);
-    view.setHint(reason, true);
     const input = view.field.input;
+    /** @type {string[]} */ let near = [];
+    let reason;
+    if (j.reason === 'unknown') {
+      near = engine.suggest(day.prompts[cur.index], lang, input.value);
+      reason = t(near.length ? 'play.unknownTry' : 'play.unknown');
+    } else {
+      reason = j.reason === 'listed' && j.why ? j.why : T(`reject.${j.reason}`);
+    }
+    view.setHint(reason, true);
+    view.suggest.set(near, input.value);
     // one dry strike under the words
     const mirror = /** @type {HTMLElement | null} */ (view.field.querySelector('.ui-field-mirror'));
     let w = 0;
@@ -284,6 +310,7 @@ export default async function mountPlay(root, ctx) {
     if (!cur) return;
     const c = cur;
     c.timer?.stop(true);
+    c.view.suggest.close();
     const call = session.sealsLeft > 0 ? c.call : null;
     const s = engine.seal(v, call);
     session = engine.recordSheet(session, s);
@@ -415,6 +442,21 @@ export default async function mountPlay(root, ctx) {
   /** @param {KeyboardEvent} e */
   function onKey(e) {
     if (!cur || e.ctrlKey || e.metaKey || e.altKey) return false;
+    if (cur.phase === 'compose' && !e.shiftKey && !busy) {
+      const sug = cur.view.suggest;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!sug.isOpen()) return false;
+        sug.move(e.key === 'ArrowDown' ? 1 : -1);
+        return true;
+      }
+      if (e.key === 'Escape' && sug.isOpen()) { sug.close(); return true; }
+      if ((e.key === 'Tab' || e.key === 'Enter') && sug.isOpen() && sug.active() >= 0) {
+        if (e.key === 'Enter' && e.repeat) return true;
+        pick(cur.view, sug.items()[sug.active()]);
+        if (e.key === 'Enter') release(false);
+        return true;
+      }
+    }
     if (e.key === 'Enter') {
       if (e.repeat || busy) return true;
       if (cur.phase === 'compose') { release(false); return true; }

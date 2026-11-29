@@ -66,6 +66,17 @@
       "rejects": [
         { "match": ["cremallera", "velcro", "corchete"], "why": "Abrocha, pero no es un botón." },
         { "match": ["ombligo"], "why": "Eso es en inglés." }
+      ],
+      "lexicon": [
+        "Afeitadora", "Aire acondicionado", "Alarma de casa", "Amplificador", "Aspiradora", "Auriculares", "Báscula",
+        "Batidora", "Caja de ritmos", "Caja fuerte", "Campana extractora", "Cepillo eléctrico",
+        "Cerradura electrónica", "Concertina", "Cortapelos", "Datáfono", "Decodificador", "Desfibrilador",
+        "Despertador digital", "Equipo de música", "Escáner", "Esmoquin", "Fax", "Fotocopiadora", "Freidora de aire",
+        "Hervidor eléctrico", "Impresora", "Llave del coche", "Mando del dron", "Mando del garaje",
+        "Máquina expendedora", "Olla eléctrica", "Parquímetro", "Pedalera", "Plancha de pelo", "Proyector",
+        "Radiocasete", "Reloj inteligente", "Robot de cocina", "Secador de pelo", "Sintetizador",
+        "Surtidor de gasolina", "Teléfono inalámbrico", "Teléfono público", "Televisor", "Tensiómetro",
+        "Termómetro digital", "Termostato", "Tocadiscos", "Traje", "Videocámara", "Videocasetera", "Walkie-talkie"
       ]
     },
     {
@@ -129,6 +140,14 @@
       "rejects": [
         { "match": ["cucurucho", "barquillo", "tarrina", "cono"], "why": "Eso es dónde va, no a qué sabe." },
         { "match": ["frio", "hielo"], "why": "Eso es una temperatura, no un sabor." }
+      ],
+      "lexicon": [
+        "Açaí", "Albaricoque", "Almendra", "Anís", "Arándano", "Azafrán", "Batata", "Bergamota", "Brownie",
+        "Cacahuete", "Calabaza", "Caqui", "Cardamomo", "Castaña", "Chai", "Chirimoya", "Ciruela", "Cocada", "Flan",
+        "Granada", "Grosella", "Guayaba", "Hibisco", "Jazmín", "Jengibre", "Kiwi", "Lavanda", "Lichi", "Lima",
+        "Macadamia", "Mamey", "Mantequilla", "Manzana", "Mascarpone", "Mazapán", "Membrillo", "Miel", "Naranja",
+        "Nuez", "Papaya", "Pera", "Piñón", "Pitaya", "Pomelo", "Regaliz", "Rosa", "Tamarindo", "Tarta de manzana",
+        "Tarta de Santiago", "Uva", "Whisky", "Yuzu"
       ]
     },
     {
@@ -188,6 +207,9 @@
       "rejects": [
         { "match": ["pelota de tenis", "volante", "pelota de golf", "bola de billar"], "why": "Esa se golpea, no se lanza." },
         { "match": ["raqueta", "pala"], "why": "Con eso se golpea. Lanzarla es otra cosa." }
+      ],
+      "lexicon": [
+        "Aro", "Barril", "Bastón de twirling", "Cinta", "Cuerda", "Paca de heno", "Palo de kubb", "Saco de arena"
       ]
     },
     {
@@ -251,6 +273,17 @@
         { "match": ["aceituna", "esquimal", "universidad", "arquitecta", "bisabuela"], "why": "Le falta la o." },
         { "match": ["centauro", "cuaderno"], "why": "Le falta la i." },
         { "match": ["comunicacion", "automovil"], "why": "Le falta la e." }
+      ],
+      "lexicon": [
+        "Aeroportuario", "Agropecuario", "Autoabastecimiento", "Autoadhesivo", "Autocine", "Autoconciencia",
+        "Autoconocimiento", "Autocorrección", "Autodeterminación", "Autoedición", "Autoevaluación", "Autoimagen",
+        "Autoinforme", "Autoinmune", "Autolesión", "Automedicación", "Autoprotección", "Autorregulación",
+        "Autoservicio", "Autosuficiencia", "Autosuficiente", "Cuadragésimo", "Cuadrilátero", "Cuidadosamente",
+        "Equitativo", "Equivocación", "Equivocado", "Equivocar", "Estudiantado", "Estudiosidad", "Eucariota",
+        "Eufonía", "Euroasiático", "Eurocentrista", "Eurocomunista", "Eurodiputado", "Euromediterráneo", "Feudalismo",
+        "Feudatario", "Iguanodonte", "Neumonía", "Neurocirugía", "Neurocirujano", "Neurofisiología", "Neuropsicología",
+        "Neurotransmisor", "Quimioterapia", "Quinceañero", "Quincuagésimo", "Suplementario", "Ultracorrección",
+        "Ultraligero"
       ]
     },
     {
@@ -324,6 +357,20 @@
         { "match": ["paloma", "palomo", "gorrion", "gaviota"], "why": "Esa la quita el enunciado." },
         { "match": ["murcielago"], "why": "Vuela, pero es un mamífero." },
         { "match": ["pterodactilo"], "why": "Volaba, pero no era un ave." }
+      ],
+      "lexicon": [
+        "Abejero", "Agachadiza", "Agapornis", "Águila calzada", "Águila perdicera", "Águila pescadora", "Aguilucho",
+        "Aguilucho lagunero", "Alca", "Alcatraz", "Alcotán", "Alimoche", "Alondra", "Andarríos", "Arasarí",
+        "Ave del paraíso", "Ave lira", "Avefría", "Avetoro", "Avión común", "Azor", "Becada", "Bisbita", "Búho chico",
+        "Buitre negro", "Busardo ratonero", "Cacatúa", "Calamón", "Calandria", "Camachuelo", "Cárabo", "Cardenal",
+        "Cerceta", "Charrán", "Chochín", "Chorlito", "Chova piquirroja", "Cigüeña negra", "Cogujada", "Collalba",
+        "Cormorán", "Correlimos", "Cotinga", "Cuco", "Curruca", "Eider", "Escribano", "Esmerejón", "Espátula",
+        "Faisán", "Focha", "Fragata", "Frailecillo", "Francolín", "Ganga", "Ganso", "Garza real", "Gavilán",
+        "Grajilla", "Ibis", "Kakapo", "Kea", "Lúgano", "Malvís", "Manakín", "Marabú", "Martinete", "Milano",
+        "Milano negro", "Milano real", "Mito", "Moa", "Momoto", "Mosquitero", "Oropéndola", "Ortega", "Ostrero",
+        "Paíño", "Papamoscas", "Pardela", "Pardillo", "Petrel", "Pingüino emperador", "Pintada", "Pinzón", "Piquero",
+        "Polla de agua", "Porrón", "Reyezuelo", "Roquero", "Secretario", "Sisón", "Somormujo", "Tangara", "Tarabilla",
+        "Terrera", "Tinamú", "Tordo", "Trepador azul", "Trogón", "Verdecillo", "Verderón", "Zorzal"
       ]
     },
     {
@@ -389,6 +436,25 @@
       "rejects": [
         { "match": ["simbad", "sinbad", "phileas fogg", "willy fog", "indiana jones", "dora la exploradora"], "why": "De ficción no cuenta." },
         { "match": ["napoleon", "julio cesar"], "why": "Conquistó mucho, pero no exploró." }
+      ],
+      "lexicon": [
+        "Adrien de Gerlache", "Aimé Bonpland", "Aleksei Chirikov", "Alexander Mackenzie", "Alonso de Ojeda",
+        "Alvise da Cadamosto", "Antonio de Ulloa", "Bjarni Herjólfsson", "Bodega y Quadra", "Buzz Aldrin",
+        "Charles Sturt", "Daniel Boone", "Diego de Almagro", "Diego García de Moguer", "Diogo Cão",
+        "Dionisio Alcalá Galiano", "Dirk Hartog", "Douglas Mawson", "Dumont d'Urville",
+        "Francisco Hernández de Córdoba", "Francisco Vázquez de Coronado", "Frank Wild", "Frederick Cook",
+        "Freya Stark", "Gaspar Corte-Real", "George Mallory", "Gertrude Bell", "Gil Eanes", "Gonzalo Pizarro",
+        "Henry Hudson", "Hiram Bingham", "Ibn Fadlan", "Isabella Bird", "Jacques Marquette", "James Clark Ross",
+        "Jean-Baptiste Charcot", "John Franklin", "John Frémont", "John Glenn", "John Hanning Speke", "Juan Caboto",
+        "Juan de Grijalva", "Juan Díaz de Solís", "Juan Rodríguez Cabrillo", "Knud Rasmussen", "La Pérouse",
+        "Louis Antoine de Bougainville", "Louis Jolliet", "Ludwig Leichhardt", "Luis Piedrabuena", "Martin Frobisher",
+        "Matthew Flinders", "Matthew Henson", "Mijaíl Lázarev", "Mungo Park", "Nikolái Przhevalski", "Otto Sverdrup",
+        "Pánfilo de Narváez", "Pedro de Alvarado", "Pedro de Mendoza", "Pedro Menéndez de Avilés",
+        "Pedro Sarmiento de Gamboa", "Perito Moreno", "Pierre Savorgnan de Brazza", "Reinhold Messner", "Richard Byrd",
+        "Richard Francis Burton", "Robert Ballard", "Robert Cavelier de La Salle", "Rodrigo de Bastidas",
+        "Samuel Baker", "Samuel de Champlain", "Sebastián Caboto", "Sebastián Vizcaíno", "Semión Dezhnov",
+        "Simon Fraser", "Tenzing Norgay", "Thor Heyerdahl", "Umberto Nobile", "Valentina Tereshkova",
+        "Vilhjalmur Stefansson", "Vladímir Arseniev", "Wilfred Thesiger", "Willem Janszoon", "Yermak", "Zebulon Pike"
       ]
     },
     {
@@ -453,6 +519,10 @@
       "rejects": [
         { "match": ["bateria", "pila"], "why": "Se descarga, pero no encoge." },
         { "match": ["zapatos", "zapato"], "why": "Al revés: el zapato se da de sí." }
+      ],
+      "lexicon": [
+        "Barra de silicona", "Champú sólido", "Chicle", "Disco de freno", "Esponja", "Leña", "Lima de uñas",
+        "Pastilla del váter", "Pastilla para la garganta", "Pastillas de freno"
       ]
     }
   ]

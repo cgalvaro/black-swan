@@ -112,3 +112,18 @@ test('results by language, most recent first; archive never overwrites a daily',
   store.reset();
   assert.deepEqual(store.allResults('en'), []);
 });
+
+test('a remembered duel is scoped to its puzzle and language, the latest wins, reset forgets it', () => {
+  assert.equal(store.getDuel('en', 142), null);
+  store.rememberDuel('en', 142, 'first-code');
+  assert.equal(store.getDuel('en', 142), 'first-code');
+  assert.equal(store.getDuel('en', 141), null);
+  assert.equal(store.getDuel('es', 142), null);
+  store.rememberDuel('en', 142, 'second-code');
+  assert.equal(store.getDuel('en', 142), 'second-code');
+  store.rememberDuel('en', 143, 'next-day');
+  assert.equal(store.getDuel('en', 142), null);
+  assert.equal(store.getDuel('en', 143), 'next-day');
+  store.reset();
+  assert.equal(store.getDuel('en', 143), null);
+});

@@ -69,6 +69,20 @@
       ],
       "rejects": [
         { "match": ["nada", "nunca pierdo nada"], "why": "Enhorabuena. Pero algo será." }
+      ],
+      "lexicon": [
+        "Adaptador", "Agenda", "Alianza", "Anillo", "Aspirinas", "Bicicleta", "Bolso", "Botón", "Broche", "Brújula",
+        "Bufanda", "Cable", "Cadena", "Candado", "Cepillo de dientes", "Champú", "Chancla", "Chubasquero", "Chupete",
+        "Cinturón", "Collar", "Compás", "Compresas", "Corbata", "Corchete", "Crema solar", "Cuaderno", "Cuchara",
+        "Cúter", "Datos móviles", "Desodorante", "Diccionario", "Disco duro", "El aliento", "El ánimo", "El nombre",
+        "El tiempo", "El valor", "Garantía", "Gasolina", "Gato", "Gorro", "GPS", "Guante", "Ibuprofeno", "Juguete",
+        "Justificante", "La batería", "La calma", "La concentración", "La idea", "La luz", "La palabra", "La voz",
+        "Las fuerzas", "Libro", "Manual de instrucciones", "Mapa", "Mascarilla", "Medalla", "Mochila", "Muñeco",
+        "Número de teléfono", "Ordenador", "Pañuelo", "Papel de cocina", "Papel higiénico", "Paracetamol",
+        "Pasta de dientes", "Pastillas", "Peine", "Pelota", "Peluche", "Pendrive", "Permiso de conducir", "Perro",
+        "Portátil", "Pulsera", "Raqueta", "Ratón del ordenador", "Regla", "Reloj", "Rotulador", "Sello", "Servilletas",
+        "Sobre", "Sombrero", "Tablet", "Tampones", "Tarjeta sanitaria", "Tarjeta SD", "Tenedor", "Tornillo", "Tuerca",
+        "Velas", "Visado", "Zapatilla", "Zapato"
       ]
     },
     {
@@ -130,6 +144,10 @@
         { "match": ["platano", "banana"], "why": "De Asia. A América lo llevaron los europeos." },
         { "match": ["arroz", "trigo", "naranja", "mango", "caña de azucar"], "why": "De Asia o de Oriente. Mal barco." },
         { "match": ["tabaco"], "why": "No es un ingrediente, aunque viajó en el mismo barco." }
+      ],
+      "lexicon": [
+        "Açaí", "Acerola", "Cochinilla", "Feijoa", "Guanábana", "Guaraná", "Malanga", "Oca", "Pepino dulce",
+        "Pimienta de cayena", "Pipas de calabaza", "Sacha inchi", "Sirope de agave", "Tomate de árbol", "Uchuva"
       ]
     },
     {
@@ -192,6 +210,9 @@
         { "match": ["arroz"], "why": "Al revés es zorra. Casi." },
         { "match": ["roma", "amor"], "why": "Al revés sale otra palabra, no la misma." },
         { "match": ["anita lava la tina", "dabale arroz"], "why": "Una palabra, no una frase." }
+      ],
+      "lexicon": [
+        "Alalá", "Aya", "Mamá", "Papá", "Rapar", "Rasar", "Recocer", "Reviver", "Sagas"
       ]
     },
     {
@@ -256,6 +277,27 @@
       "rejects": [
         { "match": ["atila", "napoleon", "cleopatra", "julio cesar", "colon"], "why": "Ese es su nombre, no su apodo." },
         { "match": ["lazarillo", "lazarillo de tormes"], "why": "No es histórico, es de novela." }
+      ],
+      "lexicon": [
+        "Abbas el Grande", "Akbar el Grande", "Alfonso el Casto", "Alfonso VII el Emperador",
+        "Alfonso XI el Justiciero", "Alfredo el Grande", "Asoka el Grande", "Barba Negra", "Bayaceto el Rayo",
+        "Bermudo el Gotoso", "Bonnie Prince Charlie", "Bugsy Siegel", "Caballo Loco", "Calamity Jane", "Calico Jack",
+        "Carlos el Gordo", "Carlos el Malo", "Carlos el Simple", "Carlos el Temerario", "Carlos Martel", "Che Guevara",
+        "Ciro el Grande", "Constantino el Grande", "Darío el Grande", "Demócrito el Risueño", "Diógenes el Cínico",
+        "Doctor Angélico", "Doctor Iluminado", "Doctor Mirabilis", "Eduardo el Confesor", "Eduardo el Mártir",
+        "El Cordobés", "El Cura Merino", "El Divino Morales", "El Draque", "El Lute", "El Pasmo de Triana",
+        "El Pernales", "El Pibe de Oro", "El Príncipe Negro", "Enrique el Doliente", "Enrique el Pajarero",
+        "Escipión el Africano", "Felipe el Árabe", "Felipe el Bueno", "Fernando I el Magno", "Fernando III el Santo",
+        "Frascuelo", "Giorgione", "Guerrita", "Guzmán el Bueno", "Heráclito el Oscuro", "Iván el Grande",
+        "Iván Kalitá", "Jaime II el Justo", "Joselito el Gallo", "Juan el Bueno", "Juan el Ciego", "Juan sin Miedo",
+        "Juliano el Apóstata", "La Pasionaria", "Lagartijo", "Lorenzo el Magnífico", "Lucky Luciano",
+        "Luis I el Piadoso", "Luis VI el Gordo", "Machine Gun Kelly", "Manolete", "María la Sanguinaria", "Masaccio",
+        "Mata Hari", "Mehmed el Conquistador", "Ordoño el Malo", "Otón el Grande", "Pancho Villa", "Paquirri",
+        "Pedro el Católico", "Pedro el Ermitaño", "Pelé", "Pocahontas", "Pompeyo Magno", "Pretty Boy Floyd",
+        "Ramón Berenguer III el Grande", "Ramsés el Grande", "Reina de los Nueve Días", "Sancho el Bravo",
+        "Sancho el Fuerte", "Sancho el Mayor", "Sargón el Grande", "Solimán el Magnífico", "Teodorico el Grande",
+        "Teodosio el Grande", "Tintoretto", "Toro Sentado", "Vlad el Empalador", "Vladimiro el Santo",
+        "Yaroslav el Sabio"
       ]
     },
     {
@@ -389,6 +431,38 @@
         { "match": ["velazquez", "goya", "picasso", "diego velazquez", "francisco de goya", "pablo picasso"], "why": "Ese es justo el que no vale." },
         { "match": ["gaudi"], "why": "Arquitecto. Pintar, poco." },
         { "match": ["rodin"], "why": "Escultor." }
+      ],
+      "lexicon": [
+        "Alex Katz", "Alfred Sisley", "Alonso Cano", "Anders Zorn", "Andrea Mantegna", "Andrew Wyeth",
+        "Ángeles Santos", "Angelica Kauffman", "Anselm Kiefer", "Anthony van Dyck", "Antoine Watteau",
+        "Anton Raphael Mengs", "Antonello da Messina", "Antoni Clavé", "Antonio Palomino", "Antonio Saura",
+        "Aureliano de Beruete", "Benjamín Palencia", "Berthe Morisot", "Bronzino", "Camille Pissarro", "Canaletto",
+        "Carl Larsson", "Caspar David Friedrich", "Chuck Close", "Clara Peeters", "Claude Lorrain", "Claudio Coello",
+        "Correggio", "Cy Twombly", "Daniel Vázquez Díaz", "Dante Gabriel Rossetti", "Darío de Regoyos",
+        "David Alfaro Siqueiros", "David Hockney", "Domenico Ghirlandaio", "Édouard Manet", "Édouard Vuillard",
+        "Eduardo Arroyo", "Eduardo Rosales", "Egon Schiele", "Élisabeth Vigée Le Brun", "Ellsworth Kelly",
+        "Eugène Delacroix", "Federico de Madrazo", "Fernando Zóbel", "Francis Bacon", "Francisco de Herrera",
+        "Francisco Pacheco", "François Boucher", "Frans Hals", "Franz Marc", "Gabriele Münter", "Georg Baselitz",
+        "Georges Seurat", "Georgia O'Keeffe", "Gerard ter Borch", "Gerhard Richter", "Giacomo Balla",
+        "Giorgio de Chirico", "Giorgio Morandi", "Giorgione", "Giotto", "Giovanni Battista Tiepolo",
+        "Giovanni Bellini", "Gregorio Prieto", "Gustave Caillebotte", "Gustave Courbet", "Gustave Moreau",
+        "Hans Hofmann", "Hans Holbein", "Helen Frankenthaler", "Hilma af Klint", "Ignacio Pinazo", "Ilya Repin",
+        "Ivan Aivazovski", "Jacob van Ruisdael", "Jacques-Louis David", "James McNeill Whistler", "Jan Steen",
+        "Jasper Johns", "Jean Dubuffet", "Jean-Auguste-Dominique Ingres", "Jean-François Millet",
+        "Jean-Honoré Fragonard", "Jean-Michel Basquiat", "Joan Mitchell", "Joan Ponç", "Joaquín Mir", "John Constable",
+        "John Everett Millais", "John Singer Sargent", "José Clemente Orozco", "José Gutiérrez Solana",
+        "Joshua Reynolds", "Juan Carreño de Miranda", "Juan de Juanes", "Juan Genovés", "Juan Sánchez Cotán",
+        "Judith Leyster", "Kazimir Malévich", "Keith Haring", "Lavinia Fontana", "Lee Krasner", "Lucas Cranach",
+        "Lucian Freud", "Lucio Fontana", "Lucio Muñoz", "Luis Feito", "Luis Meléndez", "Luis Paret", "Manolo Millares",
+        "Mary Cassatt", "Masaccio", "Max Ernst", "Nicolas Poussin", "Norman Rockwell", "Odilon Redon",
+        "Óscar Domínguez", "Oskar Kokoschka", "Oswaldo Guayasamín", "Pablo Palazuelo", "Paolo Uccello",
+        "Paolo Veronese", "Parmigianino", "Paul Klee", "Paul Signac", "Paula Modersohn-Becker",
+        "Piero della Francesca", "Pierre Bonnard", "Piet Mondrian", "Pieter de Hooch", "Pietro Perugino",
+        "Puvis de Chavannes", "Qi Baishi", "Raja Ravi Varma", "Ricardo de Madrazo", "Richard Diebenkorn",
+        "Robert Rauschenberg", "Rosa Bonheur", "Roy Lichtenstein", "Rufino Tamayo", "Santiago Rusiñol",
+        "Suzanne Valadon", "Tarsila do Amaral", "Théodore Géricault", "Thomas Gainsborough", "Tintoretto",
+        "Umberto Boccioni", "Vicente López", "Wifredo Lam", "Willem de Kooning", "William Blake", "Winslow Homer",
+        "Yayoi Kusama", "Yves Klein"
       ]
     },
     {
@@ -443,6 +517,11 @@
       ],
       "rejects": [
         { "match": ["rey", "rey mago", "reyes magos", "rey leon", "burger king"], "why": "Ese sí es rey." }
+      ],
+      "lexicon": [
+        "Águila coronada", "Corona austral", "Corona boreal", "Corona de adviento", "Corona de espinas",
+        "Corona de flores", "Corona fúnebre", "Corona imperial", "Corona mural", "Corona naval", "Coronavirus",
+        "Coronilla", "Diadema", "Éter corona", "Paloma coronada", "Tiara"
       ]
     }
   ]

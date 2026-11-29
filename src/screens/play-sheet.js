@@ -60,7 +60,68 @@ export function buildSheet(o) {
   });
   const sealHint = h('p', { class: 'play-sealhint', hidden: true }, t('play.sealHint'));
   const controls = h('div', { class: 'play-controls' }, picker, sealHint);
-  const hint = h('div', { class: 'play-hint', 'aria-live': 'polite' }, h('p', { class: 'play-hint-text' }, T('play.hint')));
+  const hintSlot = h('div', { class: 'play-hint-slot', 'aria-live': 'polite' }, h('p', { class: 'play-hint-text' }, T('play.hint')));
+  // the suggestions: a short list of words in the hint line, a combobox with the field
+  const sugId = `play-sug-${index}`;
+  const sugList = h('ul', { class: 'play-sug', id: sugId, role: 'listbox', 'aria-label': t('play.suggestions'), 'aria-live': 'off', hidden: true });
+  const hint = h('div', { class: 'play-hint' }, hintSlot, sugList);
+  const input = f.input;
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('aria-controls', sugId);
+  /** @type {string[]} */ let sugItems = [];
+  let sugActive = -1;
+  /** @type {((text: string) => void) | null} */ let onPick = null;
+  /** @type {HTMLElement | null} */ let markEl = null;
+  function paintActive() {
+    markEl?.remove(); markEl = null;
+    [...sugList.children].forEach((li, i) => {
+      const on = i === sugActive;
+      li.classList.toggle('is-active', on);
+      li.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) {
+        markEl = h('span', { class: 'play-sug-mark', 'aria-hidden': 'true' }, brushRule({ weight: 'hair', seed: o.seed + 31 + i }));
+        li.append(markEl);
+      }
+    });
+    if (sugActive >= 0) input.setAttribute('aria-activedescendant', `${sugId}-${sugActive}`);
+    else input.removeAttribute('aria-activedescendant');
+  }
+  const suggest = {
+    isOpen: () => !sugList.hidden && sugItems.length > 0,
+    items: () => sugItems,
+    active: () => sugActive,
+    /** Show the list for what is typed; nothing highlighted yet. @param {string[]} items @param {string} typed */
+    set(items, typed) {
+      sugItems = items; sugActive = -1;
+      clear(sugList);
+      items.forEach((text, i) => {
+        const li = h('li', {
+          class: 'play-sug-item', id: `${sugId}-${i}`, role: 'option', 'aria-selected': 'false',
+          onMousedown: (/** @type {Event} */ e) => e.preventDefault(),
+          onClick: () => onPick?.(text),
+        }, ...emphasise(text, typed));
+        sugList.append(li);
+      });
+      const open = items.length > 0;
+      sugList.hidden = !open;
+      hint.classList.toggle('has-sug', open);
+      input.setAttribute('aria-expanded', open ? 'true' : 'false');
+      paintActive();
+    },
+    close() { suggest.set([], ''); },
+    /** @param {1 | -1} dir */
+    move(dir) {
+      const n = sugItems.length;
+      if (!n) return;
+      sugActive = sugActive < 0 ? (dir > 0 ? 0 : n - 1) : (sugActive + dir + n) % n;
+      paintActive();
+    },
+    /** @param {(text: string) => void} fn */
+    onPick(fn) { onPick = fn; },
+  };
+
   const a = h('div', { class: 'play-a' }, h('div', { class: 'play-a-grid ui-practice-grid', 'aria-hidden': 'true' }), f, hint, controls);
 
   // ── right: the stage ──
@@ -122,7 +183,7 @@ export function buildSheet(o) {
   setProgress(o.done, index);
 
   return {
-    el, stage, stageInner, swan, swanBox, water, field: f, picker, controls, hint, sealHint, strikeSlot, promptEl, promptRule, q, a,
+    suggest, el, stage, stageInner, swan, swanBox, water, field: f, picker, controls, hint, sealHint, strikeSlot, promptEl, promptRule, q, a,
     verdict, tierEl, lineEl, sealSlot, metresEl, subEl, sealLine, live, distSlot, notesSlot, under,
     stageVeil,
     /** The veil over the whole sheet (Only one), made on demand. */
@@ -133,8 +194,8 @@ export function buildSheet(o) {
     setProgress,
     /** @param {string} text */
     setHint(text, isNote = false) {
-      clear(hint);
-      hint.append(isNote ? note(text, { className: 'play-reason' }) : h('p', { class: 'play-hint-text' }, text));
+      clear(hintSlot);
+      hintSlot.append(isNote ? note(text, { className: 'play-reason' }) : h('p', { class: 'play-hint-text' }, text));
     },
     /** The water line's y in the viewport. */
     waterY() {
@@ -148,6 +209,27 @@ export function buildSheet(o) {
       el.remove();
     },
   };
+}
+
+/** Letter without accent or case, one char for one char. @param {string} c */
+const plain = (c) => { const x = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return x.length === 1 ? x : c.toLowerCase(); };
+
+/**
+ * A suggestion split into plain and emphasised runs: the letters the player typed, where they line up
+ * with the start of the answer or of one of its words. Fuzzy matches get no emphasis.
+ * @param {string} text @param {string} typed @returns {(string | HTMLElement)[]}
+ */
+export function emphasise(text, typed) {
+  const q = [...typed.trim().replace(/s+/g, ' ')].map(plain).join('');
+  const lt = [...text].map(plain).join('');
+  if (q.length >= 1 && lt.length === text.length) {
+    let at = lt.indexOf(q);
+    while (at > 0 && lt[at - 1] !== ' ') at = lt.indexOf(q, at + 1);
+    if (at >= 0) {
+      return [text.slice(0, at), h('b', { class: 'play-sug-hit' }, text.slice(at, at + q.length)), text.slice(at + q.length)].filter((x) => x !== '');
+    }
+  }
+  return [text];
 }
 
 /** @param {(k: string, v?: any) => string} T @param {number} n */

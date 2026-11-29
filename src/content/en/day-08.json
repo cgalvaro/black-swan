@@ -58,6 +58,15 @@
       "rejects": [
         { "match": ["tractor"], "why": "Not an animal, though it lives on a farm." },
         { "match": ["lion", "tiger", "giraffe", "elephant", "zebra"], "why": "That would be a zoo." }
+      ],
+      "lexicon": [
+        "A badger", "A beetle", "A blackbird", "A blue tit", "A butterfly", "A buzzard", "A centipede", "A chaffinch",
+        "A dragonfly", "A fly", "A frog", "A goldfinch", "A grass snake", "A grasshopper", "A great tit", "A hawk",
+        "A heron", "A house martin", "A jackdaw", "A kestrel", "A ladybird", "A lapwing", "A magpie", "A millipede",
+        "A mole", "A moorhen", "A moth", "A newt", "A partridge", "A pied wagtail", "A robin", "A skylark", "A slug",
+        "A sparrow", "A spider", "A starling", "A stoat", "A stork", "A swan", "A swift", "A tawny owl", "A thrush",
+        "A toad", "A vole", "A wasp", "A weasel", "A woodlouse", "A wren", "An ant", "An earwig", "Aphids", "Carp",
+        "Locusts"
       ]
     },
     {
@@ -115,6 +124,16 @@
       ],
       "rejects": [
         { "match": ["nothing", "i never queue"], "why": "Everyone queues for something." }
+      ],
+      "lexicon": [
+        "A car wash", "A Covid test", "A Ferris wheel", "A film premiere", "A flu jab", "A food bank", "A ghost train",
+        "A haunted house", "A polling station", "A pop-up shop", "A soup kitchen", "A walk-in centre", "A waterslide",
+        "Bag drop", "Bagels", "Boarding a flight", "Bubble tea", "Bumper cars", "Car hire desk", "Click and collect",
+        "Customs", "Dim sum", "Fish and chips", "Gift wrapping", "Giving blood", "Lottery tickets", "Macarons",
+        "Parcel collection", "Prescriptions", "Ramen", "Record Store Day releases", "Returns desk", "School dinners",
+        "The Anne Frank House", "The benefits office", "The buffet", "The canteen", "The Catacombs", "The Colosseum",
+        "The deli counter", "The Empire State Building", "The fish counter", "The job centre", "The London Eye",
+        "The recycling centre", "The stage door", "The ticket barrier", "The Tower of London", "The tram"
       ]
     },
     {
@@ -189,6 +208,26 @@
         { "match": ["carlsberg"], "why": "Named after the founder's son, Carl." },
         { "match": ["wendys", "wendy's"], "why": "Named after the founder's daughter." },
         { "match": ["lego", "amazon", "apple", "google", "zara", "starbucks"], "why": "Not named after anybody who founded it." }
+      ],
+      "lexicon": [
+        "Abarth", "Alexander McQueen", "Armani", "Audemars Piguet", "Austin", "Bahlsen", "Barbour", "Barilla",
+        "Baskin-Robbins", "Ben & Jerry's", "Ben Sherman", "Benetton", "Bentley", "Birkenstock", "Black & Decker",
+        "Bloomingdale's", "Breitling", "Bugatti", "Buick", "Calvin Klein", "Campari", "Campbell's", "Cartier",
+        "Cessna", "Chopard", "Christian Louboutin", "Chrysler", "Clarks", "Colt", "Converse", "Daimler", "Dassault",
+        "Debenhams", "Dodge", "Dolce & Gabbana", "Donna Karan", "Dr Martens", "Dremel", "Dunhill", "Estée Lauder",
+        "Fender", "Fendi", "Fisher-Price", "Fortnum & Mason", "Fred Perry", "Fry's", "Ghirardelli", "Gibson",
+        "Givenchy", "Gordon's", "Gretsch", "Harrods", "Hellmann's", "Hennessy", "Hewlett-Packard", "Hilti", "Hohner",
+        "Hormel", "Hugo Boss", "Jacob's", "Jameson", "JCPenney", "Jimmy Choo", "John Deere", "John Lewis",
+        "Johnson & Johnson", "Kärcher", "Kate Spade", "Kawasaki", "Koenigsegg", "Kohler", "Kraft", "Lacoste", "Lancia",
+        "Lavazza", "Lee", "Lipton", "Macy's", "Makita", "Marc Jacobs", "Märklin", "Marshall", "Martell",
+        "Massey Ferguson", "Max Factor", "Maybach", "McLaren", "McVitie's", "Michael Kors", "Miele", "Missoni",
+        "Morris", "Moschino", "Neiman Marcus", "Olivetti", "Opel", "Oscar Mayer", "Pagani", "Parker", "Patek Philippe",
+        "Paul Smith", "Philips", "Piaggio", "Pimm's", "Pringle", "Procter & Gamble", "Ralph Lauren", "Remington",
+        "Rowntree's", "Saks Fifth Avenue", "Salvatore Ferragamo", "Schick", "Schweppes", "Schwinn", "Sears",
+        "Selfridges", "Sheaffer", "Siemens", "Singer", "Smirnoff", "Smith & Wesson", "Smucker's", "Staedtler",
+        "Steiff", "Steinway & Sons", "Stella McCartney", "Stihl", "Suchard", "Tanqueray", "Tata", "Tate & Lyle",
+        "Terry's", "Thomas Cook", "Tiffany & Co", "Tim Hortons", "Tommy Hilfiger", "Twinings", "Valentino", "Versace",
+        "Vivienne Westwood", "Waterman", "Wrigley's", "Yamaha", "Yves Saint Laurent", "Zeiss"
       ]
     },
     {
@@ -253,6 +292,12 @@
       "rejects": [
         { "match": ["cinderella", "snow white", "sleeping beauty", "aurora", "ariel", "little mermaid", "jasmine", "the princess and the pea"], "why": "A princess, or one by the end." },
         { "match": ["hans christian andersen", "brothers grimm", "grimm", "charles perrault", "perrault"], "why": "The author. The characters are in the book." }
+      ],
+      "lexicon": [
+        "Brer Rabbit", "Captain Hook", "Frau Trude", "Geppetto", "Ivan the Fool", "Jafar", "Jiminy Cricket", "Kay",
+        "Kolobok", "Lady Tremaine", "Maleficent", "Morgiana", "Mother Gothel", "Mother Holle", "Mr Smee", "Puck",
+        "The Blue Fairy", "The Brave Little Tailor", "The Dragon", "The Fisherman's Wife", "The Goblin",
+        "The Snow Maiden", "The Ugly Stepsisters", "Thumbelina", "Urashima Taro", "Vasilisa", "Wendy"
       ]
     },
     {
@@ -308,6 +353,14 @@
       ],
       "rejects": [
         { "match": ["fish and chips", "apple pie", "cheese on toast", "chocolate cake"], "why": "That one says exactly what it is." }
+      ],
+      "lexicon": [
+        "Almond milk", "Angels on horseback", "Apple butter", "Beef tea", "Black cod", "Bread and butter pickles",
+        "Buckwheat", "Butternut squash", "Cape gooseberry", "Chicken of the woods", "Chilean sea bass", "Coconut milk",
+        "Cream soda", "Cuttlefish", "Devils on horseback", "Ginger beer", "Jellyfish", "Lemon sole",
+        "Lobster mushroom", "Oat milk", "Oyster plant", "Peanut butter", "Pear drops", "Pine nut", "Prairie oysters",
+        "Root beer", "Salisbury steak", "Scotch woodcock", "Sea grapes", "Sea lettuce", "Sugar plum", "Water chestnut",
+        "Wild rice"
       ]
     },
     {
@@ -371,6 +424,10 @@
         { "match": ["tennis", "davis cup"], "why": "Tennis has the Davis Cup instead." },
         { "match": ["futsal", "beach soccer", "womens football", "women's football", "soccer"], "why": "Still football, just in another form." },
         { "match": ["formula 1", "f1", "formula one"], "why": "A world championship, not a world cup." }
+      ],
+      "lexicon": [
+        "Curling", "Kho kho", "Korfball", "Nordic combined", "Orienteering", "Pool", "Roller derby", "Roller hockey",
+        "Sepak takraw", "Skeleton", "Ski cross", "Ski mountaineering", "Speedway", "Trampolining", "Weightlifting"
       ]
     },
     {
@@ -427,6 +484,15 @@
       "rejects": [
         { "match": ["hands", "hand"], "why": "That one needs hands, by definition." },
         { "match": ["cup", "pen", "glass", "ball", "phone"], "why": "Most people would use their hands for that." }
+      ],
+      "lexicon": [
+        "A banquet", "A barbecue", "A briefing", "A census", "A class", "A competition", "A concert", "A debate",
+        "A dinner", "A festival", "A funeral", "A gathering", "A hearing", "A lead", "A lecture", "A minute's silence",
+        "A poll", "A protest", "A quiz", "A race", "A raffle", "A rally", "A reception", "A recital", "A referendum",
+        "A rehearsal", "A screening", "A séance", "A seminar", "A service", "A session", "A sitting", "A summit",
+        "A tournament", "A trial", "A tribunal", "A vigil", "A vote", "A wake", "A wedding", "A workshop",
+        "An auction", "An election", "An exam", "An exhibition", "An inquest", "An inquiry", "Auditions",
+        "Office hours", "The floor", "Your balance", "Your composure", "Your place", "Your posture", "Your temper"
       ]
     }
   ]

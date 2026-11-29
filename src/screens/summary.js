@@ -1,7 +1,9 @@
 // @ts-check
 // #/summary: the colophon. The day's painting fills the sheet and paints itself back to front; once it
-// settles, the metres count up over the empty water at bottom left. Share, save, duel and the ledger
-// sit at bottom right. ?day=N shows an archive puzzle. DESIGN_SYSTEM 12 and 13, GAME_DESIGN 2 and 5.
+// settles, the metres count up over the empty water at bottom left. Share, save and the duel link sit
+// at bottom right. The page is one continuous scroll: below the first view come the duel comparison
+// (when the visitor arrived by a duel link) and the ledger, reached by scrolling or by the quiet cue.
+// ?day=N shows an archive puzzle. DESIGN_SYSTEM 12 and 13, GAME_DESIGN 2 and 5.
 /** @typedef {import('../types').AppContext} AppContext */
 /** @typedef {import('../types').DayResult} DayResult */
 /** @typedef {import('../types').Tone} Tone */
@@ -13,6 +15,8 @@ import { h, on } from '../ui/dom.js';
 import { button, countUp } from '../ui/kit.js';
 import { withTable } from '../ui/strings.js';
 import { STRINGS } from './summary.strings.js';
+import { renderLedger } from './ledger.js';
+import { renderDuel } from './duel.js';
 
 /** Routes that keep the day's mode painted on the page when we leave. */
 const OURS = ['summary', 'ledger'];
@@ -40,7 +44,8 @@ export default function mountSummary(root, ctx) {
   const sunday = result.mode === 'white';
   ctx.setMode(result.mode);
   const seenKey = `${lang}:${result.puzzleNo}:${result.completedAt}`;
-  const reduced = ctx.reducedMotion() || seen.has(seenKey);
+  const fresh = !seen.has(seenKey);
+  const reduced = ctx.reducedMotion() || !fresh;
   seen.add(seenKey);
   const dayQuery = archive ? `?day=${info.puzzleNo}` : '';
   const no = t('sum.no', { n: result.puzzleNo });
@@ -55,7 +60,7 @@ export default function mountSummary(root, ctx) {
   let cum = 0;
   for (const s of result.sheets) { cum += s.metres || 0; marks.push(cum); }
   const frameKeys = (painting) => [
-    { key: T('key.enter'), label: painting ? t('hint.complete') : T('hint.ledger') },
+    { key: T('key.enter'), label: painting ? t('hint.complete') : t('hint.ledger') },
     { key: T('key.esc'), label: T('hint.menu') },
   ];
   ctx.frame.set({
@@ -111,7 +116,39 @@ export default function mountSummary(root, ctx) {
   const next = h('p', { class: 'sum-next' });
   const side = h('div', { class: 'sum-side' }, miniRow, actionRow, next);
 
-  root.append(art, text, side);
+  // the quiet cue at the foot of the first view; it appears once the ledger is ready
+  const scrollCue = h('button', { class: 'sum-cue', type: 'button', hidden: true, onClick: () => toLedger() },
+    h('span', null, t('sum.cue')), h('span', { class: 'sum-cue-arrow', 'aria-hidden': 'true' }, '↓'));
+  const first = h('div', { class: 'sum-first' }, art, text, side, scrollCue);
+  root.append(first);
+
+  // ── below the first view: the duel (if one was waiting) and the ledger ──
+  const duelCode = engine.store.getDuel(lang, result.puzzleNo);
+  const duelCard = duelCode ? engine.duel.decode(duelCode) : null;
+  const duelOk = !!duelCard && duelCard.lang === lang && duelCard.puzzleNo === result.puzzleNo;
+  /** @type {{ destroy(): void } | null} */ let duelView = null;
+  /** @type {HTMLElement | null} */ let duelSection = null;
+  if (duelOk && duelCard && duelCode) {
+    // the code carries no name, so the heading is the plain one
+    const link = button({ label: t('sum.duel.open'), variant: 'line', className: 'sum-duel-open', onClick: () => ctx.navigate(`/duel/${duelCode}`) });
+    const host = h('div', { class: 'sum-duel-host' });
+    duelSection = h('section', { class: 'sum-more sum-duel', 'aria-labelledby': 'sum-duel-h' },
+      h('h2', { class: 'sum-h2', id: 'sum-duel-h' }, t('sum.duel.title')), host,
+      h('div', { class: 'sum-duel-foot' }, link));
+    root.append(duelSection);
+    duelView = renderDuel(host, ctx, { card: duelCard, me: /** @type {DayResult} */ (result) });
+  }
+  const abort = new AbortController();
+  const ledgerSection = h('section', { class: 'sum-more sum-ledger', 'aria-label': T('ledger.title') });
+  root.append(ledgerSection);
+  /** @type {{ destroy(): void } | null} */ let ledgerView = null;
+  let ledgerReady = false;
+  engine.loadDay(lang, info.puzzleNo).then((day) => {
+    if (abort.signal.aborted) return;
+    ledgerView = renderLedger(ledgerSection, ctx, { result: /** @type {DayResult} */ (result), day, embedded: true });
+    ledgerReady = true;
+    scrollCue.hidden = false;
+  }).catch(() => { ledgerSection.remove(); });
 
   // ── the countdown to the next Madrid midnight ──
   const tickNext = () => {
@@ -126,12 +163,11 @@ export default function mountSummary(root, ctx) {
   let settled = reduced;
   /** @type {{ done: Promise<void>, finish(): void } | null} */
   let handle = null;
-  const abort = new AbortController();
   /** @type {AbortController | null} */
   let countAbort = null;
 
   function layout() {
-    const W = root.clientWidth, H = root.clientHeight;
+    const W = first.clientWidth, H = first.clientHeight;
     if (W < 10 || H < 10) return;
     const narrow = W < 760;
     // the painting runs edge to edge unless the water below its line is too short for the type
@@ -172,7 +208,7 @@ export default function mountSummary(root, ctx) {
     for (let i = 0; i < 10; i++) {
       const b = big.getBoundingClientRect();
       const clash = b.right + 24 > sideBox.left && b.bottom + 12 > sideBox.top;
-      const tooTall = text.getBoundingClientRect().bottom > root.getBoundingClientRect().bottom - 8;
+      const tooTall = text.getBoundingClientRect().bottom > first.getBoundingClientRect().bottom - 8;
       if (!clash && !tooTall) break;
       size *= 0.92;
       root.style.setProperty('--sum-big', `${size}px`);
@@ -194,15 +230,16 @@ export default function mountSummary(root, ctx) {
     root.classList.add('is-settled');
     ctx.frame.patch({ keys: frameKeys(false) });
     countAbort = new AbortController();
+    scheduleDuelScroll(1300);
     countUp(num, result.total, { duration: 900, format: (n) => ctx.fmt.int(n), reduced: ctx.reducedMotion(), signal: countAbort.signal })
       .then(() => { num.textContent = ctx.fmt.int(result.total); });
   }
 
   if (reduced) root.classList.add('is-settled', 'is-still');
   const ro = new ResizeObserver(() => layout());
-  ro.observe(root);
+  ro.observe(first);
   layout();
-  if (document.fonts?.ready) document.fonts.ready.then(() => { if (root.isConnected) fitNumber(root.clientWidth, root.clientHeight, parseFloat(root.style.getPropertyValue('--sum-water')) || 0); });
+  if (document.fonts?.ready) document.fonts.ready.then(() => { if (root.isConnected) fitNumber(first.clientWidth, first.clientHeight, parseFloat(root.style.getPropertyValue('--sum-water')) || 0); });
 
   // ── actions ──
   async function share() {
@@ -228,9 +265,25 @@ export default function mountSummary(root, ctx) {
     const ok = await copy(url);
     ctx.toast(ok ? t('sum.duelCopied') : t('sum.copyFail'));
   }
-  function toLedger() {
-    ctx.navigate(`/ledger${dayQuery}`);
+  /** Scroll the page down to a section: smooth, or at once with reduced motion. @param {HTMLElement | null} el */
+  function scrollTo(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: ctx.reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
+  function toLedger() {
+    if (ledgerReady) scrollTo(ledgerSection);
+  }
+
+  // ── the duel, once the painting has finished: scroll to it gently, unless the visitor moves first ──
+  /** @type {number} */ let duelTimer = 0;
+  const cancelDuelScroll = () => { clearTimeout(duelTimer); duelTimer = 0; };
+  /** @param {number} delay */
+  function scheduleDuelScroll(delay) {
+    if (!duelSection || archive || !fresh || duelTimer) return;
+    duelTimer = window.setTimeout(() => { duelTimer = 0; if (root.isConnected && root.scrollTop < 4 && window.scrollY < 4) scrollTo(duelSection); }, delay);
+    for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) root.addEventListener(ev, cancelDuelScroll, { once: true, passive: true });
+  }
+  if (ctx.reducedMotion() && fresh) scheduleDuelScroll(700);
 
   const offs = [on(document, 'visibilitychange', () => { if (!document.hidden) tickNext(); })];
 
@@ -253,6 +306,9 @@ export default function mountSummary(root, ctx) {
     },
     unmount() {
       abort.abort();
+      cancelDuelScroll();
+      duelView?.destroy();
+      ledgerView?.destroy();
       countAbort?.abort();
       clearInterval(timer);
       ro.disconnect();

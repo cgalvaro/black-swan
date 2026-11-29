@@ -23,7 +23,7 @@ const S = {
     'hero.lead': 'A white sheet, black ink, one continuous stroke. This page is the system itself: every value is read live from the stylesheet, every component is the real one.',
     'hero.replay': 'Paint it again',
     'desk': 'Switches',
-    'desk.theme': 'Theme', 'desk.mode': 'Mode', 'desk.motion': 'Motion', 'desk.seal': 'Seal', 'desk.lang': 'Language', 'desk.sound': 'Sound',
+    'desk.theme': 'Theme', 'desk.mode': 'Mode', 'desk.motion': 'Motion', 'desk.seal': 'Seal', 'desk.lang': 'Language', 'desk.sound': 'Music',
     'index': 'Contents',
     'sec.principles': 'Principles', 'sec.principles.d': 'Seven rules. When in doubt, remove.',
     'sec.colour': 'Colour', 'sec.colour.d': 'Semantic tokens, read from the page as it is painted now. Switch theme or mode to watch them change.',
@@ -91,7 +91,7 @@ const S = {
     'hero.lead': 'Una hoja blanca, tinta negra, un solo trazo. Esta página es el propio sistema: cada valor se lee en vivo de la hoja de estilos y cada componente es el de verdad.',
     'hero.replay': 'Pintarlo otra vez',
     'desk': 'Interruptores',
-    'desk.theme': 'Tema', 'desk.mode': 'Modo', 'desk.motion': 'Movimiento', 'desk.seal': 'Sello', 'desk.lang': 'Idioma', 'desk.sound': 'Sonido',
+    'desk.theme': 'Tema', 'desk.mode': 'Modo', 'desk.motion': 'Movimiento', 'desk.seal': 'Sello', 'desk.lang': 'Idioma', 'desk.sound': 'Música',
     'index': 'Contenido',
     'sec.principles': 'Principios', 'sec.principles.d': 'Siete reglas. Ante la duda, quita.',
     'sec.colour': 'Color', 'sec.colour.d': 'Tokens semánticos, leídos de la página tal como está pintada ahora. Cambia el tema o el modo y míralos cambiar.',
@@ -241,7 +241,6 @@ export default function mountSystem(root, ctx) {
     ['motion', motion()],
     ['components', components()],
     ['frame', frameDemo()],
-    ['sound', soundBoard()],
     ['rules', rules()],
   ];
   const indexLinks = [];

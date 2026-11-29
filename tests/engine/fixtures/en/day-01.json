@@ -32,7 +32,8 @@
       ],
       "rejects": [
         { "match": ["socks", "underwear"], "why": "That is what the drawer is for." }
-      ]
+      ],
+      "lexicon": ["A broken umbrella", "Car keys", "Drawer liner paper", "Old umbrella", "One two three four five", "Ice cube tray"]
     },
     {
       "id": "en-01-2", "theme": "nature", "kind": "open", "level": "medium",
@@ -52,7 +53,8 @@
       ],
       "rejects": [
         { "match": ["unicorn"], "why": "Not on any farm we know." }
-      ]
+      ],
+      "lexicon": ["A goat shed", "Mice", "Goat", "Hen house", "Horses"]
     },
     {
       "id": "en-01-3", "theme": "food", "kind": "open", "level": "medium",

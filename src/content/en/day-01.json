@@ -63,6 +63,28 @@
       ],
       "rejects": [
         { "match": ["nothing", "empty", "nothing at all"], "why": "There is always something down there." }
+      ],
+      "lexicon": [
+        "A bead", "A bracelet charm", "A cufflink", "A lost ring", "A necklace", "A pearl", "A pendant",
+        "A single glove", "A single sock", "Acorn", "Antihistamines", "Antiseptic wipes", "Apple core", "Baby dummy",
+        "Baby wipes", "Banana skin", "Bandage", "Bank card", "Birthday candle", "Birthday card", "Blusher",
+        "Bottle cap", "Bottle opener", "Bread crust", "Bus pass", "Business card", "Candle stub", "Carrier bag",
+        "Cherry stone", "Chocolate bar", "Chopsticks", "Cigarette butts", "Coffee cup lid", "Compact mirror",
+        "Compass", "Concealer", "Conker", "Contact lens case", "Cotton buds", "Cotton pads", "Cotton reel",
+        "Cotton wool", "Cough sweets", "Crisp packet", "Dead insect", "Dental floss", "Deodorant", "Dice", "Dog treat",
+        "Domino", "Drawing pins", "Dried leaf", "Eggshell", "Envelope", "Eraser", "Eyelash curler", "Eyeliner",
+        "Eyeshadow", "Feather", "Flower petal", "Folded map", "Glasses case", "Glue stick", "Gravel", "Gummy bears",
+        "Gym card", "Hairbrush", "Hand cream", "Hand warmer", "Hazelnuts", "Hotel soap", "Inhaler", "Jelly beans",
+        "Key card", "Leaflet", "Library card", "Lighter", "Liquorice", "Lollipop", "Lolly stick", "Make-up wipes",
+        "Makeup brush", "Marble", "Mascara", "Mini torch", "Mitten", "Nail clippers", "Nail file", "Nail varnish",
+        "Needle", "Notebook", "Old photograph", "Orange peel", "Oyster card", "Paper aeroplane", "Paper crane",
+        "Paper straw", "Passport", "Peanut shell", "Peanuts", "Pencil", "Pencil sharpener", "Penknife", "Perfume",
+        "Phone", "Pill box", "Pistachio shells", "Plastic fork", "Plastic spoon", "Playing card", "Plug adaptor",
+        "Popcorn", "Postcard", "Power bank", "Razor", "Reading glasses", "Ruler", "Sanitary towels", "Scissors",
+        "Scrap paper", "SD card", "Sea glass", "Shampoo sachet", "Sherbet", "Staples", "Sticky notes", "Sticky tape",
+        "Sunflower seeds", "Takeaway menu", "Tampons", "Tea bag", "Toffee", "Toothbrush", "Toy car", "Toy dinosaur",
+        "Toy figure", "Travel toothpaste", "Tweezers", "Unopened letter", "USB stick", "Vitamins", "Wallet",
+        "Water bottle", "Whistle", "Wooden stirrer"
       ]
     },
     {
@@ -117,6 +139,12 @@
       "rejects": [
         { "match": ["apple", "orange", "mango", "cherry", "avocado", "lemon", "lime", "peach", "pear", "plum", "fig", "olive", "apricot", "lychee"], "why": "That one grows on a tree." },
         { "match": ["rhubarb"], "why": "A stalk. It only behaves like a fruit in a crumble." }
+      ],
+      "lexicon": [
+        "Achocha", "Barberries", "Bottle gourd", "Broad beans", "Chokeberries", "Crowberries", "Dewberries",
+        "Gac fruit", "Green beans", "Honeyberries", "Ivy gourd", "Monk fruit", "Naranjilla", "Peas", "Ridge gourd",
+        "Runner beans", "Salmonberries", "Sea buckthorn", "Snake gourd", "Thimbleberries", "Tomatillo", "Wineberries",
+        "Winter melon"
       ]
     },
     {
@@ -172,6 +200,11 @@
       ],
       "rejects": [
 
+      ],
+      "lexicon": [
+        "Auckland", "Baltimore", "Bratislava", "Brisbane", "Buenos Aires", "Cahors", "Dresden", "Dublin", "Glasgow",
+        "Kyoto", "Ljubljana", "Merida", "Pittsburgh", "Quebec City", "Rotterdam", "San Diego", "Sarajevo", "Tokyo",
+        "Toledo"
       ]
     },
     {
@@ -230,6 +263,28 @@
       "rejects": [
         { "match": ["agatha christie", "arthur conan doyle", "conan doyle", "georges simenon", "raymond chandler"], "why": "That is the author. The detective is the other one." },
         { "match": ["tintin"], "why": "A reporter. He never files a story, but still a reporter." }
+      ],
+      "lexicon": [
+        "Ace Ventura", "Adam Dalgliesh", "Alan Banks", "Albert Campion", "Alec Hardy", "Alex Cross", "Amos Walker",
+        "Andy Dalziel", "Aurelio Zen", "Axel Foley", "Barnaby Jones", "Bernie Gunther", "Bobby Goren",
+        "Brenda Johnson", "Byomkesh Bakshi", "Carl Morck", "Catherine Cawood", "Charlie Chan", "Chief Inspector Japp",
+        "Christine Cagney", "Christopher Foyle", "Commissario Ricciardi", "Conan Edogawa", "Dave Starsky",
+        "David Addison", "Derrick", "Dr Thorndyke", "Ellery Queen", "Elliot Stabler", "Erlendur Sveinsson",
+        "Ewert Grens", "Father Dowling", "Feluda", "Frank Cannon", "Frank Drebin", "George Dixon", "Gervase Fen",
+        "Gideon Fell", "Harry Callahan", "Hetty Wainthropp", "Horst Schimanski", "Inspector Appleby",
+        "Inspector Bucket", "Inspector French", "Inspector Grant", "Inspector Gregson", "Inspector Javert",
+        "Jack Frost", "Jackson Brodie", "Jake Gittes", "Jake Peralta", "Jane Rizzoli", "Jane Tennison",
+        "Jean-Baptiste Adamsberg", "Jessica Jones", "Jim Bergerac", "Jim Rockford", "Jim Taggart", "Jimmy Perez",
+        "Joe Mannix", "John Munch", "John Shaft", "Jonathan Creek", "Kathryn Dance", "Ken Hutchinson",
+        "Kinsey Millhone", "Kogoro Akechi", "Kommissar Rex", "Konrad Sejer", "Kosuke Kindaichi", "L Lawliet",
+        "Lennie Briscoe", "Lew Archer", "Lincoln Rhyme", "Lord Darcy", "Maisie Dobbs", "Mare Sheehan", "Martin Beck",
+        "Martin Hewitt", "Mary Beth Lacey", "Matthew Scudder", "Max Carrados", "Mike Hammer", "Miss Silver",
+        "Monsieur Lecoq", "Mr Moto", "Mrs Bradley", "Nero Wolfe", "Nick Carter", "Nick Charles", "Olivia Benson",
+        "Parker Pyne", "Patrick Jane", "Paul Hjelm", "Peter Gunn", "Peter Pascoe", "Philo Vance", "Phryne Fisher",
+        "Reg Wexford", "Remington Steele", "Rick Hunter", "Robbie Lewis", "Robert Ironside", "Roderick Alleyn",
+        "Roger Sheringham", "Sergeant Cuff", "Sexton Blake", "Sharon McCone", "Shawn Spencer", "Solar Pons", "Spenser",
+        "Steve Arnott", "The Continental Op", "Theo Kojak", "Thomas Lynley", "Thomas Magnum", "Trixie Belden",
+        "Tuppence Beresford", "V I Warshawski"
       ]
     },
     {
@@ -289,6 +344,12 @@
         { "match": ["time", "seconds", "second", "minutes"], "why": "Seconds belong to nobody." },
         { "match": ["acidity", "ph"], "why": "pH is named after nobody." },
         { "match": ["blood pressure"], "why": "Millimetres of mercury. Mercury the metal." }
+      ],
+      "lexicon": [
+        "Battery capacity", "Baumé", "Bel", "Darcy", "Debye", "Delisle", "Dobson units", "Erlang", "Fermi", "Franklin",
+        "Hartree", "Hounsfield units", "Jaeger units", "Janka hardness", "Jansky", "Kayser", "Knoop hardness",
+        "Lambert", "Lovibond", "Maxwell", "Mercalli scale", "Neper", "Oersted", "Rømer", "Rutherford", "Rydberg",
+        "Shannon", "Shore hardness", "Signal strength", "Sverdrup", "Thrust"
       ]
     },
     {
@@ -343,6 +404,13 @@
       ],
       "rejects": [
         { "match": ["banknotes", "paper money", "coins", "euros", "euro", "dollars", "dollar", "pounds", "credit cards", "credit card", "cheques"], "why": "Still in your wallet. The prompt wants retired money." }
+      ],
+      "lexicon": [
+        "Austrian schillings", "Bezants", "Denarii", "Deutschmarks", "Doubloons", "Drachmas", "Ducats",
+        "East German marks", "Ecuadorian sucres", "Escudos", "Farthings", "French francs", "Groats", "Groschen",
+        "Guilders", "Guineas", "Half crowns", "Half eagles", "Irish punts", "Italian lire", "Livres", "Maravedis",
+        "Obols", "Pesetas", "Pfennigs", "Pieces of eight", "Pigs", "Reichsmarks", "Sesterces", "Solidi", "Sous",
+        "Soviet roubles", "Spade money", "Sycee", "Tetradrachms", "Thalers", "Threepenny bits"
       ]
     },
     {
@@ -399,6 +467,10 @@
         { "match": ["shark", "sharks", "dog", "crocodile", "lion", "piranha", "tiger"], "why": "It very much can." },
         { "match": ["baby", "a baby"], "why": "Most babies haven't grown any yet." },
         { "match": ["toothbrush"], "why": "Bristles, not teeth." }
+      ],
+      "lexicon": [
+        "A bike cassette", "A dental model", "A freewheel", "A jawbone", "A metal file", "A pipe wrench",
+        "A rack and pinion", "A rasp", "A timing belt", "A timing pulley"
       ]
     }
   ]

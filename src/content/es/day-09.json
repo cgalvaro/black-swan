@@ -72,6 +72,25 @@
       "rejects": [
         { "match": ["suelo"], "why": "Eso está debajo de todo." },
         { "match": ["sofa cama", "cama"], "why": "Eso es el sofá, por dentro." }
+      ],
+      "lexicon": [
+        "Abalorio", "Aceituna", "Agenda", "Aguja", "Alfiler", "Algodón", "Almohada", "Arandela", "Arroz",
+        "Auriculares", "Biberón", "Bocadillo", "Bola de papel", "Bolsa de plástico", "Bombón", "Botella", "Braga",
+        "Broche", "Bufanda", "Cacahuete", "Cadena", "Calculadora", "Calzoncillo", "Cámara de fotos", "Camisa",
+        "Camiseta", "Cartera", "Cascabel", "Cepillo", "Cerilla", "Chapa", "Chincheta", "Ciempiés", "Cinta adhesiva",
+        "Cinta métrica", "Cinturón", "Clavo", "Clip", "Cochecito", "Cojín", "Colilla", "Collar", "Cómic", "Compás",
+        "Confeti", "Corbata", "Corcho", "Cordón", "Cortaúñas", "Corteza de pizza", "Crayón", "Cuaderno", "Cuchillo",
+        "Cuerda", "Destornillador", "Diadema", "Diente", "Disco compacto", "Disco duro", "Escarabajo",
+        "Esmalte de uñas", "Esponja", "Etiqueta", "Ficha de dominó", "Figurita", "Fotografía", "Galleta", "Garbanzo",
+        "Goma de borrar", "Gorro", "Guante", "Hebilla", "Hilo", "Hoja seca", "Hormiga", "Imán", "Imperdible", "Lata",
+        "Lentejuela", "Lima de uñas", "Llave inglesa", "Llavero", "Lupa", "Macarrones", "Mandarina", "Manta",
+        "Manzana", "Mapa", "Maquinilla de afeitar", "Martillo", "Mascarilla", "Medalla", "Memoria USB", "Milpiés",
+        "Monedero", "Muñeca", "Muñeco", "Ovillo", "Pajita", "Pañal", "Pañuelo", "Patata", "Pegamento", "Pegatina",
+        "Peine", "Peluche", "Peonza", "Perfume", "Periódico", "Pincel", "Pintalabios", "Pinza", "Pipa", "Piruleta",
+        "Plato", "Polilla", "Pompón", "Portátil", "Postal", "Pulga", "Pulsera", "Rata", "Regaliz", "Regla", "Regleta",
+        "Reloj", "Retal", "Sacapuntas", "Servilleta", "Sobre", "Soldado de juguete", "Sonajero", "Sujetador",
+        "Tableta", "Tarjeta de memoria", "Taza", "Teclado", "Tijeras", "Tiza", "Tornillo", "Trapo", "Trozo de pan",
+        "Tuerca", "Uña", "Uva", "Vaso"
       ]
     },
     {
@@ -143,6 +162,17 @@
       "rejects": [
         { "match": ["guitarra", "piano", "guitarra electrica", "piano de cola", "guitarra española"], "why": "Esos los quita el enunciado." },
         { "match": ["voz"], "why": "Instrumento, sí. Pero no se compra." }
+      ],
+      "lexicon": [
+        "Agogó", "Armonio", "Balafón", "Balalaica", "Bandoneón", "Bansuri", "Biwa", "Bombarda", "Bouzouki", "Bugle",
+        "Caja china", "Campanas tubulares", "Caramillo", "Carillón", "Cavaquinho", "Celesta", "Cencerro", "Chirimía",
+        "Cítara", "Clarín", "Clarinete bajo", "Clavicordio", "Concertina", "Contrafagot", "Cornamusa", "Corneta",
+        "Cornetín", "Corno inglés", "Cuica", "Dhol", "Djembé", "Duduk", "Dulcémele", "Espineta", "Eufonio", "Fiscorno",
+        "Güiro", "Guzheng", "Helicón", "Kalimba", "Kora", "Mandola", "Marimbula", "Mbira", "Melódica", "Ney",
+        "Oficleido", "Ondas Martenot", "Oud", "Pífano", "Pipa", "Psalterio", "Quijada", "Rabel", "Redoblante",
+        "Sacabuche", "Saxofón alto", "Saxofón barítono", "Saxofón soprano", "Saxofón tenor", "Serpentón", "Shakuhachi",
+        "Shamisen", "Sousáfono", "Steelpan", "Surdo", "Tanpura", "Tres cubano", "Vibráfono", "Viola de amor",
+        "Viola de gamba", "Virginal", "Zanfoña"
       ]
     },
     {
@@ -208,6 +238,22 @@
         { "match": ["isla cristina"], "why": "Es un pueblo de Huelva, no una isla." },
         { "match": ["filipinas", "manila"], "why": "El español dejó de ser oficial allí en 1987." },
         { "match": ["jamaica", "trinidad", "aruba"], "why": "Ahí el español no es lengua oficial." }
+      ],
+      "lexicon": [
+        "Amantaní", "Caja de Muertos", "Cayo Coco", "Cayo Guillermo", "Cayo Largo", "Cayo Levantado", "Cayo Levisa",
+        "Cayo Santa María", "Chafarinas", "Conejera", "Corisco", "Cortegada", "Cubagua", "Dragonera", "Elobey Grande",
+        "Espalmador", "Guanaja", "Isla Alejandro Selkirk", "Isla Barú", "Isla Bastimentos", "Isla Beata", "Isla Caño",
+        "Isla Catalina", "Isla Cedros", "Isla Choele Choel", "Isla Clarión", "Isla Coiba", "Isla Colón", "Isla Contoy",
+        "Isla Dawson", "Isla de Benidorm", "Isla de Chira", "Isla de Coche", "Isla de Flores", "Isla de la Luna",
+        "Isla de la Plata", "Isla de los Estados", "Isla de Mona", "Isla de Patos", "Isla de Sacrificios",
+        "Isla del Aire", "Isla del Carmen", "Isla Desecheo", "Isla Desolación", "Isla Espíritu Santo",
+        "Isla Fernandina", "Isla Floreana", "Isla Genovesa", "Isla Gorgona", "Isla Gorriti", "Isla Grosa",
+        "Isla Guadalupe", "Isla Hornos", "Isla Maciel", "Isla Malpelo", "Isla Marchena", "Isla Meanguera",
+        "Isla Mocha", "Isla Palomino", "Isla Pinta", "Isla Puná", "Isla Quiriquina", "Isla Saboga",
+        "Isla San Cristóbal", "Isla San José", "Isla San Lorenzo", "Isla Santa Cruz", "Isla Santa María",
+        "Isla Santiago", "Isla Socorro", "Isla Tiburón", "Isla Tortuga", "Isla Wellington", "Isla Zapatera",
+        "Islas Ballestas", "Islas del Maíz", "La Blanquilla", "Los Testigos", "Montaña Clara", "Providencia",
+        "Sala y Gómez", "Sálvora", "San Simón", "Tagomago", "Taquile", "Tierra Bomba", "Toralla", "Utila"
       ]
     },
     {
@@ -268,6 +314,9 @@
       "rejects": [
         { "match": ["uvas"], "why": "Se comen doce, pero se compran por kilos." },
         { "match": ["calcetines", "zapatos", "guantes"], "why": "Esos van por pares." }
+      ],
+      "lexicon": [
+        "Arepas", "Berlinas", "Conchas", "Hallacas", "Pan dulce", "Sándwiches de miga"
       ]
     },
     {
@@ -336,6 +385,15 @@
         { "match": ["perro", "gato", "caballo", "vaca"], "why": "Cuatro justas. Hace falta alguna más." },
         { "match": ["serpiente", "gusano", "lombriz", "caracol"], "why": "Ni una pata." },
         { "match": ["mesa", "silla"], "why": "Patas tiene, pero no es un animal." }
+      ],
+      "lexicon": [
+        "Abeja albañila", "Abeja carpintera", "Ácaro del polvo", "Araña cangrejo", "Araña de agua", "Araña lobo",
+        "Araña roja", "Araña saltarina", "Cangrejo araña", "Cangrejo azul", "Cangrejo de coco", "Cangrejo fantasma",
+        "Cangrejo rey", "Chicharrita", "Ciervo volante", "Copépodo", "Crisopa", "Efímera", "Escarabajo buceador",
+        "Escarabajo de la patata", "Escarabajo de mayo", "Escarabajo estercolero", "Escarabajo rinoceronte",
+        "Escorpión látigo", "Galera", "Gorgojo", "Grillotalpa", "Jején", "Ladilla", "Langosta migratoria",
+        "Mosca negra", "Mosca tsetsé", "Moscarda", "Moscardón", "Nepa", "Notonecta", "Paurópodo", "Pececillo de plata",
+        "Pseudoescorpión", "Pulga de mar", "Símfilo", "Solífugo", "Tábano", "Tijereta", "Tricóptero"
       ]
     },
     {
@@ -396,6 +454,11 @@
         { "match": ["mahonesa", "mayonesa"], "why": "Se dice que viene de Mahón. Es un lugar." },
         { "match": ["pollo kiev"], "why": "Kiev es una ciudad." },
         { "match": ["bikini"], "why": "Bikini era una sala de fiestas de Barcelona." }
+      ],
+      "lexicon": [
+        "Arenque Bismarck", "Bistec Salisbury", "Bombe Pompadour", "Charlota rusa", "Crema Dubarry", "Filete Orloff",
+        "Huevos Sardou", "Lenguado Dugléré", "Peras Bourdaloue", "Plátanos Foster", "Pudín Nesselrode",
+        "Salsa Cumberland", "Sándwich Reuben"
       ]
     },
     {
@@ -451,6 +514,10 @@
       "rejects": [
         { "match": ["cepillo de dientes", "pasta de dientes"], "why": "Es para los dientes; no los tiene." },
         { "match": ["perro", "tiburon", "cocodrilo", "lobo"], "why": "Ese sí muerde." }
+      ],
+      "lexicon": [
+        "Almohaza", "Arandela dentada", "Cultivador", "Escarificador", "Escofina", "Gato de cremallera", "Ingletadora",
+        "Lima", "Peine de telar", "Puente dental", "Rueda de trinquete", "Segueta"
       ]
     }
   ]

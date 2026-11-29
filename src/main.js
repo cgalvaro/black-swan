@@ -51,7 +51,8 @@ function boot() {
   function toggleSound() {
     const on = !settings.get().sound;
     settings.set({ sound: on });
-    if (on) { audio.unlock(); audio.play('tick'); }
+    if (on) audio.unlock();
+    audio.sync();
     toaster.show(t(on ? 'frame.sound.on' : 'frame.sound.off'));
   }
 
@@ -99,6 +100,7 @@ function boot() {
 
   let prev = settings.get();
   settings.subscribe((s) => {
+    audio.sync();
     frame.refresh();
     menu.refresh();
     if (s.lang !== prev.lang) router.reload('fade');

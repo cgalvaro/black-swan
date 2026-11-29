@@ -100,6 +100,25 @@
 
 .play-hint { margin-top: clamp(8px, 1.6cqh, 14px); min-height: 22px; }
 .play-hint-text { font: var(--type-small); color: var(--muted); }
+.play-hint { position: relative; padding-right: 112px; }
+.play-hint-slot { min-height: 20px; }
+.play-hint.has-sug .play-hint-slot:has(.play-hint-text) { display: none; }
+
+/* the suggestions: a few words in ink under the answer line, no box. The active one is darker, with a brush mark. */
+.play-sug { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.play-sug[hidden] { display: none; }
+.play-sug-item {
+  position: relative; padding: 3px 0 7px; cursor: pointer; white-space: nowrap;
+  font: var(--type-small); font-size: 15px; color: var(--fg-2);
+  transition: color var(--t-short) var(--ease-ink);
+}
+.play-sug-hit { font-weight: 600; color: var(--fg); }
+.play-sug-item.is-active { color: var(--fg); }
+.play-sug-mark { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none; }
+.play-sug-mark > * { width: 100%; height: 100%; }
+@media (hover: hover) { .play-sug-item:hover { color: var(--fg); } }
+.play-sug { animation: play-in var(--t-short) var(--ease-ink) both; }
+:root[data-motion="reduced"] .play-sug { animation: none; }
 .play-hint.is-quiet { visibility: hidden; }
 .play-reason { font-size: 14.5px; animation: play-in var(--t-short) var(--ease-ink) both; }
 

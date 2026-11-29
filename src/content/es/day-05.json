@@ -64,6 +64,16 @@
         { "a": "Pilas", "w": 1, "alt": ["pila", "pilas en la nevera"], "gem": true, "note": "Mito de piso compartido: las pilas alcalinas no duran más en la nevera." }
       ],
       "rejects": [
+
+      ],
+      "lexicon": [
+        "Albahaca", "Apio", "Arándanos", "Berenjena", "Brócoli", "Calabacín", "Carne picada", "Cava", "Champiñones",
+        "Cilantro", "Coliflor", "Croquetas", "Cuajada", "Espinacas", "Frambuesas", "Fresas", "Garbanzos cocidos",
+        "Guacamole", "Horchata", "Judías verdes", "Kéfir", "Lasaña", "Leche condensada", "Leche de avena",
+        "Leche de soja", "Lentejas cocidas", "Limonada", "Melocotón", "Melón", "Mousse de chocolate", "Nata", "Paella",
+        "Patatas cocidas", "Pepino", "Perejil", "Pollo", "Puerro", "Puré de patatas", "Rúcula", "Sandía", "Sidra",
+        "Sopa", "Tarta de queso", "Té helado", "Tiramisú", "Tomate frito", "Tónica", "Tzatziki", "Uvas", "Vino blanco",
+        "Vino rosado", "Vino tinto"
       ]
     },
     {
@@ -136,6 +146,27 @@
       ],
       "rejects": [
         { "match": ["terminos y condiciones"], "why": "No es un libro, aunque tengas razón." }
+      ],
+      "lexicon": [
+        "Al faro", "Antígona", "Beowulf", "Cincuenta sombras de Grey", "Conversación en La Catedral", "Cosmos",
+        "Crepúsculo", "Crónica de una muerte anunciada", "Cumbres borrascosas", "Demian", "Discurso del método",
+        "Don Juan Tenorio", "Drácula", "Edipo rey", "El alquimista", "El castillo", "El código Da Vinci",
+        "El conde de Montecristo", "El contrato social", "El Corán", "El Decamerón", "El diario de Ana Frank",
+        "El gen egoísta", "El gran Gatsby", "El guardián entre el centeno", "El Hobbit", "El hombre sin atributos",
+        "El lobo estepario", "El mito de Sísifo", "El perfume", "El proceso", "El resplandor",
+        "El retrato de Dorian Gray", "El rey Lear", "El señor de las moscas", "El tambor de hojalata", "Emma",
+        "Eneida", "Estudio en escarlata", "Ética", "Fahrenheit 451", "Frankenstein", "Fuenteovejuna",
+        "Grandes esperanzas", "Historia de dos ciudades", "Homo Deus", "Jane Eyre", "La cartuja de Parma",
+        "La chica del tren", "La ciudad y los perros", "La interpretación de los sueños", "La isla del tesoro",
+        "La montaña mágica", "La náusea", "La peste", "La riqueza de las naciones", "La señora Dalloway",
+        "La sombra del viento", "La tempestad", "La Torá", "Las crónicas de Narnia", "Las ilusiones perdidas",
+        "Las olas", "Las uvas de la ira", "Leviatán", "Lolita", "Los Buddenbrook", "Los cuentos de Canterbury",
+        "Los juegos del hambre", "Los papeles del Club Pickwick", "Los tres mosqueteros", "Los versos satánicos",
+        "Macbeth", "Madame Bovary", "Mahabharata", "Manifiesto comunista", "Matar a un ruiseñor", "Matilda",
+        "Meditaciones de Marco Aurelio", "Mujercitas", "Papá Goriot", "Pensar rápido, pensar despacio", "Persuasión",
+        "Popol Vuh", "Principia Mathematica", "Ramayana", "Robinson Crusoe", "Rojo y negro", "Romeo y Julieta",
+        "Sentido y sensibilidad", "Ser y tiempo", "Shogun", "Siddhartha", "Sin novedad en el frente",
+        "Suave es la noche", "Un mundo feliz", "Veinte mil leguas submarinas", "Yo, Claudio"
       ]
     },
     {
@@ -197,6 +228,14 @@
         { "match": ["moneda de un centimo", "centimo"], "why": "Pesa 2,3 gramos." },
         { "match": ["folio", "hoja de papel"], "why": "Un folio pesa unos cinco gramos." },
         { "match": ["colibri"], "why": "El más pequeño pasa del gramo y medio." }
+      ],
+      "lexicon": [
+        "Aguja de pino", "Avispa", "Bosón de Higgs", "Brizna de hierba", "Caspa", "Chinche de cama",
+        "Cochinilla de humedad", "Diamante de un quilate", "Espermatozoide", "Espora", "Glóbulo rojo",
+        "Gota de sangre", "Grano de azúcar", "Grano de maíz", "Grano de pimienta", "Grano de sésamo", "Grano de trigo",
+        "Guisante", "Hebra de azafrán", "Ion", "Lentejuela", "Levadura", "Microplástico", "Miga de pan", "Molécula",
+        "Mosca de la fruta", "Muón", "Nanopartícula", "Neurona", "Neutrón", "Piñón", "Piojo", "Positrón", "Protón",
+        "Pulgón", "Semilla de amapola", "Semilla de chía", "Telaraña"
       ]
     },
     {
@@ -273,6 +312,22 @@
       ],
       "rejects": [
         { "match": ["venecia"], "why": "Venecia tiene canales y laguna, no un río." }
+      ],
+      "lexicon": [
+        "Agra", "Albany", "Allahabad", "Arlés", "Arnhem", "Astracán", "Aviñón", "Ayutthaya", "Bagdad", "Bamako",
+        "Baton Rouge", "Berlín", "Blois", "Bonn", "Brazzaville", "Bremen", "Breslavia", "Brisbane", "Calcuta",
+        "Cantón", "Chongqing", "Cincinnati", "Ciudad Bolívar", "Ciudad del Este", "Ciudad Juárez", "Coimbra",
+        "Concepción", "Corrientes", "Cracovia", "Cremona", "Cuenca", "Delhi", "Diyarbakir", "Dnipró", "Dublín",
+        "Düsseldorf", "Filadelfia", "Fráncfort", "Gante", "Glasgow", "Guwahati", "Hanói", "Haridwar", "Heidelberg",
+        "Irkutsk", "Jartum", "Juba", "Kansas City", "Kazán", "Kherson", "Kiev", "Kinsasa", "Kisangani", "Krasnoyarsk",
+        "Laredo", "Lieja", "Limerick", "Linz", "Lleida", "Louisville", "Maastricht", "Magdeburgo", "Maguncia",
+        "Matamoros", "Melbourne", "Metz", "Minneápolis", "Miranda de Ebro", "Mosul", "Múnich", "Namur", "Nankín",
+        "Nantes", "Newcastle", "Niamey", "Nimega", "Nizhni Nóvgorod", "Novi Sad", "Novosibirsk", "Omsk", "Orihuela",
+        "Orleans", "Osaka", "Osijek", "Ottawa", "Oxford", "Patna", "Piacenza", "Pittsburgh", "Portland", "Porto Velho",
+        "Posadas", "Pyongyang", "Quebec", "Ratisbona", "Riga", "Rostov del Don", "Rotterdam", "Ruán", "Ruse",
+        "Sacramento", "Saigón", "Saint Louis", "Samara", "Sanlúcar de Barrameda", "Santarém", "Seúl", "Shanghái",
+        "Talavera de la Reina", "Tokio", "Tordesillas", "Toulouse", "Tours", "Tréveris", "Turín", "Ulm", "Vientián",
+        "Volgogrado", "Washington", "Wuhan", "Yakutsk", "Yangón", "Yaroslavl", "York", "Zagreb"
       ]
     },
     {
@@ -336,6 +391,17 @@
         { "match": ["escorpion", "alacran"], "why": "Los escorpiones paren crías vivas." },
         { "match": ["vibora"], "why": "Las víboras ibéricas paren crías vivas." },
         { "match": ["murcielago"], "why": "Mamífero, y pare." }
+      ],
+      "lexicon": [
+        "Abejorro", "Ácaro", "Agama", "Ajolote", "Anolis", "Arenque", "Ascaris", "Atún", "Avispa", "Avispón",
+        "Bacalao", "Barbo", "Basilisco", "Berberecho", "Besugo", "Bonito", "Boquerón", "Caballa", "Cangrejo de río",
+        "Cangrejo ermitaño", "Carpa", "Centolla", "Chinche", "Ciempiés", "Cigarra", "Congrio", "Dorada",
+        "Dragón barbudo", "Efímera", "Eslizón", "Garrapata", "Gavial", "Gorgojo", "Grillo", "Jején", "Jurel", "Krill",
+        "Lenguado", "Lubina", "Luciérnaga", "Lucio", "Mamba", "Mantis religiosa", "Merluza", "Mero", "Milpiés",
+        "Monstruo de Gila", "Nautilo", "Nécora", "Oxiuro", "Pejerrey", "Pepino de mar", "Perca", "Pez betta",
+        "Pez cebra", "Pez dorado", "Pez espada", "Pez gato", "Pez luna", "Pez volador", "Piraña", "Polilla",
+        "Pterosaurio", "Pulgón", "Rodaballo", "Sábalo", "Sanguijuela", "Sardina", "Tábano", "Tarántula", "Tenia",
+        "Teyú", "Tijereta", "Trucha", "Tuátara", "Varano", "Vieira", "Viuda negra"
       ]
     },
     {
@@ -389,6 +455,9 @@
       ],
       "rejects": [
         { "match": ["1936", "1939", "2020", "1918"], "why": "Por bueno, no." }
+      ],
+      "lexicon": [
+        "1479", "1571", "1812", "1863", "1865", "1944", "1948", "1977", "1978", "1986", "1990", "1994", "2015"
       ]
     },
     {
@@ -451,6 +520,10 @@
       ],
       "rejects": [
         { "match": ["vaso", "plato", "jarron", "ventana"], "why": "Eso se rompe porque alguien lo toca, o lo tira." }
+      ],
+      "lexicon": [
+        "Aneurisma", "Carámbano", "Cornisa de nieve", "Correa de distribución", "Cristal", "Hueso",
+        "Plataforma de hielo", "Presa", "Tubería"
       ]
     }
   ]

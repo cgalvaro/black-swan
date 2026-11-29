@@ -59,6 +59,8 @@ export interface Prompt {
   /** Sorted by w descending. Weights sum to exactly 1000. */
   clusters: Cluster[];
   rejects?: Reject[];
+  /** Extra valid answers nobody in the flock gave: display form, sentence case, 32 chars max. Scored as uncharted. */
+  lexicon?: string[];
 }
 
 export interface DayContent { lang: Lang; day: number; prompts: Prompt[]; /** added by engine.loadDay */ puzzleNo?: number }
@@ -106,7 +108,7 @@ export interface TopRow { a: string; share: number; count: number; tone: Tone }
 export type Judgement =
   | { kind: 'accept'; verdict: Verdict }
   /** Not accepted. Costs nothing; the player may try again while time remains. */
-  | { kind: 'reject'; reason: 'empty' | 'gibberish' | 'echo' | 'too-long' | 'listed' | 'offensive'; why?: string };
+  | { kind: 'reject'; reason: 'empty' | 'unknown' | 'gibberish' | 'echo' | 'too-long' | 'listed' | 'offensive'; why?: string };
 
 export interface Verdict {
   promptId: string;
@@ -199,6 +201,8 @@ export interface Engine {
   archiveDays(lang: Lang, now?: Date): Promise<DayInfo[]>;
   loadDay(lang: Lang, puzzleNo: number): Promise<DayContent>;
   judge(prompt: Prompt, raw: string, lang: Lang, mode: Mode): Judgement;
+  /** Autocomplete display strings for the typed text (2+ letters), ranked by match quality then alphabetically, never by weight. */
+  suggest(prompt: Prompt, lang: Lang, text: string, limit?: number): string[];
   /** The verdict for a sheet that ran out of time with nothing accepted. */
   miss(prompt: Prompt, raw: string, mode: Mode): Verdict;
   /** Apply the player's call (or null) and produce the stored sheet. */

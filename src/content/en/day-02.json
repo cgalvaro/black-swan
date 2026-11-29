@@ -59,6 +59,14 @@
       ],
       "rejects": [
         { "match": ["sushi", "salad", "chips", "fries", "french fries", "toast", "ice cream", "souffle", "soufflé"], "why": "That one gets worse by the hour." }
+      ],
+      "lexicon": [
+        "Balti", "Bhuna", "Borscht", "Brunswick stew", "Butter chicken", "Callos", "Carrot cake", "Cawl",
+        "Chana masala", "Coq au vin", "Daube", "Dhansak", "Étouffée", "Fabada", "Gingerbread", "Green curry",
+        "Jalfrezi", "Jambalaya", "Keema", "Korma", "Lancashire hotpot", "Madras", "Massaman curry", "Mulligatawny",
+        "Nihari", "Pappa al pomodoro", "Parkin", "Pasta e fagioli", "Pot-au-feu", "Pozole", "Rajma", "Red curry",
+        "Rendang", "Rogan josh", "Sambar", "Sausage casserole", "Scouse", "Solyanka", "Split pea soup", "Tikka masala",
+        "Vindaloo"
       ]
     },
     {
@@ -115,6 +123,15 @@
       "rejects": [
         { "match": ["ghost", "ghosts", "spirits"], "why": "No sightings the lake can confirm." },
         { "match": ["sun", "the sun"], "why": "When it is out, it isn't dark." }
+      ],
+      "lexicon": [
+        "Backlit keyboards", "Bioluminescent bacteria", "Blacklights", "Brittle stars", "Chandeliers", "Comb jellies",
+        "Computer monitors", "Dashboard lights", "Digital clocks", "Dinoflagellates", "Dragonfish", "Fairy lights",
+        "Flashlight fish", "Fluorescent lights", "Glow tape", "Hatchetfish", "Headlamps", "Headlights",
+        "Jack-o'-lanterns", "Lamps", "Lanterns", "Laptops", "Light bulbs", "Lighthouses", "Luminol", "Molten glass",
+        "Molten metal", "Night lights", "Ostracods", "Phosphorus", "Plasma balls", "Pyrosomes", "Railroad worms",
+        "Sea pansies", "Sea pens", "Sparklers", "Sparks", "Spotlights", "Stage lights", "Street lights", "Tail lights",
+        "Torches", "Traffic lights", "Vampire squid", "Viperfish"
       ]
     },
     {
@@ -181,6 +198,18 @@
         { "match": ["shot put", "shotput"], "why": "The shot is a ball. A heavy one." },
         { "match": ["hammer throw", "hammer"], "why": "The hammer is a ball on a wire." },
         { "match": ["bowling", "bowls", "petanque", "snooker", "pool", "billiards", "croquet", "polo", "golf", "cricket", "water polo", "handball"], "why": "Look closely. There is a ball." }
+      ],
+      "lexicon": [
+        "Acrobatics", "Aerobatics", "Aikido", "Angling", "Aquathlon", "Arm wrestling", "Ballooning", "Barrel racing",
+        "Base jumping", "Bodyboarding", "Bodysurfing", "Bull riding", "Canyoning", "Caving", "Drag racing",
+        "Dragon boat racing", "Drone racing", "Duathlon", "Freestyle skiing", "Gliding", "Glima", "Hapkido",
+        "Harness racing", "Hurdles", "Iaido", "Ice climbing", "Ice dancing", "Jiu-jitsu", "Karting", "Kyudo",
+        "Modern pentathlon", "Motocross", "Motorcycle racing", "Mountaineering", "Muay Thai", "Nordic combined",
+        "Obstacle course racing", "Open water swimming", "Paddleboarding", "Parkour", "Powerboat racing",
+        "Race walking", "Rodeo", "Roller derby", "Roller skating", "Rope skipping", "Sambo", "Savate", "Shuffleboard",
+        "Ski mountaineering", "Sled dog racing", "Snowshoeing", "Speedway", "Steeplechase", "Strongman",
+        "Synchronised skating", "Tobogganing", "Trampolining", "Wakeboarding", "Water skiing", "Wheelchair racing",
+        "White-water rafting", "Wushu"
       ]
     },
     {
@@ -245,6 +274,28 @@
       "rejects": [
         { "match": ["pizza", "tomatoes", "tomato"], "why": "Tomatoes reached Italy more than a thousand years too late." },
         { "match": ["democracy", "olympics", "olympic games"], "why": "That was the Greeks." }
+      ],
+      "lexicon": [
+        "Abbreviations", "Advertising", "Almonds", "Anchors", "Anchovies", "Apples", "Asparagus", "Axes", "Balconies",
+        "Ball games", "Bandages", "Banks", "Barley", "Basil", "Basilicas", "Beekeeping", "Belts", "Birthdays", "Books",
+        "Boots", "Boxing", "Bracelets", "Bread", "Breakwaters", "Brooches", "Buckets", "Buckles", "Cabbage", "Canals",
+        "Candles", "Capital letters", "Carts", "Cemeteries", "Cheese", "Cherries", "Chickpeas", "Chisels", "Circus",
+        "City walls", "Coffins", "Columns", "Combs", "Comedy", "Cookbooks", "Coriander", "Cosmetics", "Courtyards",
+        "Cumin", "Dams", "Dancing", "Days of the week", "Dentistry", "Dinner parties", "Doors", "Drills", "Earrings",
+        "Eggs", "Epics", "Epitaphs", "Feet", "Fennel", "Festivals", "Figs", "Fireplaces", "Fish", "Flutes",
+        "Fountains", "Frescoes", "Frying pans", "Funerals", "Gardens", "Garlic", "Gates", "Grapes", "Gyms", "Ham",
+        "Hammers", "Harbours", "Hats", "Helmets", "Herbal medicine", "Hinges", "Hoes", "Honey", "Horse racing",
+        "Inches", "Ink", "Inns", "Irrigation", "Jewellery", "Knives", "Ladders", "Lamps", "Leap years", "Leather",
+        "Leeks", "Lentils", "Lettuce", "Levers", "Libraries", "Linen", "Literature", "Lyres", "Maps", "Marble",
+        "Medicine", "Miles", "Milestones", "Mills", "Mines", "Mint", "Mortar", "Music", "Mussels", "Mustard", "Nails",
+        "Necklaces", "Needles", "Novels", "Obelisks", "Olives", "Onions", "Ounces", "Ovens", "Oysters", "Painting",
+        "Parchment", "Parsley", "Peaches", "Pears", "Pepper", "Perfume", "Piers", "Plaster", "Ploughs", "Plums",
+        "Poetry", "Pools", "Pulleys", "Quarries", "Rakes", "Razors", "Reservoirs", "Ropes", "Rosemary", "Sails",
+        "Salt", "Sandals", "Sausages", "Saws", "Schools", "Sculpture", "Scythes", "Serif fonts", "Ships", "Shoes",
+        "Shorthand", "Shovels", "Shutters", "Sickles", "Signet rings", "Silk", "Snails", "Spades", "Stairs", "Surgery",
+        "Surnames", "Taverns", "The army", "Thyme", "Tongs", "Toothpicks", "Torches", "Towers", "Tragedy", "Trumpets",
+        "Tunnels", "Tweezers", "Umbrellas", "Urns", "Vaults", "Veto", "Villas", "Vinegar", "Vineyards", "Walnuts",
+        "Wax seals", "Weddings", "Weighing scales", "Wells", "Wheat", "Wheels", "Wills", "Wool", "Wrestling"
       ]
     },
     {
@@ -314,6 +365,15 @@
         { "match": ["chocolate", "tomato", "avocado", "chilli"], "why": "That one is from Nahuatl, in Mexico." },
         { "match": ["pyjamas", "pajamas", "shampoo", "bungalow", "jungle"], "why": "That one came through Hindi." },
         { "match": ["tea", "ketchup"], "why": "That one is from Chinese." }
+      ],
+      "lexicon": [
+        "Adobe", "Alcazar", "Alembic", "Alfalfa", "Alidade", "Anil", "Arrack", "Azimuth", "Azure", "Bedouin", "Borax",
+        "Burnous", "Caliph", "Camphor", "Carob", "Civet", "Couscous", "Crimson", "Dragoman", "Emir", "Fatwa",
+        "Felucca", "Hadith", "Hajj", "Halal", "Halva", "Hammam", "Haram", "Harem", "Harissa", "Hashish", "Henna",
+        "Hijab", "Ifrit", "Imam", "Jasmine", "Jerboa", "Kasbah", "Khamsin", "Kohl", "Koran", "Mameluke", "Medina",
+        "Mihrab", "Minaret", "Minbar", "Mocha", "Mosque", "Muezzin", "Mufti", "Mummy", "Natron", "Niqab", "Oud",
+        "Quintal", "Ramadan", "Realgar", "Rebec", "Roc", "Sahara", "Sequin", "Sharia", "Sheikh", "Simoom", "Sirocco",
+        "Souk", "Sumac", "Tabbouleh", "Tabla", "Tagine", "Talc", "Vizier", "Wadi", "Za'atar"
       ]
     },
     {
@@ -373,6 +433,14 @@
         { "match": ["hamster", "gerbil", "rat", "guinea pig", "mole"], "why": "Bigger than a mouse, sadly." },
         { "match": ["amoeba", "bacteria", "germs", "virus"], "why": "Not an animal. Not even close." },
         { "match": ["baby mouse", "mouse"], "why": "Still a mouse." }
+      ],
+      "lexicon": [
+        "Acorn barnacles", "Black widow", "Blue tit", "Calliope hummingbird", "Chickadee", "Chiffchaff", "Chiggers",
+        "Coal tit", "Crab spider", "Fairy shrimp", "Flatworms", "Funnel-web spider", "Glass frog", "Gobies",
+        "Hookworms", "Killifish", "Least shrew", "Lesser white-toothed shrew", "Limpets", "Long-tailed tit",
+        "Neon tetra", "Opossum shrimp", "Orb weaver", "Ostracods", "Periwinkles", "Pygmy chameleon", "Rasboras",
+        "Redback spider", "Ruby-crowned kinglet", "Sandhoppers", "Sea spiders", "Soprano pipistrelle", "Spider mites",
+        "Treecreeper", "Velvet mites", "Whip scorpions", "Willow warbler", "Wolf spider", "Zebrafish"
       ]
     },
     {
@@ -427,6 +495,15 @@
       ],
       "rejects": [
         { "match": ["athlete", "runner", "sprinter", "usain bolt", "person", "dog", "cheetah", "horse"], "why": "It walks too, when nobody is watching." }
+      ],
+      "lexicon": [
+        "A boiler", "A cable", "A cable car", "A campaign", "A canal", "A chairlift", "A coastline", "A column",
+        "A contract", "A conveyor belt", "A fan", "A fault line", "A ferry", "A heater", "A hospital", "A lease",
+        "A loan", "A lorry", "A monorail", "A mortgage", "A motorbike", "A mountain range", "A nerve", "A news ticker",
+        "A path", "A pipe", "A poll", "A pump", "A ridge", "A roller coaster", "A rope", "A school", "A seam",
+        "A season", "A sewer", "A stopwatch", "A stripe", "A tractor", "A tram", "A tumble dryer", "A TV series",
+        "A wall", "A wildfire", "A wire", "An advert", "An air conditioner", "An artery", "An electric motor",
+        "An exhibition", "An opera", "Rain", "Sap", "Sweat", "The Gulf Stream", "The tide"
       ]
     }
   ]

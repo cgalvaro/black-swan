@@ -73,6 +73,35 @@
       ],
       "rejects": [
         { "match": ["wifi", "netflix", "consola", "alexa"], "why": "En casa de los abuelos, eso no siempre." }
+      ],
+      "lexicon": [
+        "Aceite de oliva", "Aceitunas", "Agua oxigenada", "Aguamanil", "Ajedrez", "Alfiletero", "Alfombra", "Almohada",
+        "Aloe vera", "Ambientador", "Antimacasares", "Arroz", "Atlas", "Azúcar", "Azucarero", "Azulejos", "Bacinilla",
+        "Banqueta", "Baraja española", "Barreño", "Báscula de cocina", "Bastidor de bordado", "Batidora de varillas",
+        "Baúl", "Bayeta", "Begonias", "Biblia", "Bidé", "Bizcocho", "Bombona de butano", "Bombones", "Botiquín",
+        "Brandy", "Brillantina", "Brocha de afeitar", "Cacerola", "Cactus", "Cafetera italiana", "Cajón de las gomas",
+        "Cajón de los trastos", "Caldero", "Calefactor", "Callejero", "Cama de hierro", "Cámara de fotos", "Carbonera",
+        "Cartilla de ahorros", "Cazo", "Cazuela de barro", "Cesto de mimbre", "Chorizo", "Cinta métrica", "Cisco",
+        "Claveles", "Cofre", "Cojines bordados", "Colador", "Colchón de lana", "Cómoda", "Copas de cristal",
+        "Cortina de cuentas", "Crucifijo", "Cuadro de la última cena", "Cuadro de punto de cruz",
+        "Cuadro del Sagrado Corazón", "Cubiertos de plata", "Cubo de la basura", "Damas", "Dedal", "Delantal",
+        "Despertador", "Diploma enmarcado", "Discos de vinilo", "Dominó", "Dulce de membrillo", "Edredón",
+        "Escoba de palma", "Esparadrapo", "Espejo", "Espumadera", "Estampas religiosas", "Estropajo",
+        "Estufa de butano", "Estufa eléctrica", "Exprimidor", "Felpudo", "Film transparente", "Fregona", "Frutero",
+        "Garbanzos", "Gaseosa", "Gramófono", "Helecho", "Huevos", "Imagen de la Virgen", "Jamón", "Jamonero",
+        "Jarra de agua", "Jerez", "Jofaina", "Joyero", "Juego de café", "Juego de la oca", "Lámpara de araña",
+        "Lámpara de pie", "Latas de conserva", "Lejía", "Lentejas", "Libro de cocina", "Libro de familia", "Madejas",
+        "Magdalenas", "Mantel de encaje", "Mantilla", "Mantón de Manila", "Máquina de escribir", "Mazapán", "Mechero",
+        "Mermelada", "Mesa de comedor", "Mesilla de noche", "Miel", "Misal", "Mortero", "Navaja de afeitar",
+        "Novelas de Corín Tellado", "Olla a presión", "Orujo", "Paellera", "Palangana", "Pan de molde",
+        "Papel de aluminio", "Papelera", "Paragüero", "Parchís", "Peine", "Peladillas", "Perchero", "Persianas",
+        "Picadora de carne", "Picón", "Pila de agua bendita", "Pimentón", "Pinzas de tender", "Plancha de hierro",
+        "Platos de loza", "Polvorones", "Polvos de talco", "Radiador de aceite", "Radiocasete", "Rallador",
+        "Recogedor", "Regaliz", "Revistas del corazón", "Ropero", "Rosario", "Sábanas bordadas", "Sal gorda",
+        "Sartén de hierro", "Servilletas de tela", "Servilletero", "Silla de enea", "Tabla de cortar",
+        "Tabla de lavar", "Taburete", "Táperes", "Tendedero", "Termo", "Termómetro de mercurio", "Tijeras",
+        "Tocadiscos", "Tocador", "Tostadora", "Trapo de cocina", "Turrón", "Vaselina", "Ventilador de aspas", "Vermut",
+        "Visillos", "Zapatero"
       ]
     },
     {
@@ -140,6 +169,45 @@
       ],
       "rejects": [
         { "match": ["pele", "ronaldinho", "ronaldo nazario", "cristiano ronaldo", "eusebio", "figo"], "why": "Ese habla portugués." }
+      ],
+      "lexicon": [
+        "Abraham Olano", "Agustín Delgado", "Agustín Pichot", "Albert Costa", "Albert Pujols", "Alberto Berasategui",
+        "Alberto García Aspe", "Alberto Juantorena", "Alcides Ghiggia", "Alex Aguinaga", "Álvaro Arbeloa",
+        "Álvaro Recoba", "Amancio", "Ana Fidelia Quirot", "Ana Gabriela Guevara", "Anabel Medina Garrigues",
+        "Andoni Goikoetxea", "Andrés Galarraga", "Andrés Gómez", "Andrés Nocioni", "Antonio Carbajal", "Ariel Ortega",
+        "Bernie Williams", "Bobby Abreu", "Carla Suárez Navarro", "Carlos Beltrán", "Carlos Bilardo", "Carlos Caszely",
+        "Carlos Checa", "Carlos Gamarra", "Carlos Hermosillo", "Carlos Monzón", "Carlos Pavón", "Carlos Reutemann",
+        "César Luis Menotti", "Claudio Caniggia", "Claudio Suárez", "Cuauhtémoc Blanco", "Dani Pedrosa",
+        "Daniel Passarella", "David Nalbandian", "David Ortiz", "David Silva", "Dennis Martínez", "Diego Forlán",
+        "Diego Lugano", "Diego Milito", "Diego Simeone", "Edgar Martínez", "Elías Figueroa", "Emilio Sánchez Vicario",
+        "Enzo Francescoli", "Érik Morales", "Erwin Sánchez", "Esteban Cambiasso", "Fabio Parra", "Fabricio Oberto",
+        "Faustino Asprilla", "Félix Hernández", "Félix Sánchez", "Félix Savón", "Félix Trinidad", "Fernando Escartín",
+        "Fernando González", "Fernando Morientes", "Fernando Redondo", "Fernando Valenzuela", "Francisco Clavet",
+        "Freddy Rincón", "Gabriel Heinze", "Gastón Gaudio", "Guillermo Coria", "Guillermo Vilas", "Héctor Camacho",
+        "Héctor Scarone", "Hernán Crespo", "Hugo Porta", "Iban Mayo", "Israel Vázquez", "Iván Córdoba",
+        "Iván de la Peña", "Iván Kaviedes", "Iván Rodríguez", "Jared Borgetti", "Javier Castillejo", "Javier Saviola",
+        "Javier Sotomayor", "Javier Zanetti", "Jefferson Farfán", "Joan Capdevila", "Joan Llaneras", "Joaquín Sánchez",
+        "Johan Santana", "Jorge Arce", "Jorge Burruchaga", "Jorge Campos", "Jorge Garbajosa", "Jorge Valdano",
+        "José Antonio Reyes", "José Froilán González", "José Nasazzi", "Joseba Etxeberria", "Juan Antonio Corbalán",
+        "Juan Arango", "Juan Carlos Ferrero", "Juan Carlos Valerón", "Juan González", "Juan Manuel Fangio",
+        "Juan Manuel Márquez", "Juan Marichal", "Juan Martín del Potro", "Juan Pablo Ángel", "Juan Pablo Sorín",
+        "Juan Schiaffino", "Juan Sebastián Verón", "Juanito", "Julen Guerrero", "Julio Alberto", "Julio César Chávez",
+        "Julio Franco", "Julio Salinas", "Kiko Narváez", "Ladislao Mazurkiewicz", "Leonel Álvarez",
+        "Lourdes Domínguez Lino", "Lucho Herrera", "Luis Aparicio", "Luis Aragonés", "Luis García", "Luis Hernández",
+        "Luis Ocaña", "Luis Scola", "Luis Suárez Miramontes", "Luis Tiant", "Manel Estiarte", "Manny Ramírez",
+        "Manolo Orantes", "Manuel Piñero", "Marc Coma", "Marcelo Ríos", "Marcelo Salas", "Marco Antonio Barrera",
+        "Marco Etcheverry", "Mariano Puerta", "Marino Lejarreta", "Mario Kempes", "Mario Yepes", "Marta Domínguez",
+        "Martín Fiz", "Martín Palermo", "Mateo Garralda", "Míchel", "Miguel Ángel Nadal", "Miguel Tejada",
+        "Minnie Miñoso", "Moisés Alou", "Nicolás Almagro", "Nicolino Locche", "Nolberto Solano", "Norberto Alonso",
+        "Obdulio Varela", "Omar Linares", "Omar Vizquel", "Orestes Kindelán", "Orlando Cepeda", "Orlando Hernández",
+        "Óscar de la Hoya", "Óscar Pereiro", "Óscar Ruggeri", "Osvaldo Ardiles", "Ozzie Guillén", "Pablo Aimar",
+        "Paolo Montero", "Pastor Maldonado", "Paulo Wanchope", "Pedro Martínez", "Pedro Rocha", "Pirri", "Poli Díaz",
+        "Quini", "Rafael Gordillo", "Raúl Entrerríos", "René Higuita", "Ricardo Bochini", "Ricardo Tormo",
+        "Ricardo Zamora", "Roberto Alomar", "Roberto Ayala", "Roberto Clemente", "Roberto De Vicenzo", "Roberto Durán",
+        "Roberto Heras", "Roque Santa Cruz", "Rubén Sosa", "Ruth Beitia", "Sammy Sosa", "Sebastián Abreu",
+        "Sergi Bruguera", "Sergio Goycochea", "Sete Gibernau", "Soraya Jiménez", "Teófilo Cubillas",
+        "Teófilo Stevenson", "Tommy Robredo", "Tony Pérez", "Ubaldo Fillol", "Víctor Valdés", "Virginia Ruano Pascual",
+        "Vladimir Guerrero", "Wilfredo Gómez", "Xabi Alonso"
       ]
     },
     {
@@ -199,6 +267,11 @@
       "rejects": [
         { "match": ["platanera", "platano", "banana", "banano"], "why": "La platanera no es un árbol: es una hierba gigante." },
         { "match": ["fresa", "tomate", "piña", "sandia", "melon"], "why": "Eso crece en una planta, no en un árbol." }
+      ],
+      "lexicon": [
+        "Acerolo", "Almez", "Azufaifo", "Caimito", "Carambolo", "Cidro", "Cornejo", "Cupuazú", "Durián", "Endrino",
+        "Guamo", "Guanábano", "Jaboticabo", "Jaquero", "Jobo", "Longán", "Lúcuma", "Madroño", "Majuelo", "Mamey",
+        "Mangostán", "Mezquite", "Moringa", "Pacano", "Palmito", "Pequi", "Rambután", "Serbal", "Tamarindo", "Zapote"
       ]
     },
     {
@@ -273,6 +346,22 @@
       "rejects": [
         { "match": ["almendra"], "why": "Almendra viene del latín." },
         { "match": ["tomate", "chocolate", "aguacate", "cacahuete"], "why": "Esa viene del náhuatl." }
+      ],
+      "lexicon": [
+        "Acelga", "Acemila", "Acetre", "Acíbar", "Adalid", "Adobe", "Aduar", "Adufe", "Ajimez", "Ajuar", "Alacena",
+        "Alacrán", "Alambique", "Alarife", "Alazán", "Alberca", "Albogue", "Albornoz", "Alboronía", "Alcabala",
+        "Alcahuete", "Alcaicería", "Alcaide", "Alcancía", "Alcanfor", "Alcaparra", "Alcaravea", "Alcarraza",
+        "Alcazaba", "Alcornoque", "Alcuza", "Aldaba", "Alfaquí", "Alfayate", "Alféizar", "Alfil", "Alforja",
+        "Algarroba", "Alguacil", "Alhelí", "Alhóndiga", "Alhucema", "Aljama", "Aljófar", "Almadraba", "Almalafa",
+        "Almanaque", "Almazara", "Almena", "Almidón", "Alminar", "Almirez", "Almizcle", "Almojarifazgo", "Almoneda",
+        "Almotacén", "Almud", "Almudín", "Alquimia", "Alquitrán", "Alubia", "Ámbar", "Anafe", "Añil", "Arrabal",
+        "Arrayán", "Arroba", "Arrope", "Arsenal", "Atabal", "Atarazana", "Ataúd", "Ataurique", "Atún", "Azabache",
+        "Azafate", "Azahar", "Azar", "Azogue", "Azucena", "Azumbre", "Azur", "Babucha", "Cadí", "Cahíz", "Carmesí",
+        "Cénit", "Chilaba", "Cuscús", "Elixir", "Escabeche", "Espinaca", "Fanega", "Faquir", "Gacela", "Guadamecí",
+        "Hachís", "Imán", "Jaima", "Jazmín", "Jengibre", "Jeque", "Jirafa", "Jofaina", "Jubón", "Maravedí", "Mazmorra",
+        "Mezquita", "Mojama", "Mozárabe", "Mudéjar", "Muecín", "Nácar", "Nadir", "Quilate", "Quintal", "Rabel", "Sofá",
+        "Sultán", "Tabaque", "Tabique", "Tafetán", "Tahalí", "Tahona", "Tamarindo", "Ulema", "Vizir", "Zagal", "Zanja",
+        "Zaque", "Zoco", "Zumaque"
       ]
     },
     {
@@ -331,6 +420,14 @@
         { "match": ["helado", "flan", "natillas", "tarta", "tiramisu"], "why": "Eso es postre." },
         { "match": ["ensalada", "ensalada mixta", "ensalada cesar", "ensaladilla", "ensaladilla rusa", "pipirrana"], "why": "Ensalada al fin y al cabo. No cuela." },
         { "match": ["gazpachuelo", "gazpacho manchego"], "why": "Ese se come caliente." }
+      ],
+      "lexicon": [
+        "Ajvar", "Atún en escabeche", "Baba ganoush", "Berberechos al natural", "Bresaola", "Burrata", "Canapé",
+        "Causa limeña", "Caviar", "Chirashi", "Conejo en escabeche", "Coppa", "Crema fría de calabacín", "Culatello",
+        "Erizos de mar", "Fuet", "Galantina", "Gravlax", "Gunkan", "Higos con jamón", "Holodets", "Labneh",
+        "Lomo embuchado", "Melón con jamón", "Morcón", "Mortadela", "Mousse de salmón", "Muhammara", "Pan con tomate",
+        "Papa a la huancaína", "Pastel de cabracho", "Perdiz en escabeche", "Prosciutto", "Rillettes", "Salami",
+        "Salchichón", "Sardinas en escabeche", "Sobrasada", "Speck", "Tapenade", "Taramasalata", "Terrina"
       ]
     },
     {
@@ -401,6 +498,11 @@
       "rejects": [
         { "match": ["nestle", "ikea", "lidl", "aldi", "nivea", "carrefour", "decathlon"], "why": "Esa no es española." },
         { "match": ["danone", "danon"], "why": "Nació en Barcelona, pero hoy es francesa." }
+      ],
+      "lexicon": [
+        "Acciona", "Adolfo Domínguez", "Bullpadel", "CAF", "Campo Viejo", "Cosentino", "El País", "Fagor", "Gestamp",
+        "Iberostar", "Licor 43", "Lois", "Mapfre", "Marqués de Riscal", "NH Hotels", "Oysho", "Pans & Company",
+        "Planeta", "Porcelanosa", "Pronovias", "Riu", "Roca", "Tous", "Vega Sicilia"
       ]
     },
     {
@@ -462,6 +564,10 @@
       ],
       "rejects": [
         { "match": ["persona", "atleta", "perro", "caballo", "gato"], "why": "Ese tiene piernas, o patas." }
+      ],
+      "lexicon": [
+        "Champán", "Cinta transportadora", "Fuego", "Kart", "Metro", "Mocos", "Motor", "Tranvía", "Tsunami",
+        "Videojuego"
       ]
     }
   ]

@@ -68,6 +68,23 @@
       ],
       "rejects": [
         { "match": ["nothing", "i dont collect"], "why": "Everyone collects something. Even if it is only dust." }
+      ],
+      "lexicon": [
+        "Action figures", "Amber", "Ammonites", "Arrowheads", "Beer cans", "Bells", "Birds' eggs", "Biscuit tins",
+        "Board games", "Bookends", "Bookmarks", "Bookplates", "Bottle openers", "Bottles", "Bric-a-brac", "Brooches",
+        "Buttons", "Calculators", "Calendars", "Carnival glass", "Cassette tapes", "Chess sets", "Christmas ornaments",
+        "Cigar bands", "Cigarette packets", "Classic cars", "Collector plates", "Conkers", "Cookbooks", "Coral",
+        "Corkscrews", "Cufflinks", "Cutlery", "Dominoes", "Driftwood", "Egg cups", "Enamel signs", "Envelopes",
+        "Feathers", "Figurines", "Film memorabilia", "Firearms", "Fountain pens", "Garden gnomes", "Glassware",
+        "Globes", "Hand fans", "Handbags", "Hats", "Hot sauces", "Hubcaps", "Jewellery", "Jigsaw puzzles",
+        "Kaleidoscopes", "Keys", "Lace", "Lighters", "Lunch boxes", "Magazines", "Manga", "Maps", "Marbles", "Medals",
+        "Menus", "Model planes", "Model ships", "Model trains", "Moths", "Motorbikes", "Music boxes", "Neckties",
+        "Newspapers", "Number plates", "Nutcrackers", "Padlocks", "Paperweights", "Photographs", "Pinecones",
+        "Playing cards", "Pocketknives", "Pogs", "Porcelain", "Posters", "Postmarks", "Pottery", "Pressed flowers",
+        "Prints", "Quilts", "Radios", "Recipes", "Relics", "Ring pulls", "Rings", "Road signs",
+        "Salt and pepper shakers", "Scarves", "Sculptures", "Seeds", "Sewing machines", "Sheet music", "Shot glasses",
+        "Souvenirs", "Sweet wrappers", "Swords", "Teapots", "Tokens", "Toy soldiers", "Toys", "VHS tapes",
+        "Vintage bicycles", "Vintage clothes", "Whisky", "Yo-yos"
       ]
     },
     {
@@ -127,6 +144,10 @@
       "rejects": [
         { "match": ["stethoscope", "anaesthetic", "anesthetic", "x ray"], "why": "Only one of them needs that." },
         { "match": ["oven", "frying pan", "wok", "whisk"], "why": "Only one of them needs that. We hope." }
+      ],
+      "lexicon": [
+        "Bandages", "Bins", "Freezers", "Fridges", "Marker pens", "Non-slip shoes", "Scrub brushes", "Soap", "Tape",
+        "Trays", "Trolleys", "Water"
       ]
     },
     {
@@ -196,6 +217,10 @@
       "rejects": [
         { "match": ["palindrome"], "why": "Ironically, it isn't one." },
         { "match": ["a man a plan a canal panama", "taco cat", "never odd or even"], "why": "A sentence, not a word. Still lovely." }
+      ],
+      "lexicon": [
+        "Alula", "Bub", "Dud", "Ere", "Hah", "Kinnikinnik", "Mm", "Murdrum", "Naan", "Oho", "Pap", "Pep", "Shahs",
+        "Shush", "Sis", "Tat", "Tut"
       ]
     },
     {
@@ -252,6 +277,18 @@
         { "match": ["borders", "country borders"], "why": "Borders are drawn on maps, not on the ground." },
         { "match": ["crop circles"], "why": "Far too small, however mysterious." },
         { "match": ["eiffel tower", "statue of liberty", "big ben"], "why": "Far too thin to pick out from orbit." }
+      ],
+      "lexicon": [
+        "Africa", "Appalachian Mountains", "Aral Sea", "Arctic Ocean", "Atacama Desert", "Atlantic Ocean", "Atolls",
+        "Australia", "Baltic Sea", "Bay of Bengal", "Black Sea", "Cairo", "Caspian Sea", "Chile", "Cloud shadows",
+        "Fjords", "Ganges Delta", "Gobi Desert", "Great Lakes", "Great Rift Valley", "Great Salt Lake",
+        "Gulf of Mexico", "Hudson Bay", "Icebergs", "Iceland", "Impact craters", "Indian Ocean", "Japan",
+        "Kalahari Desert", "Lake Chad", "Lake Eyre", "Lake Titicaca", "Lake Victoria", "Las Vegas", "Lava flows",
+        "Madagascar", "Mediterranean Sea", "Mississippi River", "Mount Etna", "Mount Fuji", "Mount Kilimanjaro",
+        "Namib Desert", "Nile Delta", "Okavango Delta", "Pacific Ocean", "Persian Gulf", "Ports", "Red Sea",
+        "Rice paddies", "River deltas", "Rocky Mountains", "Salt ponds", "San Andreas Fault", "Sand dunes", "Sea ice",
+        "Smog", "Solar farms", "South America", "Sunglint", "Sunrise", "The atmosphere", "The Empty Quarter",
+        "The horizon", "Tokyo", "Yangtze River", "Yellow Sea"
       ]
     },
     {
@@ -328,6 +365,9 @@
         { "match": ["sweden"], "why": "Sweden switched to the right overnight on 3 September 1967." },
         { "match": ["usa", "america", "united states", "canada", "france", "spain", "germany", "china", "italy", "brazil", "netherlands"], "why": "That one keeps right." },
         { "match": ["gibraltar"], "why": "Gibraltar drives on the right, like Spain next door." }
+      ],
+      "lexicon": [
+        "Vanuatu"
       ]
     },
     {
@@ -399,6 +439,18 @@
         { "match": ["coffee", "tea"], "why": "Not in a European peasant's kitchen for centuries yet." },
         { "match": ["fork", "forks"], "why": "Forks reached most European tables centuries later." },
         { "match": ["television", "tv", "phone", "fridge", "microwave", "computer", "electricity"], "why": "Not without a very long explanation." }
+      ],
+      "lexicon": [
+        "A ball", "A basin", "A basket", "A bell", "A belt", "A brooch", "A candlestick", "A chest", "A cleaver",
+        "A crucifix", "A cupboard", "A doll", "A fiddle", "A floor", "A goblet", "A griddle", "A hammer", "A harp",
+        "A jar", "A ladder", "A ladle", "A lantern", "A lute", "A pie", "A pillow", "A razor", "A roof", "A rosary",
+        "A sack", "A saw", "A shelf", "A sieve", "A tankard", "A thimble", "A torch", "A towel", "A tub", "A wall",
+        "An apron", "An axe", "An oil lamp", "Ants", "Backgammon", "Barley", "Beams", "Bedbugs", "Beeswax", "Bellows",
+        "Buttons", "Carrots", "Charcoal", "Cherries", "Cider", "Clogs", "Coins", "Cream", "Crickets", "Dill",
+        "Draughts", "Fennel", "Firedogs", "Firewood", "Flour", "Gloves", "Grapes", "Hazelnuts", "Hemp", "Herring",
+        "Hinges", "Lard", "Leather", "Lettuce", "Lice", "Linen", "Milk", "Mint", "Moths", "Mushrooms", "Mustard",
+        "Nails", "Oatcakes", "Parsnips", "Pears", "Pepper", "Pins", "Plums", "Rabbits", "Radishes", "Rags", "Rye",
+        "Sandals", "Soap", "Stairs", "Stockings", "Timber", "Tongs", "Turnips", "Vinegar", "Walnuts", "Water", "Wheat"
       ]
     },
     {
@@ -453,6 +505,20 @@
       "rejects": [
         { "match": ["parrot", "mynah", "mynah bird", "budgie"], "why": "Some of them never stop." },
         { "match": ["person", "human", "me", "you", "teacher"], "why": "Most of them won't stop either." }
+      ],
+      "lexicon": [
+        "A baboon", "A badger", "A bat", "A beaver", "A bison", "A camel", "A canary", "A capybara", "A cheetah",
+        "A chicken", "A chimpanzee", "A chinchilla", "A chipmunk", "A cobra", "A deer", "A dinosaur", "A dolphin",
+        "A donkey", "A door latch", "A duck", "A dugong", "A ferret", "A flamingo", "A fox", "A gazelle", "A gerbil",
+        "A goose", "A gorilla", "A guinea pig", "A hamster", "A hare", "A hawk", "A hedgehog", "A heron",
+        "A hippopotamus", "A hyena", "A jaguar", "A kangaroo", "A kiwi", "A koala", "A lava flow", "A lemur",
+        "A leopard", "A llama", "A lynx", "A manatee", "A meerkat", "A mink", "A mole", "A mongoose", "A monkey",
+        "A moose", "A mouse", "A mule", "A newt", "A pelican", "A penguin", "A pigeon", "A platypus", "A porcupine",
+        "A python", "A raccoon", "A rat", "A rattlesnake", "A reindeer", "A rhinoceros", "A salamander", "A sea lion",
+        "A seal", "A shrew", "A skunk", "A sloth", "A squirrel", "A swan", "A tortoise", "A turkey", "A turtle",
+        "A vulture", "A walrus", "A weasel", "A wolf", "A wombat", "A yak", "A zebra", "An aardvark", "An alpaca",
+        "An anaconda", "An antelope", "An armadillo", "An axolotl", "An eagle", "An echidna", "An elephant",
+        "An iguana", "An orangutan", "An ostrich", "An otter", "An owl"
       ]
     }
   ]

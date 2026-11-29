@@ -4,6 +4,9 @@
 export default {
   en: {
     'play.archive': 'Archive',
+    'play.suggestions': 'Suggested answers',
+    'play.unknown': 'Not on our list.',
+    'play.unknownTry': 'Not on our list. Closest:',
     'play.progress': 'Seven sheets',
     'play.sealHint': 'Tab stamps your call. Guess the ink and the sheet counts a quarter more.',
     'play.toPainting': 'See the painting',
@@ -28,6 +31,9 @@ export default {
   },
   es: {
     'play.archive': 'Archivo',
+    'play.suggestions': 'Respuestas sugeridas',
+    'play.unknown': 'No está en nuestra lista.',
+    'play.unknownTry': 'No está en nuestra lista. Lo más cercano:',
     'play.progress': 'Siete hojas',
     'play.sealHint': 'Tab sella tu apuesta. Si aciertas la tinta, la hoja vale un cuarto más.',
     'play.toPainting': 'Ver la pintura',

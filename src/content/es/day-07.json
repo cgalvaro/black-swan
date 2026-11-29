@@ -67,6 +67,19 @@
       ],
       "rejects": [
         { "match": ["la maleta"], "why": "Entonces no has hecho la maleta." }
+      ],
+      "lexicon": [
+        "Abrigo", "Acondicionador", "Aftersun", "Alargador", "Albornoz", "Aletas", "Alpargatas", "Antihistamínicos",
+        "Bálsamo labial", "Blusa", "Bolígrafo", "Bolsa de viaje", "Bolso", "Botas", "Botella de agua", "Bufanda",
+        "Cable USB", "Cámara de fotos", "Camisa", "Camiseta", "Camisón", "Cantimplora", "Chándal", "Cinta adhesiva",
+        "Colirio", "Crema de manos", "Cuaderno", "Cubiertos", "Diario", "Diccionario", "Esponja", "Esterilla", "Falda",
+        "Fiambrera", "Gafas de buceo", "Gafas de natación", "Gel fijador", "Gorra", "Gorro", "Gorro de baño",
+        "Guantes", "Guía de viaje", "Jabón", "Kit de costura", "Laca para el pelo", "Leggings", "Mapa", "Mochila",
+        "Móvil", "Pantalón corto", "Pantalones", "Pañuelos", "Papel higiénico", "Pilas", "Polo", "Portátil",
+        "Protegeslips", "Reloj de pulsera", "Repelente de mosquitos", "Reserva del hotel", "Saco de dormir",
+        "Seguro de viaje", "Snacks", "Sombrero", "Suero fisiológico", "Sujetador", "Tablet", "Tarjeta de crédito",
+        "Tarjeta sanitaria", "Termómetro", "Tienda de campaña", "Tijeras", "Traje de neopreno", "Vaqueros", "Vaselina",
+        "Vaso de viaje", "Vestido", "Visado", "Zapatos", "Zapatos de tacón"
       ]
     },
     {
@@ -124,6 +137,16 @@
       "rejects": [
         { "match": ["diamante", "oro", "purpurina"], "why": "Sin luz, no brilla." },
         { "match": ["sol"], "why": "En la oscuridad, poco." }
+      ],
+      "lexicon": [
+        "Antorcha", "Arco eléctrico", "Bacterias luminosas", "Bombilla", "Brasero", "Calabaza de Halloween", "Candil",
+        "Cartel de salida de emergencia", "Cartel luminoso", "Chimenea", "Chispa", "Cinta fosforescente", "Cohete",
+        "Collar luminoso", "Cuerda luminosa", "Dados luminosos", "Dinoflagelado", "Escaparate",
+        "Esmalte de uñas fluorescente", "Farola", "Farolillo", "Frisbee luminoso", "Fuego de San Telmo", "Fuego fatuo",
+        "Hierro al rojo vivo", "Júpiter", "Lámpara de sal", "Lámpara de sodio", "Luces de Navidad", "Luminol",
+        "Luz de emergencia", "Mechero", "Meteoro", "Nebulosa", "Ordenador", "Pelota fosforescente", "Plasma",
+        "Proyector", "Radiación Cherenkov", "Reloj inteligente", "Semáforo", "Sulfuro de zinc", "Supernova", "Tableta",
+        "Tubo fluorescente", "Zapatillas luminosas"
       ]
     },
     {
@@ -180,6 +203,18 @@
       ],
       "rejects": [
         { "match": ["imperio galactico", "galactico"], "why": "De ficción no cuenta." }
+      ],
+      "lexicon": [
+        "Califato abasí", "Califato de Sokoto", "Califato fatimí", "Imperio acadio", "Imperio afsárida",
+        "Imperio asante", "Imperio avaro", "Imperio axumita", "Imperio búlgaro", "Imperio cayar",
+        "Imperio centroafricano", "Imperio chalukya", "Imperio chimú", "Imperio chola", "Imperio corasmio",
+        "Imperio coreano", "Imperio de Haití", "Imperio de Kanem-Bornu", "Imperio de Manchukuo",
+        "Imperio de Monomotapa", "Imperio de Nicea", "Imperio de Trebisonda", "Imperio de Vijayanagar",
+        "Imperio gaznávida", "Imperio Han", "Imperio huari", "Imperio kushán", "Imperio majapahit", "Imperio maratha",
+        "Imperio medo", "Imperio mitanni", "Imperio Qin", "Imperio rashtrakuta", "Imperio safávida",
+        "Imperio samánida", "Imperio selyúcida", "Imperio serbio", "Imperio sij", "Imperio Song", "Imperio srivijaya",
+        "Imperio Tang", "Imperio timúrida", "Imperio tolteca", "Imperio vietnamita", "Imperio xiongnu", "Imperio zand",
+        "Tercer Reich"
       ]
     },
     {
@@ -241,6 +276,13 @@
         { "match": ["polvorones"], "why": "Harina, manteca, azúcar y almendra. Huevo, no." },
         { "match": ["churros"], "why": "Los churros de verdad no llevan huevo." },
         { "match": ["gelatina"], "why": "Gelatina y agua. Ni rastro de huevo." }
+      ],
+      "lexicon": [
+        "Angel food cake", "Babá", "Bavarois", "Berlina", "Carquinyolis", "Chajá", "Chiffon cake", "Clafoutis",
+        "Coulant", "Éclair", "Ensaimada", "Eton mess", "Far bretón", "Financier", "Gâteau basque", "Huevos a la nieve",
+        "Kaiserschmarrn", "Leche asada", "Lenguas de gato", "Milhojas", "Pan de ló", "Paris-Brest", "Pastiera",
+        "Pionono", "Quesillo", "Roscón de Reyes", "Selva Negra", "Semifrío", "Suspiro limeño", "Tarta Dobos",
+        "Torta della nonna", "Tres leches", "Zuppa inglese"
       ]
     },
     {
@@ -301,6 +343,33 @@
         { "match": ["puerto rico", "galapagos", "isla de pascua", "canarias"], "why": "Allí el español es oficial." },
         { "match": ["brasil", "sierra leona"], "why": "El nombre es portugués." },
         { "match": ["texas"], "why": "Viene del caddo, aunque lo escribieran los españoles." }
+      ],
+      "lexicon": [
+        "Aguilar", "Alameda", "Alamogordo", "Alamosa", "Alhambra", "Amargosa", "Arroyo Grande", "Arroyo Seco", "Belén",
+        "Benicia", "Camarillo", "Cañón City", "Carolina del Norte", "Carolina del Sur", "Carpintería", "Carrizozo",
+        "Casa Grande", "Cayo Costa", "Cerritos", "Chico", "Chula Vista", "Cimarrón", "Columbia Británica", "Coronado",
+        "Corpus Christi", "Corregidor", "Cortez", "Cuchara", "Dakota del Norte", "Dakota del Sur", "Dasmariñas",
+        "Del Mar", "Del Norte", "Del Río", "Dolores", "Dos Palos", "Durango", "El Cajón", "El Centro", "El Dorado",
+        "El Monte", "El Segundo", "Encinitas", "Escalante", "Escalón", "Escondido", "Española", "Goleta", "Guadalupe",
+        "Hidalgo", "Indio", "Isla de Vancouver", "Isla del Príncipe Eduardo", "Islamorada", "Islas San Juan",
+        "Islas Vírgenes", "La Feria", "La Grulla", "La Habra", "La Jolla", "La Joya", "La Junta", "La Mirada",
+        "La Puente", "La Veta", "Laredo", "Las Ánimas", "Legazpi", "Llano", "Los Alamitos", "Los Altos", "Los Baños",
+        "Los Ébanos", "Los Feliz", "Los Gatos", "Los Lunas", "Los Olivos", "Los Osos", "Los Ranchos", "Luisiana",
+        "Madera", "Mancos", "Marina del Rey", "Mariposa", "Martínez", "Martinica", "Mendocino", "Mesilla", "Milpitas",
+        "Monte Diablo", "Monte Vista", "Montebello", "Monterey", "Moraga", "Nogales", "Novato", "Nueva Bretaña",
+        "Nueva Caledonia", "Nueva Escocia", "Nueva Gales del Sur", "Nueva Guinea", "Nueva Inglaterra", "Nueva Jersey",
+        "Nueva Orleans", "Nueva York", "Nueva Zelanda", "Nuevo Brunswick", "Nuevo Hampshire", "Ojo Caliente", "Palaos",
+        "Palos Verdes", "Paso Robles", "Pescadero", "Pico Rivera", "Playa del Rey", "Presidio", "Pueblo",
+        "Puerto Galera", "Puerto Princesa", "Punta de los Reyes", "Punta Gorda", "Ratón", "Refugio", "Reseda",
+        "Revillagigedo", "Río Hondo", "Río Rancho", "Río Vista", "Ruidoso", "Sabinal", "Salida", "San Angelo",
+        "San Anselmo", "San Ardo", "San Benito", "San Bernardino", "San Carlos", "San Clemente", "San Dimas",
+        "San Felipe", "San Fernando", "San Gabriel", "San José", "San Juan Capistrano", "San Leandro", "San Lorenzo",
+        "San Luis", "San Luis Obispo", "San Marcos", "San Marino", "San Mateo", "San Miguel", "San Pablo", "San Pedro",
+        "San Rafael", "San Ramón", "San Saba", "San Simeón", "Sandía", "Sangre de Cristo", "Santa Ana",
+        "Santa Bárbara", "Santa Catalina", "Santa Clara", "Santa Clarita", "Santa Cruz", "Santa Lucía",
+        "Santa Margarita", "Santa Rosa", "Sausalito", "Sierra Madre", "Sierra Vista", "Socorro", "Soledad", "Sonoita",
+        "Sonora", "Terranova", "Tiburón", "Tierra Amarilla", "Tulare", "Tularosa", "Valencia", "Vallejo", "Ventura",
+        "Vista", "Yerba Buena", "Yorba Linda"
       ]
     },
     {
@@ -361,6 +430,14 @@
         { "match": ["metro", "kilo", "kilogramo", "litro", "segundo", "gramo"], "why": "Esa no lleva nombre de nadie." },
         { "match": ["glasgow"], "why": "Glasgow es una ciudad." },
         { "match": ["avogadro"], "why": "Es una constante, no una unidad." }
+      ],
+      "lexicon": [
+        "Biot", "Bohr", "Darcy", "Eötvös", "Erlang", "Escala de Apgar", "Escala de Borg", "Escala de Bortle",
+        "Escala de Brinell", "Escala de Gleason", "Escala de Guttman", "Escala de Hamilton", "Escala de Kinsey",
+        "Escala de Snellen", "Escala de Thurstone", "Escala Rockwell", "Escala Shore", "Escala Wong-Baker", "Fermi",
+        "Franklin", "Gal", "Gilbert", "Hartree", "Jansky", "Kayser", "Lambert", "Magnetón de Bohr", "Neper", "Reyn",
+        "Rutherford", "Rydberg", "Sabin", "Siegbahn", "Svedberg", "Sverdrup", "Unidad de Planck", "Unidad Dobson",
+        "Unidad Hounsfield"
       ]
     },
     {
@@ -415,6 +492,10 @@
       ],
       "rejects": [
         { "match": ["puercoespin", "cactus", "erizo", "jeringuilla", "maquina de coser", "acupuntura"], "why": "Esa sí pincha." }
+      ],
+      "lexicon": [
+        "Dinamómetro", "Frecuencímetro", "Galvanómetro", "Indicador de aceite", "Indicador de temperatura", "Óhmetro",
+        "Reloj comparador", "Vacuómetro", "Variómetro", "Vatímetro", "Vúmetro"
       ]
     }
   ]

@@ -71,6 +71,27 @@
       ],
       "rejects": [
         { "match": ["la carta", "carta", "menu"], "why": "Si la pides, ya la estás mirando." }
+      ],
+      "lexicon": [
+        "Agua de Valencia", "Albariño", "Albóndigas", "Alcachofas", "Alitas de pollo", "Almejas", "Amontillado",
+        "Anchoas", "Anís", "Aros de cebolla", "Atún encebollado", "Bacalao", "Batido de chocolate", "Berberechos",
+        "Berenjenas con miel", "Bloody Mary", "Botellín", "Brandy", "Cachopo", "Café americano", "Café irlandés",
+        "Café moka", "Caipiriña", "Calimocho", "Callos", "Capuchino", "Carrillada", "Cava", "Cazón en adobo", "Cecina",
+        "Cerveza negra", "Champán", "Chicharrones", "Chipirones", "Chistorra", "Chocolate caliente", "Chopitos",
+        "Chorizo", "Chorizo a la sidra", "Chuleta", "Churros", "Clarete", "Coñac", "Cosmopolitan", "Costillas",
+        "Daiquiri", "Destornillador", "Empanada", "Empanadillas", "Ensalada de tomate", "Ensalada mixta", "Entrecot",
+        "Espárragos trigueros", "Fino", "Flamenquín", "Gambones", "Garbanzos", "Garnacha", "Gaseosa", "Gazpacho",
+        "Godello", "Granizado de limón", "Gulas", "Habas", "Hamburguesa", "Horchata", "Huevos fritos", "Hummus",
+        "Infusión", "Langostinos", "Leche con miel", "Licor de hierbas", "Limonada", "Lomo embuchado", "Manhattan",
+        "Manzanilla", "Margarita", "Mencía", "Migas", "Mimosa", "Mojama", "Mojito", "Morcilla", "Moscatel", "Nachos",
+        "Naranjada", "Navajas", "Negroni", "Nuggets", "Oloroso", "Orujo", "Palo cortado", "Pan con aceite",
+        "Pan con ajo", "Patatas a lo pobre", "Patatas gajo", "Patatas revolconas", "Pedro Ximénez", "Perrito caliente",
+        "Pescaíto frito", "Pimientos asados", "Pimientos del piquillo", "Pimientos rellenos", "Pincho de pollo",
+        "Piña colada", "Pisto", "Pizza", "Ponche", "Porras", "Puntillitas", "Queso de cabra", "Queso manchego",
+        "Rabo de toro", "Revuelto de setas", "Ron", "Rosado", "Salchichón", "Salmorejo", "Sangría", "Sardinas",
+        "Secreto ibérico", "Sepia", "Setas", "Sobrasada", "Solomillo", "Sopa de ajo", "Spritz", "Tabla de embutidos",
+        "Tabla de quesos", "Té", "Tempranillo", "Tortilla francesa", "Txakoli", "Verdejo", "Vodka", "Whisky",
+        "Zamburiñas", "Zumo de manzana", "Zumo de melocotón"
       ]
     },
     {
@@ -136,6 +157,19 @@
       "rejects": [
         { "match": ["toro", "toro bravo"], "why": "Bravo, sí. Salvaje, no: lo cría un ganadero." },
         { "match": ["leon", "jirafa", "elefante", "tigre"], "why": "Solo en el zoo." }
+      ],
+      "lexicon": [
+        "Abejorro", "Alcaraván", "Alimoche", "Alondra", "Ánade real", "Anguila", "Araña", "Armiño", "Autillo",
+        "Avefría", "Avispa", "Azor", "Barbo común", "Boga del Duero", "Calandria", "Cárabo", "Caracol",
+        "Carbonero común", "Cernícalo", "Chova piquirroja", "Cigarra", "Codorniz", "Colmilleja", "Cormorán grande",
+        "Cuco", "Cuervo", "Curruca", "Escarabajo pelotero", "Escorpión", "Eslizón ibérico", "Fartet", "Gamo", "Ganga",
+        "Garza real", "Gavilán", "Gaviota", "Golondrina", "Gorrión", "Grajilla", "Grillo", "Herrerillo común",
+        "Hormiga", "Jilguero", "Lamprea", "Lavandera", "Libélula", "Luciérnaga", "Mantis religiosa", "Mariposa",
+        "Mariquita", "Marta", "Martinete", "Milano negro", "Mirlo", "Musgaño", "Oropéndola", "Paloma torcaz",
+        "Pardillo", "Pato colorado", "Petirrojo", "Pico picapinos", "Pinzón", "Pito real", "Rana común",
+        "Ranita de San Antón", "Rata de agua", "Ratón de campo", "Ratón moruno", "Ruiseñor", "Salamanquesa", "Salmón",
+        "Saltamontes", "Samaruc", "Sapillo pintojo", "Sisón", "Topillo", "Topo", "Torcecuello", "Tórtola",
+        "Trucha común", "Turón", "Urraca", "Vencejo"
       ]
     },
     {
@@ -200,6 +234,15 @@
       "rejects": [
         { "match": ["petanca", "bolos", "billar", "golf", "polo"], "why": "Bolas, al fin y al cabo." },
         { "match": ["rugby", "futbol americano"], "why": "El balón ovalado también es pelota." }
+      ],
+      "lexicon": [
+        "Acuatlón", "Aeróbic", "Aikido", "Apnea", "Barranquismo", "BMX", "Bodyboard", "Breaking", "Calistenia",
+        "Campo a través", "Carrera de orientación", "Ciclocross", "Combinada nórdica", "Culturismo", "Decatlón",
+        "Doma vaquera", "Duatlón", "Esquí acuático", "Gimnasia acrobática", "Hapkido", "Jiu-jitsu brasileño",
+        "Karting", "Kendo", "Kickboxing", "Kyudo", "Lucha canaria", "Lucha leonesa", "Marcha atlética", "Motocross",
+        "Motonáutica", "Muay thai", "Natación con aletas", "Paddle surf", "Patinaje de velocidad", "Powerlifting",
+        "Rafting", "Rally", "Salto de esquí", "Salvamento acuático", "Sambo", "Savate", "Speedway", "Wakeboard",
+        "Wushu"
       ]
     },
     {
@@ -275,6 +318,11 @@
       ],
       "rejects": [
         { "match": ["superman", "bob esponja", "tintin", "shrek", "mortadelo"], "why": "Ese va con la cabeza al aire." }
+      ],
+      "lexicon": [
+        "Bob el Constructor", "Boba Fett", "Bomberman", "Chopper", "Dick Tracy", "El Mandaloriano", "Elmer Gruñón",
+        "Gargamel", "Jigen", "Juez Dredd", "Kakashi", "Master Chief", "Mega Man", "Pepito Grillo", "Princesa Daisy",
+        "Ryu", "Señor Monopoly", "Soldado de asalto", "Toad", "Waluigi", "Wario", "Yosemite Sam"
       ]
     },
     {
@@ -342,6 +390,11 @@
       ],
       "rejects": [
         { "match": ["zara", "nike", "apple", "adidas"], "why": "Eso sigue siendo solo una marca." }
+      ],
+      "lexicon": [
+        "Benegripp", "Betadine", "Campingaz", "Carioca", "Cúter", "Discman", "Duracell", "Jet Ski", "Levi's",
+        "Mercromina", "Minipimer", "Nailon", "Nescafé", "Nolotil", "Nutella", "Pampers", "Plexiglás", "Pritt", "Pyrex",
+        "Scotch", "Tergal", "Tetrabrik", "Turmix", "Valium", "Wifi", "Xerox", "Yoyó"
       ]
     },
     {
@@ -413,6 +466,9 @@
         { "match": ["codo", "rodilla", "tobillo", "muñeca", "hombro"], "why": "Es una articulación, no un hueso." },
         { "match": ["diente", "dientes", "muela"], "why": "Los dientes no son huesos." },
         { "match": ["hueso de la risa"], "why": "Es un nervio, el cubital. Por eso duele tanto." }
+      ],
+      "lexicon": [
+        "Hueso grande", "Hueso incisivo", "Hueso wormiano", "Navicular"
       ]
     },
     {
@@ -471,6 +527,18 @@
       "rejects": [
         { "match": ["palmera", "pino", "roble", "olivo", "manzano"], "why": "Ese sí es un árbol." },
         { "match": ["arbol"], "why": "Eso es justo lo que no vale." }
+      ],
+      "lexicon": [
+        "Acanto", "Acedera", "Agave", "Ajo", "Álbum", "Alfalfa", "Aloe", "Apio", "Atlas", "Azucena", "Bayoneta",
+        "Begonia", "Berro", "Bisagra", "Borraja", "Brócoli", "Bromelia", "Cala", "Calabaza", "Canónigos", "Cardo",
+        "Catálogo", "Cebolla", "Cebollino", "Cilantro", "Cimitarra", "Clavel", "Col de Bruselas", "Col rizada",
+        "Coliflor", "Cómic", "Daga", "Dalia", "Diente de león", "Eneldo", "Enredadera", "Escalpelo", "Espátula",
+        "Estoque", "Estragón", "Flor de pascua", "Florete", "Folleto", "Fresa", "Geranio", "Girasol", "Guadaña",
+        "Hiedra", "Hinojo", "Hisopo", "Hortensia", "Hoz", "Katana", "Lavanda", "Lirio", "Llantén", "Lúpulo", "Maíz",
+        "Malva", "Manual", "Manzanilla", "Mejorana", "Melisa", "Melón", "Mesa de hojas abatibles", "Orégano",
+        "Orquídea", "Ortiga", "Parra", "Patata", "Pepino", "Perejil", "Petunia", "Puerro", "Puñal", "Romero", "Rosal",
+        "Rúcula", "Ruda", "Salvia", "Sandía", "Tebeo", "Tomillo", "Tomo", "Trébol", "Trigo", "Tulipán", "Verbena",
+        "Vid", "Violeta", "Zarza"
       ]
     }
   ]

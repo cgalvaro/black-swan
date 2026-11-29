@@ -65,6 +65,27 @@
       "rejects": [
         { "match": ["comida", "pan", "fruta", "yogur"], "why": "En diez años eso ya camina solo." },
         { "match": ["cubiertos", "tenedor", "cuchara", "cuchillo"], "why": "Esos salen del cajón todos los días." }
+      ],
+      "lexicon": [
+        "Alicates", "Anillos", "Apuntes de la universidad", "Barajas de cartas", "Billetes de avión usados",
+        "Billetes de tren usados", "Bisutería", "Bolsas de plástico", "Cajas de zapatos", "Calculadora",
+        "Calendarios viejos", "Cámara de fotos", "Candado", "Canicas", "Carnés de biblioteca", "Carretes sin revelar",
+        "Carteras viejas", "Cartuchos de impresora", "Certificados", "Cheques sin cobrar", "Cinta adhesiva",
+        "Cinta métrica", "Clavos", "Collares", "Compás", "Conchas de mar", "Contratos antiguos", "Correas de reloj",
+        "Cortaúñas", "Cremalleras sueltas", "Cuadernos del colegio", "Cuchillas de afeitar", "Cupones caducados",
+        "Dados", "Dedal", "Destornilladores", "Disco duro externo", "Escuadra", "Estuche de gafas",
+        "Extractos bancarios", "Fichas de dominó", "Flores secas", "Goma de borrar", "Gorros de baño",
+        "Guías de viaje", "Hebillas", "Horquillas", "Imperdibles", "Invitaciones de boda", "Lentillas caducadas",
+        "Libretas", "Libro de familia", "Libros de texto", "Limas de uñas", "Mapas de carreteras",
+        "Mascarillas sobrantes", "Medicamentos caducados", "Muñecos", "Negativos de fotos", "Ovillos de lana",
+        "Pajitas", "Papel de carta", "Papel de regalo", "Partida de nacimiento", "Pegamento", "Peluches",
+        "Pendientes sin pareja", "Piedras de playa", "Pinzas de depilar", "Pinzas de la ropa", "Pinzas para el pelo",
+        "Plumas estilográficas", "Ratón de ordenador", "Recetas médicas", "Recuerdos de boda", "Regla",
+        "Relojes de pulsera", "Reproductor de CD", "Reproductor de MP3", "Sacapuntas", "Servilletas", "Silbato",
+        "Sobres de azúcar", "Sobres sin usar", "Tacos de pared", "Tapones de botella", "Tapones para los oídos",
+        "Tarjeta sanitaria antigua", "Tarjetas de crédito caducadas", "Tarjetas de embarque",
+        "Tarjetas de felicitación", "Tarjetas regalo caducadas", "Teclado viejo", "Termómetro", "Tijeras",
+        "Título universitario", "Transportador", "Vendas", "Videojuegos"
       ]
     },
     {
@@ -128,6 +149,12 @@
       "rejects": [
         { "match": ["filete", "chuleton", "pizza", "hamburguesa"], "why": "Con cuchara, a ver cómo." },
         { "match": ["bocadillo", "sandwich"], "why": "Eso se come con las manos." }
+      ],
+      "lexicon": [
+        "Bullabesa", "Compota", "Crema de marisco", "Crema pastelera", "Escudella", "Macedonia", "Menudo",
+        "Minestrone", "Papaya", "Pho", "Pote gallego", "Pozole", "Pudín", "Requesón", "Sopa de cebolla",
+        "Sopa de marisco", "Sopa de pescado", "Sopa de tomate", "Sopa de tortilla", "Sorbete", "Tapioca",
+        "Tocino de cielo", "Tom yum"
       ]
     },
     {
@@ -187,6 +214,11 @@
       "rejects": [
         { "match": ["hola", "gracias", "casa", "perro", "amor"], "why": "Esa tiene traducción, y la sabes." },
         { "match": ["fiesta"], "why": "Party. Ya está." }
+      ],
+      "lexicon": [
+        "Apañarse", "Arrumaco", "Buen rollo", "Calçotada", "Chafardero", "Chanchullo", "Chiringuito", "Chulapo",
+        "Cuchitril", "Cursi", "Guiri", "Mal rollo", "Ñapa", "Ñoño", "Pelotillero", "Pitorreo", "Salero", "Tapeo",
+        "Tiquismiquis"
       ]
     },
     {
@@ -243,6 +275,9 @@
         { "match": ["la haya"], "why": "Allí está el Gobierno, pero la capital es Ámsterdam." },
         { "match": ["bonn"], "why": "Ya no es capital de nada." },
         { "match": ["santiago de compostela", "merida", "vitoria", "sacramento", "albany"], "why": "Capital de una región, no de un país." }
+      ],
+      "lexicon": [
+        "Quito"
       ]
     },
     {
@@ -298,7 +333,8 @@
         { "match": ["acero", "acero inoxidable", "bronce", "laton"], "why": "Es una aleación, no un elemento." },
         { "match": ["plutonio", "uranio"], "why": "Esperemos que no." },
         { "match": ["kriptonita"], "why": "Eso es de Superman." }
-      ]
+      ],
+      "lexicon": []
     },
     {
       "id": "es-01-6",
@@ -367,6 +403,16 @@
         { "match": ["lapiz", "lapices"], "why": "El de grafito llegó en el siglo XVI. Por poco." },
         { "match": ["bombilla", "television", "movil", "microondas", "nevera", "ordenador", "telefono"], "why": "Eso es de anteayer." },
         { "match": ["fuego"], "why": "El fuego se descubrió, no se inventó." }
+      ],
+      "lexicon": [
+        "Alcancía", "Alcuza", "Aldaba", "Alfiler", "Anillo", "Arca", "Armario", "Arpa", "Azada", "Azulejo", "Balanza",
+        "Bandeja", "Baúl", "Bolsa", "Botas", "Brasero", "Cadena", "Caldero", "Camisa", "Campana", "Candelabro",
+        "Cántaro", "Cazo", "Chimenea", "Cincel", "Cinturón", "Cofre", "Colchón", "Collar", "Cortina", "Cucharón",
+        "Cuenco", "Cuerda", "Damas", "Dedal", "Escabel", "Estatua", "Farol", "Flauta", "Globo terráqueo", "Guantes",
+        "Hacha", "Hamaca", "Hebilla", "Horno", "Jarra", "Jarrón", "Ladrillo", "Laúd", "Lupa", "Maceta", "Manta",
+        "Mantel", "Mapa", "Moneda", "Muñeca", "Pala", "Pantalones", "Pelota", "Peluca", "Pendientes", "Peonza",
+        "Perfume", "Pergamino", "Pincel", "Plato", "Rastrillo", "Reloj de sol", "Sábana", "Salero", "Sierra",
+        "Sombrero", "Tambor", "Tapiz", "Taza", "Teja", "Tinaja", "Túnica", "Vasija"
       ]
     },
     {
@@ -422,6 +468,9 @@
         { "match": ["topo"], "why": "Los topos ven, aunque poco." },
         { "match": ["murcielago"], "why": "Los murciélagos ven perfectamente." },
         { "match": ["ciego", "persona ciega"], "why": "Aquí buscamos cosas, no personas." }
+      ],
+      "lexicon": [
+        "Cabezudo", "Cadáver", "Figura de cera", "Gato de la suerte"
       ]
     }
   ]

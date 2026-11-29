@@ -1,240 +1,264 @@
 // @ts-check
-// The twelve sounds of the lake, synthesised with the Web Audio API. No files.
-// Quiet (master about 0.25), dry, short, soft-edged: every envelope starts and ends at silence,
-// so nothing clicks. The context is created on the first user gesture; before that, play() is silent.
+// Quiet generative music, synthesised with the Web Audio API. No files, no network.
+// Slow extended chords (maj7, min9, add9) on a soft electric-piano voice, a deep sine bass, a dark
+// low-pass, a slow tape wobble, a synthetic reverb, and now and then a sparse pentatonic note on top.
+// A seeded random walk over a few related progressions keeps it from repeating. No drums.
+// Every envelope starts and ends at silence. The context is created on the first user gesture.
+// There are no sound effects: play() is kept only so callers need not change.
 /** @typedef {import('../types').SoundId} SoundId */
-/** @typedef {{ depth?: number, duration?: number, step?: number, pan?: number, gain?: number }} PlayOpts */
 
-const MASTER = 0.25;
-const FOURTH = Math.pow(2, -5 / 12); // depth 1 lowers pitch by a perfect fourth
+const MASTER = 0.3;        // final level while playing (a third of a normal level)
+const FADE_IN = 4;         // seconds
+const FADE_OUT = 1.5;      // seconds
+const LOOKAHEAD = 1.5;     // schedule this far ahead (seconds)
+const TICK_MS = 300;       // scheduler interval
+const BASE = 50;           // MIDI note of the key's root before shifting (D3)
+const NOTE_PEAK = 0.028;   // one chord note; ~10 overlapping voices stay far below clipping
+const MELODY_PEAK = 0.02;
+
+/** Chord qualities as semitone intervals from the chord root. */
+const Q = {
+  maj7: [0, 4, 7, 11],
+  maj9: [0, 4, 7, 11, 14],
+  add9: [0, 4, 7, 14],
+  min7: [0, 3, 7, 10],
+  min9: [0, 3, 7, 10, 14],
+};
+
+/** Progressions as [scale degree in semitones, quality]. Every chord is diatonic to the key. */
+const PROGRESSIONS = /** @type {[number, keyof Q][][]} */ ([
+  [[0, 'maj7'], [9, 'min9'], [5, 'maj7'], [7, 'add9']],
+  [[2, 'min9'], [7, 'add9'], [0, 'maj9'], [9, 'min7']],
+  [[5, 'maj7'], [0, 'add9'], [9, 'min9'], [7, 'add9']],
+  [[0, 'add9'], [4, 'min7'], [5, 'maj7'], [7, 'add9']],
+  [[9, 'min9'], [5, 'maj9'], [0, 'maj7'], [7, 'add9']],
+]);
+
+const PENTATONIC = [0, 2, 4, 7, 9];
+
+/** Small fast seeded generator (mulberry32). */
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
 /**
- * @param {{ enabled: () => boolean }} opts enabled() is read on every play (settings.sound)
+ * @param {{ enabled: () => boolean }} opts enabled() is read on every sync (settings.sound)
  */
 export function createAudio({ enabled }) {
   /** @type {AudioContext | null} */ let ac = null;
   /** @type {GainNode} */ let master;
-  /** @type {GainNode} */ let roomSend;
-  /** @type {AudioBuffer} */ let noise;
+  /** @type {GainNode} */ let bus;
+  /** @type {GainNode} */ let wobbleA;
+  /** @type {GainNode} */ let wobbleB;
+  let running = false;      // scheduler active and master faded (or fading) up
+  let token = 0;            // invalidates stale start/stop callbacks
+  /** @type {ReturnType<typeof setInterval> | null} */ let timer = null;
+  /** @type {ReturnType<typeof setTimeout> | null} */ let stopTimer = null;
+
+  // music state: a seeded walk
+  const rand = rng((Date.now() ^ 0x5bd1e995) >>> 0);
+  let prog = 0, ci = 0, key = 0, bpm = 64, nextT = 0, melodyIdx = 5;
 
   function init() {
     if (ac) return;
     const AC = window.AudioContext || /** @type {any} */ (window).webkitAudioContext;
     if (!AC) return;
-    try { ac = new AC({ latencyHint: 'interactive' }); } catch { ac = null; return; }
-    // master: gain -> gentle top cut -> soft compressor -> out
-    master = ac.createGain(); master.gain.value = MASTER;
-    const top = ac.createBiquadFilter(); top.type = 'lowpass'; top.frequency.value = 9000; top.Q.value = 0.5;
+    try { ac = new AC({ latencyHint: 'playback' }); } catch { ac = null; return; }
+    // master: gain -> safety compressor -> out
+    master = ac.createGain(); master.gain.value = 0;
     const comp = ac.createDynamicsCompressor();
-    comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.25;
-    master.connect(top).connect(comp).connect(ac.destination);
-    // a small, dark room for the bowl and the seal only
-    const room = ac.createConvolver(); room.buffer = impulse(ac, 1.6, 3.2);
-    const roomTone = ac.createBiquadFilter(); roomTone.type = 'lowpass'; roomTone.frequency.value = 2400;
-    roomSend = ac.createGain(); roomSend.gain.value = 1;
-    roomSend.connect(room).connect(roomTone).connect(master);
-    // one shared buffer of soft (slightly pink) noise
-    noise = pinkNoise(ac, 2.5);
+    comp.threshold.value = -18; comp.knee.value = 20; comp.ratio.value = 4; comp.attack.value = 0.05; comp.release.value = 0.4;
+    master.connect(comp).connect(ac.destination);
+    // tone: rumble cut, then a dark low-pass for everything
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 45; hp.Q.value = 0.5;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1900; lp.Q.value = 0.4;
+    hp.connect(lp).connect(master);
+    // voices -> bus -> dry, and bus -> reverb -> wet
+    bus = ac.createGain(); bus.gain.value = 1;
+    const dry = ac.createGain(); dry.gain.value = 0.75;
+    bus.connect(dry).connect(hp);
+    const room = ac.createConvolver(); room.buffer = impulse(ac, 3.4, 2.4);
+    const wet = ac.createGain(); wet.gain.value = 0.55;
+    bus.connect(room).connect(wet).connect(hp);
+    // tape wobble: two very slow sine LFOs in cents, shared by every voice
+    const lfoA = ac.createOscillator(); lfoA.frequency.value = 0.27;
+    const lfoB = ac.createOscillator(); lfoB.frequency.value = 0.083;
+    wobbleA = ac.createGain(); wobbleA.gain.value = 4;
+    wobbleB = ac.createGain(); wobbleB.gain.value = 6;
+    lfoA.connect(wobbleA); lfoB.connect(wobbleB);
+    lfoA.start(); lfoB.start();
+  }
+
+  // ── voices ──
+
+  /**
+   * One partial: a sine with a soft-edged envelope, wobbled in pitch, routed to the bus.
+   * Starts and ends at gain 0.
+   */
+  function partial(t, freq, peak, attack, total, pan, cents) {
+    const o = ac.createOscillator(); o.type = 'sine';
+    o.frequency.value = freq;
+    o.detune.value = cents;
+    wobbleA.connect(o.detune); wobbleB.connect(o.detune);
+    const g = ac.createGain();
+    const gp = g.gain;
+    gp.setValueAtTime(0, t);
+    gp.linearRampToValueAtTime(peak, t + attack);
+    gp.exponentialRampToValueAtTime(0.0001, t + total);
+    gp.linearRampToValueAtTime(0, t + total + 0.05);
+    let out = /** @type {AudioNode} */ (g);
+    if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+    o.connect(g); out.connect(bus);
+    o.onended = () => {
+      try { wobbleA.disconnect(o.detune); wobbleB.disconnect(o.detune); } catch { /* already gone */ }
+      try { out.disconnect(); g.disconnect(); } catch { /* already gone */ }
+    };
+    o.start(t); o.stop(t + total + 0.1);
+  }
+
+  /** A soft electric-piano note: fundamental plus a faint, quickly fading tine overtone. */
+  function epiano(t, midi, peak, attack, total, pan) {
+    const f = hz(midi);
+    const cents = (rand() - 0.5) * 8;
+    partial(t, f, peak, attack, total, pan, cents);
+    partial(t, f * 2, peak * 0.22, attack * 0.6, Math.min(total, 1.6), pan, cents);
+  }
+
+  function pick(arr) { return arr[Math.floor(rand() * arr.length)]; }
+
+  function scheduleChord(t) {
+    const [deg, quality] = PROGRESSIONS[prog][ci];
+    const beat = 60 / bpm;
+    const beats = rand() < 0.3 ? 6 : 8;
+    const len = beats * beat;
+    const rootMidi = BASE + key + deg;
+    // bass: a deep sine, long and slow
+    partial(t, hz(rootMidi - 12), 0.05, 1.4, len + 2.2, 0, 0);
+    // upper voices, folded into a warm register
+    const ivs = Q[quality].filter((i) => !(i === 7 && rand() < 0.35));
+    ivs.forEach((iv, idx) => {
+      let m = rootMidi + iv;
+      while (m > 72) m -= 12;
+      while (m < 55) m += 12;
+      const start = t + idx * (0.03 + rand() * 0.06) + rand() * 0.02;
+      const vel = 0.8 + rand() * 0.4;
+      const attack = 0.45 + rand() * 0.5;
+      epiano(start, m, NOTE_PEAK * vel, attack, len + 1.8 + rand() * 1.2, (rand() - 0.5) * 0.7);
+    });
+    // a sparse pentatonic note or two, never on the first beat
+    const n = rand() < 0.3 ? 0 : rand() < 0.8 ? 1 : 2;
+    const used = new Set();
+    for (let k = 0; k < n; k++) {
+      const b = 1 + Math.floor(rand() * (beats - 2));
+      if (used.has(b)) continue;
+      used.add(b);
+      melodyIdx = Math.max(2, Math.min(8, melodyIdx + pick([-2, -1, -1, 1, 1, 2])));
+      const m = 60 + key + 12 * Math.floor(melodyIdx / 5) + PENTATONIC[melodyIdx % 5];
+      const mt = t + b * beat + rand() * 0.4;
+      epiano(mt, m, MELODY_PEAK * (0.7 + rand() * 0.5), 0.06 + rand() * 0.06, 2.8 + rand() * 1.2, (rand() - 0.5) * 1.0);
+    }
+    nextT = t + len;
+    // advance the walk
+    ci++;
+    if (ci >= PROGRESSIONS[prog].length) {
+      ci = 0;
+      const n2 = PROGRESSIONS.length;
+      prog = rand() < 0.6 ? (prog + (rand() < 0.5 ? 1 : n2 - 1)) % n2 : Math.floor(rand() * n2);
+      if (rand() < 0.3) {
+        key += pick([5, -5, 7, -7, 2, -2]);
+        while (key > 5) key -= 12;
+        while (key < -3) key += 12;
+      }
+      bpm = Math.max(60, Math.min(70, bpm + (rand() - 0.5) * 6));
+    }
+  }
+
+  function tick() {
+    if (!ac || !running) return;
+    const horizon = ac.currentTime + LOOKAHEAD;
+    let guard = 0;
+    while (nextT < horizon && guard++ < 4) scheduleChord(nextT);
+  }
+
+  // ── start, stop, fades ──
+
+  function fadeTo(level, seconds) {
+    const now = ac.currentTime;
+    const gp = master.gain;
+    const cur = gp.value;
+    gp.cancelScheduledValues(now);
+    gp.setValueAtTime(cur, now);
+    gp.linearRampToValueAtTime(level, now + seconds);
+  }
+
+  function start() {
+    if (running || !ac) return;
+    running = true;
+    const my = ++token;
+    if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+    const go = () => {
+      if (my !== token || !ac) return;
+      nextT = Math.max(nextT, ac.currentTime + 0.3);
+      tick();
+      if (!timer) timer = setInterval(tick, TICK_MS);
+      fadeTo(MASTER, FADE_IN);
+    };
+    if (ac.state === 'running') go();
+    else ac.resume().then(go).catch(() => { if (my === token) running = false; });
+  }
+
+  function stop() {
+    if (!running || !ac) return;
+    running = false;
+    const my = ++token;
+    fadeTo(0, FADE_OUT);
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      if (my !== token) return;
+      if (timer) { clearInterval(timer); timer = null; }
+      if (ac && ac.state === 'running') ac.suspend().catch(() => {});
+    }, FADE_OUT * 1000 + 150);
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  /** Bring the music in line with the setting and tab visibility. */
+  function sync() {
+    if (!ac) return; // before the first gesture
+    if (enabled() && !document.hidden) start(); else stop();
   }
 
   function unlock() {
     init();
-    if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+    sync();
   }
+
   const gestures = ['pointerdown', 'keydown', 'touchstart'];
   const onGesture = () => { unlock(); if (ac) gestures.forEach((g) => window.removeEventListener(g, onGesture, true)); };
   gestures.forEach((g) => window.addEventListener(g, onGesture, true));
-
-  // ── building blocks ──
-
-  /** Gain envelope: 0 -> peak over a, hold, exponential release to silence. Returns the end time. */
-  function env(g, t, peak, a, hold, r) {
-    g.gain.cancelScheduledValues(t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peak, t + a);
-    if (hold > 0) g.gain.setValueAtTime(peak, t + a + hold);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + a + hold + r);
-    g.gain.linearRampToValueAtTime(0, t + a + hold + r + 0.02);
-    return t + a + hold + r + 0.03;
-  }
-
-  /** A noise source starting at a random offset in the shared buffer. */
-  function noiseSrc(t, dur) {
-    const s = ac.createBufferSource();
-    s.buffer = noise;
-    s.loop = true;
-    const off = Math.random() * (noise.duration - 0.1);
-    s.start(t, off);
-    s.stop(t + dur + 0.05);
-    return s;
-  }
-
-  /** Output stage with optional pan and room send. */
-  function out(pan = 0, room = 0) {
-    const g = ac.createGain();
-    let node = /** @type {AudioNode} */ (g);
-    if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); node = p; }
-    node.connect(master);
-    if (room > 0) { const s = ac.createGain(); s.gain.value = room; node.connect(s).connect(roomSend); }
-    return g;
-  }
-
-  /** A sine (or other) partial with its own envelope. */
-  function tone(t, freq, peak, a, r, { to = 0, glide = 0, type = 'sine', dest, detune = 0 } = /** @type {any} */ ({})) {
-    const o = ac.createOscillator(); o.type = /** @type {OscillatorType} */ (type);
-    o.frequency.setValueAtTime(freq, t);
-    if (to) o.frequency.exponentialRampToValueAtTime(to, t + (glide || a + r));
-    if (detune) o.detune.value = detune;
-    const g = ac.createGain();
-    const end = env(g, t, peak, a, 0, r);
-    o.connect(g).connect(dest);
-    o.start(t); o.stop(end);
-    return end;
-  }
-
-  /** Band-passed noise sweep: the brush family. */
-  function brush(t, dur, { from = 900, to = 2400, q = 0.9, peak = 0.5, attack = 0.06, pan = 0, grain = true } = {}) {
-    const o = out(pan);
-    const src = noiseSrc(t, dur + 0.2);
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q;
-    bp.frequency.setValueAtTime(from, t);
-    bp.frequency.exponentialRampToValueAtTime(to, t + dur);
-    const soft = ac.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = Math.max(from, to) * 1.8;
-    const g = ac.createGain();
-    // bristles: a slight tremble in the level, multiplied under the envelope so the edges stay silent
-    const trem = ac.createGain(); trem.gain.value = 1;
-    if (grain) {
-      const lfo = ac.createOscillator(); lfo.frequency.value = 9 + Math.random() * 5;
-      const depth = ac.createGain(); depth.gain.value = 0.2;
-      lfo.connect(depth).connect(trem.gain);
-      lfo.start(t); lfo.stop(t + dur + 0.2);
-    }
-    const attackT = Math.min(attack, dur * 0.4);
-    env(g, t, peak, attackT, Math.max(0, dur - attackT - dur * 0.45), dur * 0.45);
-    src.connect(bp).connect(soft).connect(trem).connect(g).connect(o);
-  }
-
-  /** A tiny filtered click, never a hard edge. */
-  function click(t, { freq = 3200, peak = 0.25, len = 0.012 } = {}) {
-    const o = out();
-    const src = noiseSrc(t, len + 0.05);
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 1.4;
-    const g = ac.createGain();
-    env(g, t, peak, 0.0015, 0, len);
-    src.connect(bp).connect(g).connect(o);
-  }
-
-  /** Wood block: a short sine with a quick, slightly inharmonic overtone. */
-  function wood(t, f, peak) {
-    const o = out();
-    tone(t, f, peak, 0.002, 0.05, { dest: o });
-    tone(t, f * 2.76, peak * 0.22, 0.001, 0.018, { dest: o });
-    tone(t, f * 0.5, peak * 0.25, 0.003, 0.04, { dest: o });
-  }
-
-  // ── the twelve recipes ──
-
-  /** @type {Record<SoundId, (t: number, o: PlayOpts, pitch: number) => void>} */
-  const R = {
-    brush: (t, o) => brush(t, Math.max(0.12, (o.duration ?? 600) / 1000), { from: 900, to: 2400, peak: 0.42, attack: 0.09 }),
-    key: (t) => {
-      const f = 2600 + Math.random() * 1600;
-      click(t, { freq: f, peak: 0.1, len: 0.03 });
-    },
-    release: (t) => brush(t, 0.18, { from: 2600, to: 900, q: 0.8, peak: 0.5, attack: 0.025, grain: false }),
-    drop: (t, o, p) => {
-      const out1 = out(0, 0.08);
-      tone(t, 620 * p, 0.5, 0.004, 0.14, { to: 310 * p, glide: 0.12, dest: out1 });
-      tone(t, 1240 * p, 0.06, 0.002, 0.05, { to: 620 * p, glide: 0.05, dest: out1 });
-      click(t, { freq: 4200, peak: 0.08, len: 0.008 });
-    },
-    tide: (t, o) => {
-      const dur = Math.max(0.4, (o.duration ?? 2600) / 1000);
-      const dest = out();
-      const src = noiseSrc(t, dur + 0.6);
-      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7;
-      lp.frequency.setValueAtTime(160, t);
-      lp.frequency.exponentialRampToValueAtTime(400, t + dur);
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.5, t + dur * 0.55);
-      g.gain.setValueAtTime(0.5, t + dur * 0.8);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.5);
-      g.gain.linearRampToValueAtTime(0, t + dur + 0.55);
-      src.connect(lp).connect(g).connect(dest);
-    },
-    mark: (t, o, p) => {
-      const step = Math.max(0, o.step ?? 0);
-      wood(t, 880 * p * Math.pow(2, (-2 * step) / 12), 0.32);
-    },
-    verdict: (t, o, p) => {
-      const dest = out(0, 0.05);
-      tone(t, 180 * p, 0.6, 0.006, 0.16, { to: 120 * p, glide: 0.15, dest });
-      tone(t, 360 * p, 0.05, 0.004, 0.06, { to: 240 * p, glide: 0.06, dest });
-    },
-    black: (t) => {
-      const dest = out(0, 0.32);
-      // a struck bowl: three partials, each a slightly detuned pair so it shimmers as it decays
-      const parts = [[196, 0.34, 2.4], [293.7, 0.2, 2.0], [392, 0.14, 1.6], [588.6, 0.035, 0.9]];
-      for (const [f, a, d] of parts) {
-        tone(t, f, a, 0.006, d, { dest });
-        tone(t, f * 1.0035, a * 0.6, 0.008, d * 0.9, { dest });
-      }
-      click(t, { freq: 1800, peak: 0.05, len: 0.01 });
-    },
-    seal: (t) => {
-      const dest = out(0, 0.06);
-      tone(t, 90, 0.75, 0.004, 0.12, { to: 70, glide: 0.11, dest });
-      tone(t, 180, 0.08, 0.002, 0.04, { dest });
-      click(t, { freq: 2400, peak: 0.16, len: 0.014 });
-    },
-    reject: (t) => brush(t, 0.09, { from: 1600, to: 1100, q: 1.2, peak: 0.32, attack: 0.012, grain: false }),
-    tick: (t) => wood(t, 1046, 0.16),
-    page: (t, o) => brush(t, 0.6, { from: 300, to: 1200, q: 0.7, peak: 0.38, attack: 0.18, pan: o.pan ?? 0 }),
-  };
+  document.addEventListener('visibilitychange', sync);
 
   return {
-    /**
-     * Play a sound. Silent before the first gesture, when sound is off, or for unknown ids.
-     * @param {SoundId} id
-     * @param {PlayOpts} [opts] depth 0..1 lowers drop, mark and verdict by up to a fourth;
-     *   duration (ms) for brush and tide; step (0..3) for mark; pan (-1..1) for page.
-     */
-    play(id, opts = {}) {
-      if (!enabled() || !R[id]) return;
-      if (!ac) return; // before the first gesture
-      if (ac.state === 'suspended') ac.resume().catch(() => {});
-      const depth = Math.min(1, Math.max(0, opts.depth ?? 0));
-      const pitch = Math.pow(FOURTH, depth);
-      try { R[id](ac.currentTime + 0.005, opts, pitch); } catch { /* never let sound break play */ }
-    },
-    /** Create the context now (call from a user gesture). */
+    /** Sound effects are gone; kept so callers need not change. */
+    play(_id, _opts) {},
+    /** Create the context and start the music if it is on (call from a user gesture). */
     unlock,
+    /** Re-read the sound setting and tab visibility: fade the music in or out. */
+    sync,
     /** True once the context exists. */
     get ready() { return !!ac; },
   };
 }
 
-/** Two seconds of soft noise: white noise run through a cheap pink filter. */
-function pinkNoise(ac, seconds) {
-  const len = Math.floor(ac.sampleRate * seconds);
-  const buf = ac.createBuffer(1, len, ac.sampleRate);
-  const d = buf.getChannelData(0);
-  let b0 = 0, b1 = 0, b2 = 0;
-  for (let i = 0; i < len; i++) {
-    const w = Math.random() * 2 - 1;
-    b0 = 0.99765 * b0 + w * 0.099046;
-    b1 = 0.963 * b1 + w * 0.2965164;
-    b2 = 0.57 * b2 + w * 1.0526913;
-    d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.2;
-  }
-  // fade the loop seam
-  const f = Math.min(2000, len >> 4);
-  for (let i = 0; i < f; i++) { const k = i / f; d[i] *= k; d[len - 1 - i] *= k; }
-  return buf;
-}
-
-/** A short stereo impulse response: decaying noise, darker as it goes. */
+/** A stereo impulse response for the reverb: decaying noise that grows darker as it fades. */
 function impulse(ac, seconds, decay) {
   const len = Math.floor(ac.sampleRate * seconds);
   const buf = ac.createBuffer(2, len, ac.sampleRate);
@@ -243,8 +267,8 @@ function impulse(ac, seconds, decay) {
     let lp = 0;
     for (let i = 0; i < len; i++) {
       const k = i / len;
-      lp += (Math.random() * 2 - 1 - lp) * (0.5 - 0.4 * k);
-      d[i] = lp * Math.pow(1 - k, decay) * (i < 40 ? i / 40 : 1);
+      lp += (Math.random() * 2 - 1 - lp) * (0.45 - 0.38 * k);
+      d[i] = lp * Math.pow(1 - k, decay) * (i < 200 ? i / 200 : 1);
     }
   }
   return buf;

@@ -61,6 +61,11 @@
       "rejects": [
         { "match": ["starting pistol", "starting gun", "starters gun"], "why": "That one means it has only just begun." },
         { "match": ["alarm clock", "alarm"], "why": "That one means it is all about to start." }
+      ],
+      "lexicon": [
+        "A chess clock buzzer", "A coda", "A death knell", "A factory hooter", "A final chord", "A final cymbal crash",
+        "A TV closedown tune", "Air fryer beep", "An all clear siren", "Eight bells", "Over and out",
+        "Slow cooker beep", "Taps", "The closing bell", "The final buzzer", "The last post", "Toothbrush timer beep"
       ]
     },
     {
@@ -128,6 +133,23 @@
         { "match": ["brie", "camembert", "roquefort", "babybel", "comte", "comté", "laughing cow", "reblochon", "port salut", "boursin", "chevre"], "why": "That one is French." },
         { "match": ["parmesan", "parmigiano", "mozzarella", "gorgonzola", "ricotta", "mascarpone", "pecorino", "burrata", "taleggio", "provolone", "grana padano"], "why": "That one is Italian." },
         { "match": ["casu marzu"], "why": "Sardinian, so Italian. Also full of live maggots." }
+      ],
+      "lexicon": [
+        "Aaruul", "Adyghe cheese", "Afuega'l pitu", "Anthotyros", "Ardrahan", "Asadero", "Ayib", "Azeitao",
+        "Baron Bigod", "Bavarian blue", "Beemster", "Bergkase", "Berkswell", "Bondost", "Brick cheese", "Bundz",
+        "Butterkase", "Caboc", "Cashel Blue", "Chechil", "Chhena", "Chhurpi", "Chihuahua cheese", "Chimay", "Coolea",
+        "Cornish Yarg", "Coverdale", "Crowdie", "Domiati", "Dorset Blue Vinney", "Dunlop", "Durrus", "Esrom", "Ezine",
+        "Galotyri", "Gammelost", "Garrotxa", "Gomolya", "Gubbeen", "Hafod", "Handkase", "Harzer", "Hermelin",
+        "Herrgardsost", "Hoop cheese", "Ibores", "Imeruli", "Isle of Mull", "Jben", "Jibneh Arabieh", "Kachkeis",
+        "Kasseri", "Kefalograviera", "Kernhem", "Kostroma", "Kurut", "Lanark Blue", "Leipajuusto", "Leyden",
+        "Liederkranz", "Lighvan", "Lincolnshire Poacher", "Maasdam", "Majorero", "Manouri", "Maribo", "Milleens",
+        "Minas frescal", "Mizithra", "Nabulsi", "Nisa", "Oka", "Olomouc cheese", "Pag cheese", "Panela", "Parenica",
+        "Passendale", "Perl Las", "Picon", "Poshekhonsky", "Prastost", "Queijo coalho", "Queso costeno",
+        "Queso de hoja", "Queso llanero", "Reggianito", "Requeijao", "Requeson", "Romadur", "Roncal", "Rumi",
+        "Sage Derby", "Samso", "Sbrinz", "Schabziger", "Serra da Estrela", "Shanklish", "Sharpham", "Shropshire Blue",
+        "Sirene", "Stinking Bishop", "Suluguni", "Teleme", "Telemea", "Terrincho", "Tolminc", "Tomme vaudoise",
+        "Tulum", "Tunworth", "Tyrolean Graukase", "Urda", "Vacherin Fribourgeois", "Villalon", "Wagasi", "Weisslacker",
+        "Zamorano"
       ]
     },
     {
@@ -190,6 +212,33 @@
       "rejects": [
         { "match": ["mona lisa", "la gioconda", "gioconda", "la joconde"], "why": "That one is excluded. Everyone tried." },
         { "match": ["david", "the thinker", "venus de milo", "the little mermaid"], "why": "A sculpture. Lovely, but not a painting." }
+      ],
+      "lexicon": [
+        "A Bar at the Folies-Bergère", "A Bigger Splash", "A Burial at Ornans", "A Rake's Progress", "Almond Blossom",
+        "At the Moulin Rouge", "Bacchus and Ariadne", "Bathers at Asnières", "Beata Beatrix", "Belshazzar's Feast",
+        "Black Iris", "Blue Poles", "Broadway Boogie Woogie", "Bubbles", "Café Terrace at Night",
+        "Carnation, Lily, Lily, Rose", "Composition VII", "Dance at Bougival", "Drowning Girl", "Early Sunday Morning",
+        "Eight Elvises", "El Jaleo", "Gare Saint-Lazare", "Girl Before a Mirror", "Girl with a Red Hat",
+        "Girl with Balloon", "Golconda", "Haystacks", "Henry Ford Hospital", "House by the Railroad",
+        "Hylas and the Nymphs", "I and the Village", "Irises", "Jimson Weed", "Judith Slaying Holofernes",
+        "L'Absinthe", "Lavender Mist", "Luncheon of the Boating Party", "Luncheon on the Grass", "Madame X",
+        "Man at the Crossroads", "Marriage A-la-Mode", "Monk by the Sea", "Mont Sainte-Victoire", "Mr and Mrs Andrews",
+        "Netherlandish Proverbs", "Nevermore", "Night Fishing at Antibes", "Nude Descending a Staircase",
+        "Oath of the Horatii", "Olympia", "Ophelia", "Paris Street, Rainy Day", "Portrait of Dr Gachet",
+        "Rouen Cathedral", "Self-Portrait with Bandaged Ear", "Snow Storm", "Swans Reflecting Elephants",
+        "The Anatomy Lesson", "The Angelus", "The Art of Painting", "The Bedroom", "The Broken Column",
+        "The Calling of Saint Matthew", "The Child's Bath", "The Clothed Maja", "The Cornfield", "The Dance",
+        "The Dance Class", "The Death of Marat", "The Empire of Light", "The Fourth Estate", "The Ghent Altarpiece",
+        "The Jewish Bride", "The Joy of Life", "The Lacemaker", "The Lady of Shalott", "The Large Bathers",
+        "The Last Judgment", "The Laughing Cavalier", "The Light of the World", "The Naked Maja", "The Night Café",
+        "The Nightmare", "The Old Guitarist", "The Painter's Studio", "The Peasant Wedding", "The Potato Eaters",
+        "The Raft of the Medusa", "The Red Studio", "The School of Athens", "The Sea of Ice", "The Sick Child",
+        "The Sistine Madonna", "The Slave Ship", "The Sleeping Gypsy", "The Snake Charmer", "The Sower",
+        "The Surrender of Breda", "The Third of May 1808", "The Transfiguration", "The Treachery of Images",
+        "The Two Fridas", "The Yellow Christ", "Three Musicians", "Venus at Her Mirror", "Venus of Urbino",
+        "View of Delft", "Virgin of the Rocks", "Vision After the Sermon", "Water Seller of Seville", "Weeping Woman",
+        "Whaam!", "Wheatfield with Crows", "Where Do We Come From?", "Whistlejacket", "Woman Holding a Balance",
+        "Woman I", "Woman with a Hat", "Woman with a Parasol", "Yellow-Red-Blue"
       ]
     },
     {
@@ -251,6 +300,11 @@
         { "match": ["banana", "banana tree"], "why": "A giant herb, not a tree." },
         { "match": ["bonsai"], "why": "A technique, not a species." },
         { "match": ["rose", "fern", "cactus"], "why": "Not a tree, whatever it tells its friends." }
+      ],
+      "lexicon": [
+        "Breadfruit", "Buckeye", "Butternut", "Dragon tree", "Field maple", "Hickory", "Jacaranda", "Norway maple",
+        "Paperbark maple", "Pecan", "Pin oak", "Red maple", "Red oak", "Sessile oak", "Silver maple", "Turkey oak",
+        "White oak", "Whitebeam"
       ]
     },
     {
@@ -308,6 +362,9 @@
         { "match": ["the hague", "den haag", "cotonou", "colombo", "putrajaya"], "why": "The seat of government, not the official capital." },
         { "match": ["sacramento", "albany", "harrisburg", "tallahassee", "springfield", "austin", "quebec city"], "why": "A state or provincial capital. The prompt wants a country." },
         { "match": ["amsterdam", "london", "paris", "madrid", "rome", "berlin", "dublin"], "why": "That one is the capital and the largest city." }
+      ],
+      "lexicon": [
+        "Quito", "Yaoundé"
       ]
     },
     {
@@ -364,6 +421,10 @@
       ],
       "rejects": [
         { "match": ["apple", "microsoft", "google", "facebook", "meta"], "why": "It started with that. It still does that." }
+      ],
+      "lexicon": [
+        "Airbnb", "Brother", "Jaguar", "Kawasaki", "LG", "Marriott", "Mazda", "Opel", "Panasonic", "Procter & Gamble",
+        "Saab", "Sharp", "Yamaha"
       ]
     },
     {
@@ -417,6 +478,12 @@
       ],
       "rejects": [
         { "match": ["door", "car", "house", "safe", "padlock", "lock", "front door"], "why": "That one is the reason keys exist." }
+      ],
+      "lexicon": [
+        "A bass clarinet", "A basset horn", "A Braille writer", "A calliope", "A clavioline", "A computer terminal",
+        "A contrabassoon", "A cor anglais", "A fax machine", "A fortepiano", "A heckelphone", "A keyed bugle",
+        "A pedal piano", "A reed organ", "A sarrusophone", "A teleprinter", "A toy piano", "A virginal",
+        "An adding machine", "An Enigma machine", "An Ondes Martenot", "An ophicleide"
       ]
     }
   ]

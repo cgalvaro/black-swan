@@ -1,7 +1,9 @@
 // @ts-check
-// The judge. Matching order per ARCHITECTURE 3.3:
-// reject list, exact or alias key, token set, fuzzy, containment, plausibility (uncharted / echo / gibberish).
-import { normalise, fold, singular } from '../lib/normalise.js';
+// The judge. The list is closed: valid answers are the clusters (with aliases) plus the prompt's lexicon.
+// Matching order per ARCHITECTURE 3.3: reject list, exact or alias key, token set, fuzzy, containment.
+// Each step weighs clusters before the lexicon, so a cluster wins any tie.
+// A cluster hit is scored from the flock; a lexicon hit is uncharted; anything else is rejected as 'unknown'.
+import { normalise, fold } from '../lib/normalise.js';
 import { clusterVerdict, unlistedVerdict } from './score.js';
 /** @typedef {import('../types').Lang} Lang */
 /** @typedef {import('../types').Mode} Mode */
@@ -13,7 +15,10 @@ export const MAX_CHARS = 40;
 export const MAX_WORDS = 5;
 
 /**
- * @typedef {{ key: string, i: number, alias: boolean, letters: number, tokens: string[] }} KeyEntry
+ * One matchable text. For a cluster entry `i` is the cluster index and `display` its canonical text;
+ * for a lexicon entry `i` is the lexicon index and `display` the entry itself.
+ * @typedef {{ key: string, folded: string, display: string, i: number, alias: boolean, lex: boolean, w: number,
+ *   letters: number, tokens: string[] }} KeyEntry
  * @typedef {{
  *   lang: Lang,
  *   exact: Map<string, KeyEntry>,
@@ -21,7 +26,6 @@ export const MAX_WORDS = 5;
  *   rejects: Map<string, string>,
  *   rejectSets: Map<string, string>,
  *   keys: KeyEntry[],
- *   promptWords: Set<string>,
  *   clusters: Cluster[],
  * }} PromptIndex
  */
@@ -35,7 +39,17 @@ const letterCount = (key) => key.replace(/ /g, '').length;
 const indexCache = new WeakMap();
 
 /**
- * Build (and cache) the matching index of a prompt.
+ * True when a should be preferred over b: clusters before lexicon, canonical before alias, heavier first.
+ * @param {KeyEntry} a @param {KeyEntry} b
+ */
+const beats = (a, b) => {
+  if (a.lex !== b.lex) return !a.lex;
+  if (a.alias !== b.alias) return !a.alias;
+  return a.w > b.w;
+};
+
+/**
+ * Build (and cache) the matching index of a prompt, lexicon keys included.
  * @param {Prompt} prompt @param {Lang} lang
  * @returns {PromptIndex}
  */
@@ -43,27 +57,28 @@ export function promptIndex(prompt, lang) {
   const cached = indexCache.get(prompt);
   if (cached && cached.lang === lang) return cached;
   const clusters = prompt.clusters || [];
-  /** @param {KeyEntry} a @param {KeyEntry} b  true when a should replace b */
-  const beats = (a, b) => (a.alias !== b.alias ? !a.alias : clusters[a.i].w > clusters[b.i].w);
   /** @type {PromptIndex} */
   const idx = {
     lang, exact: new Map(), tokenSet: new Map(), rejects: new Map(), rejectSets: new Map(),
-    keys: [], promptWords: new Set(), clusters,
+    keys: [], clusters,
+  };
+  /** @param {string} text @param {string} display @param {number} i @param {boolean} alias @param {boolean} lex @param {number} w */
+  const add = (text, display, i, alias, lex, w) => {
+    const key = normalise(text, lang);
+    if (!key) return;
+    /** @type {KeyEntry} */
+    const e = { key, folded: fold(text), display, i, alias, lex, w, letters: letterCount(key), tokens: key.split(' ') };
+    idx.keys.push(e);
+    const cur = idx.exact.get(key);
+    if (!cur || beats(e, cur)) idx.exact.set(key, e);
+    const sk = sortedKey(key);
+    const curS = idx.tokenSet.get(sk);
+    if (!curS || beats(e, curS)) idx.tokenSet.set(sk, e);
   };
   clusters.forEach((c, i) => {
-    [c.a, ...(c.alt || [])].forEach((text, n) => {
-      const key = normalise(text, lang);
-      if (!key) return;
-      /** @type {KeyEntry} */
-      const e = { key, i, alias: n > 0, letters: letterCount(key), tokens: key.split(' ') };
-      idx.keys.push(e);
-      const cur = idx.exact.get(key);
-      if (!cur || beats(e, cur)) idx.exact.set(key, e);
-      const sk = sortedKey(key);
-      const curS = idx.tokenSet.get(sk);
-      if (!curS || beats(e, curS)) idx.tokenSet.set(sk, e);
-    });
+    [c.a, ...(c.alt || [])].forEach((text, n) => add(text, c.a, i, n > 0, false, c.w));
   });
+  (prompt.lexicon || []).forEach((text, i) => { if (typeof text === 'string') add(text, text, i, false, true, 0); });
   for (const r of prompt.rejects || []) {
     for (const m of r.match || []) {
       const key = normalise(m, lang);
@@ -73,7 +88,6 @@ export function promptIndex(prompt, lang) {
       if (!idx.rejectSets.has(sk)) idx.rejectSets.set(sk, r.why);
     }
   }
-  for (const t of fold(prompt.text).split(' ')) if (t) idx.promptWords.add(singular(t, lang));
   indexCache.set(prompt, idx);
   return idx;
 }
@@ -105,7 +119,7 @@ export function damerau(a, b, max) {
   return prev[m];
 }
 
-/** Fuzzy allowance by the length of the cluster key, in letters. @param {number} letters */
+/** Fuzzy allowance by the length of the key, in letters. @param {number} letters */
 const allowance = (letters) => (letters < 5 ? 0 : letters <= 8 ? 1 : 2);
 
 /** @param {PromptIndex} idx @param {string} key @returns {KeyEntry | null} */
@@ -118,7 +132,7 @@ function fuzzy(idx, key) {
     if (!max || /\d/.test(e.key)) continue;
     const d = damerau(key, e.key, max);
     if (d > max) continue;
-    if (d < bestD || (d === bestD && best && idx.clusters[e.i].w > idx.clusters[best.i].w)) { best = e; bestD = d; }
+    if (d < bestD || (d === bestD && best && beats(e, best))) { best = e; bestD = d; }
   }
   return best;
 }
@@ -135,21 +149,9 @@ function containment(idx, tokens) {
       found = e.tokens.every((t, k) => tokens[s + k] === t);
     }
     if (!found) continue;
-    if (!best || e.letters > best.letters
-      || (e.letters === best.letters && idx.clusters[e.i].w > idx.clusters[best.i].w)) best = e;
+    if (!best || e.letters > best.letters || (e.letters === best.letters && beats(e, best))) best = e;
   }
   return best;
-}
-
-/** Plausibility of an unlisted answer (step 6). @param {string} trimmed */
-export function plausible(trimmed) {
-  const f = fold(trimmed);
-  if (trimmed.length < 2 || trimmed.length > MAX_CHARS) return false;
-  if (f.split(' ').filter(Boolean).length > MAX_WORDS) return false;
-  if (!/[aeiouy0-9]/.test(f)) return false;
-  if (/([a-z])\1{3}/.test(f)) return false;
-  if (/[bcdfghjklmnpqrstvwxz]{6,}/.test(f)) return false;
-  return true;
 }
 
 /**
@@ -162,7 +164,7 @@ export function judge(prompt, raw, lang, mode) {
   if (!trimmed) return { kind: 'reject', reason: 'empty' };
   const tooLong = trimmed.length > MAX_CHARS || trimmed.split(' ').length > MAX_WORDS;
   const key = normalise(trimmed, lang);
-  if (!key) return { kind: 'reject', reason: 'gibberish' };
+  if (!key) return { kind: 'reject', reason: 'unknown' };
   const idx = promptIndex(prompt, lang);
   const sk = sortedKey(key);
 
@@ -171,9 +173,11 @@ export function judge(prompt, raw, lang, mode) {
   if (why !== undefined) return { kind: 'reject', reason: 'listed', why };
 
   /** @param {KeyEntry} e @param {'exact'|'alias'|'fuzzy'} kind @returns {Judgement} */
-  const accept = (e, kind) => ({ kind: 'accept', verdict: clusterVerdict(prompt, trimmed, idx.clusters[e.i], kind, mode) });
+  const accept = (e, kind) => (e.lex
+    ? { kind: 'accept', verdict: unlistedVerdict(prompt, trimmed, mode, 'uncharted', e.display) }
+    : { kind: 'accept', verdict: clusterVerdict(prompt, trimmed, idx.clusters[e.i], kind, mode) });
 
-  // 2. exact cluster or alias key
+  // 2. exact cluster or alias key (lexicon entries share the table, clusters win)
   const ex = idx.exact.get(key);
   if (ex) return accept(ex, ex.alias ? 'alias' : 'exact');
   // 3. token set: same words, any order
@@ -185,12 +189,43 @@ export function judge(prompt, raw, lang, mode) {
   const fz = fuzzy(idx, key);
   if (fz) return accept(fz, 'fuzzy');
   // 5. containment
-  const tokens = key.split(' ');
-  const ct = containment(idx, tokens);
+  const ct = containment(idx, key.split(' '));
   if (ct) return accept(ct, 'fuzzy');
-  // 6. plausibility
-  if (!plausible(trimmed)) return { kind: 'reject', reason: 'gibberish' };
-  const shared = tokens.filter((t) => idx.promptWords.has(t)).length;
-  if (shared / tokens.length >= 0.6) return { kind: 'reject', reason: 'echo' };
-  return { kind: 'accept', verdict: unlistedVerdict(prompt, trimmed, mode) };
+  // Not on the list.
+  return { kind: 'reject', reason: 'unknown' };
+}
+
+/**
+ * Autocomplete: display strings for what the player has typed so far. Candidates are each cluster's
+ * canonical text (an alias hit returns its cluster) and the lexicon. Ranked by match quality, then
+ * alphabetically. Weight is never used, so suggestions do not leak which answers are rare.
+ * @param {Prompt} prompt @param {Lang} lang @param {string} text @param {number} [limit]
+ * @returns {string[]}
+ */
+export function suggest(prompt, lang, text, limit = 5) {
+  const q = fold(text);
+  if (q.replace(/ /g, '').length < 2 || limit < 1) return [];
+  const qKey = normalise(text, lang);
+  const idx = promptIndex(prompt, lang);
+  const fuzzable = !!qKey && !/\d/.test(qKey);
+  /** @type {Map<string, { display: string, rank: number }>} */
+  const found = new Map();
+  for (const e of idx.keys) {
+    let rank = 3;
+    if (e.folded.startsWith(q)) rank = 0;
+    else if (e.folded.includes(` ${q}`)) rank = 1;
+    else {
+      const max = allowance(e.letters);
+      if (max && fuzzable && !/\d/.test(e.key) && damerau(qKey, e.key, max) <= max) rank = 2;
+    }
+    if (rank > 2) continue;
+    if (e.alias) rank += 0.5; // the shown text itself matching beats a hidden alias matching
+    const dk = fold(e.display);
+    const cur = found.get(dk);
+    if (!cur || rank < cur.rank) found.set(dk, { display: e.display, rank });
+  }
+  return [...found.values()]
+    .sort((a, b) => a.rank - b.rank || a.display.localeCompare(b.display, lang) || (a.display < b.display ? -1 : 1))
+    .slice(0, limit)
+    .map((r) => r.display);
 }

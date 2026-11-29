@@ -67,6 +67,34 @@
       ],
       "rejects": [
         { "match": ["grown up", "adult", "rich"], "why": "That isn't a job, though it can feel like one." }
+      ],
+      "lexicon": [
+        "Accountant", "Acrobat", "Air traffic controller", "Animator", "Architect", "Archivist", "Art teacher",
+        "Astronomer", "Athlete", "Babysitter", "Baker", "Ballet teacher", "Banker", "Barber", "Barrister", "Bartender",
+        "Basketball player", "Beautician", "Beekeeper", "Biologist", "Bodyguard", "Bomb disposal expert", "Bookseller",
+        "Botanist", "Boxer", "Bricklayer", "Butcher", "Cake decorator", "Caretaker", "Carpenter", "Cartographer",
+        "Cartoonist", "Chemist", "Childminder", "Chocolatier", "Circus performer", "Civil engineer", "Cleaner",
+        "Clown", "Coastguard", "Comedian", "Composer", "Conservationist", "Costume designer", "Cricketer",
+        "Data scientist", "Dental nurse", "Dentist", "Dinner lady", "Diver", "DJ", "Dog groomer", "Dog walker",
+        "Drummer", "Editor", "Electrician", "Engineer", "Environmental scientist", "Estate agent", "Fashion designer",
+        "Fashion model", "Film director", "Fisherman", "Fishmonger", "Flight engineer", "Florist", "Forester",
+        "Game designer", "Gardener", "Geologist", "Glassblower", "Gravedigger", "Greengrocer", "Guitarist", "Gymnast",
+        "Hacker", "Headteacher", "Helicopter pilot", "Horse trainer", "Hotel manager", "Illustrator",
+        "Interior designer", "Janitor", "Jockey", "Journalist", "Judge", "Juggler", "Lawyer", "Lecturer", "Librarian",
+        "Lifeguard instructor", "Locksmith", "Lumberjack", "Make-up artist", "Marine engineer", "Maths teacher",
+        "Mayor", "Mechanic", "Meteorologist", "Midwife", "Milkman", "Miner", "Mission controller", "Monk",
+        "Motorcycle racer", "Mountain guide", "Museum curator", "Music teacher", "Nanny", "Naval officer",
+        "Newsreader", "Nun", "Oceanographer", "Opera singer", "Optician", "Palaeoclimatologist", "Paramedic",
+        "Park ranger", "Pastry chef", "Petroleum engineer", "Pharmacist", "Photographer", "Physicist",
+        "Physiotherapist", "Plumber", "Politician", "Potter", "Presenter", "Priest", "Professor", "Programmer",
+        "Publisher", "Puppeteer", "Rapper", "Referee", "Robotics engineer", "Rock climber", "Rocket scientist",
+        "Roofer", "Rugby player", "Sailor", "Scuba instructor", "Sculptor", "Seismologist", "Sheriff",
+        "Ship's captain", "Shop assistant", "Sign language interpreter", "Skateboarder", "Ski instructor", "Skier",
+        "Social worker", "Soldier", "Solicitor", "Sommelier", "Sound engineer", "Stable hand", "Stage designer",
+        "Stunt performer", "Surfer", "Swimmer", "Tailor", "Tattoo artist", "Taxi driver", "Taxidermist",
+        "Teaching assistant", "Tennis player", "Tour guide", "Translator", "Umpire", "Undertaker", "Ventriloquist",
+        "Vet nurse", "Voice actor", "Waiter", "Web designer", "Welder", "Wildlife photographer", "Wildlife ranger",
+        "Zoologist"
       ]
     },
     {
@@ -123,6 +151,11 @@
       ],
       "rejects": [
         { "match": ["fridge magnet", "postcard", "t shirt", "tshirt", "keyring", "key ring"], "why": "That one flies straight through." }
+      ],
+      "lexicon": [
+        "A bayonet", "A cleaver", "A crossbow", "A harpoon", "A tomahawk", "An axe", "Argan oil", "Balsamic vinegar",
+        "Beer", "Chilli oil", "Chutney", "Cider", "Fish sauce", "Golden syrup", "Lavender oil", "Mead", "Nunchaku",
+        "Sake", "Salsa", "Shuriken", "Soy sauce", "Truffle oil", "Vanilla extract"
       ]
     },
     {
@@ -176,7 +209,8 @@
       "rejects": [
         { "match": ["glasses", "spectacles"], "why": "Fans often suggest it. Most referees see fine." },
         { "match": ["var", "video", "tv screen"], "why": "Too big for the pocket." }
-      ]
+      ],
+      "lexicon": []
     },
     {
       "id": "en-07-4",
@@ -233,6 +267,11 @@
       "rejects": [
         { "match": ["colour", "color", "theatre", "theater", "aluminium", "aluminum", "centre", "center", "favourite", "favorite"], "why": "Spelled differently, means the same." },
         { "match": ["tomato", "schedule", "vase", "route", "herb"], "why": "Said differently, means the same." }
+      ],
+      "lexicon": [
+        "Buggy", "Bureau", "Caravan", "Casualty", "Chemist", "Cider", "College", "Consultant", "Dresser", "Flannel",
+        "Form", "Fringe", "Gallon", "Geyser", "Grill", "Marrow", "Pint", "Pumps", "Reception", "Rocket", "Saloon",
+        "Sherbet", "Skip", "Subway", "Surgery", "Swede", "Trolley", "Tube", "Yam"
       ]
     },
     {
@@ -351,6 +390,16 @@
         { "match": ["apple"], "why": "A fruit, bitten." },
         { "match": ["shell"], "why": "A shell, but nobody's home." },
         { "match": ["nike"], "why": "A tick, named after a goddess. No animals." }
+      ],
+      "lexicon": [
+        "Anaheim Ducks", "Arizona Cardinals", "Atlanta Falcons", "Atlanta Hawks", "Baltimore Orioles",
+        "Baltimore Ravens", "Buffalo Bills", "Carolina Panthers", "Charlotte Hornets", "Chicago Bears",
+        "Cincinnati Bengals", "Denver Broncos", "Detroit Lions", "Florida Panthers", "Glenfiddich", "GNU",
+        "Jacksonville Jaguars", "Kiwi", "Ladybird Books", "Lloyds Bank", "Los Angeles Rams", "Löwenbräu",
+        "Memphis Grizzlies", "Merrill Lynch", "Miami Dolphins", "Miami Marlins", "Milka", "Milwaukee Bucks", "NBC",
+        "Nestlé", "Panda Express", "Philadelphia Eagles", "Pittsburgh Penguins", "Playboy", "Puffin Books", "Python",
+        "Red Lobster", "Rhino Records", "San Jose Sharks", "Seattle Seahawks", "Sinclair Oil", "Swan Vestas",
+        "The Famous Grouse", "The Laughing Cow", "Toblerone", "Toronto Blue Jays", "Toronto Raptors"
       ]
     },
     {
@@ -406,6 +455,10 @@
         { "match": ["eye of sauron", "sauron", "cyclops"], "why": "It sees everything. That is its whole problem." },
         { "match": ["private eye", "detective"], "why": "Private eyes see plenty." },
         { "match": ["scallop", "starfish"], "why": "It has eyes, and uses them." }
+      ],
+      "lexicon": [
+        "A black-eyed Susan", "A bobblehead", "A bust", "A gargoyle", "A googly eye", "A jack-o'-lantern", "A mattock",
+        "A maul", "A pad eye", "A pickaxe", "A puppet", "A turnbuckle", "A yam", "An anchor"
       ]
     }
   ]

@@ -108,6 +108,16 @@ The answer you would be proudest to have given: real, verifiable, surprising, an
 
 Answers that look plausible but are wrong, with a dry reason: the thing the prompt excludes ("zebra" for "black and white that isn't a zebra"), a common misconception, an answer that ignores the constraint. Two to six per prompt where they exist. A reject must not collide with any accepted answer.
 
+### 3.8 The lexicon (`lexicon`, optional)
+
+The answer list is closed: a typed answer counts only if it is a cluster answer, an alias, or an entry of the prompt's `lexicon`. The lexicon holds extra valid answers that none of the thousand simulated players gave, so a real, sensible answer is not rejected just because the flock missed it. A lexicon hit scores as uncharted (150 m, provisional), never from the flock. Entries also feed the autocomplete.
+
+```json
+"lexicon": ["Ice cube tray", "Broken umbrella", "Spare fuse"]
+```
+
+Rules (the validator enforces them): an array of non-empty strings, display form in sentence case, at most 32 characters and 5 words each, no en or em dashes, no duplicates after normalisation. An entry that duplicates a cluster answer or alias is only a warning (the cluster wins), as is one on the reject list (the reject wins). Aim for the answers a thoughtful person might defensibly type; hundreds per prompt are fine. The field may be missing or empty: everything works without it, with a closed list of just the clusters.
+
 ## 4. Files
 
 ```

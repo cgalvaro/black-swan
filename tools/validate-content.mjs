@@ -91,6 +91,27 @@ for (const lang of langs) {
         if (r.why.length > 80) err(at, `reject why is ${r.why.length} chars (max 80)`);
         for (const m of r.match) { const k = normalise(m, lang); if (keys.has(k)) err(at, `reject "${m}" is also accepted by ${keys.get(k)}`); }
       }
+
+      // the lexicon: extra valid answers that nobody in the flock gave (optional)
+      if (p.lexicon !== undefined) {
+        if (!Array.isArray(p.lexicon)) err(at, 'lexicon must be an array of strings');
+        else {
+          const rejectKeys = new Set((p.rejects || []).flatMap((r) => (r.match || []).map((m) => normalise(m, lang))));
+          const lexKeys = new Set();
+          p.lexicon.forEach((x, li) => {
+            if (typeof x !== 'string' || !x.trim()) { err(at, `lexicon #${li} must be a non-empty string`); return; }
+            if (x.length > 32) err(at, `lexicon "${x}" is ${x.length} chars (max 32)`);
+            if (x.trim().split(/\s+/).length > 5) err(at, `lexicon "${x}" has more than 5 words`);
+            if (DASH.test(x)) err(at, `lexicon "${x}" has an en or em dash`);
+            const k = normalise(x, lang);
+            if (!k) { err(at, `lexicon "${x}" normalises to nothing`); return; }
+            if (lexKeys.has(k)) err(at, `lexicon "${x}" is a duplicate after normalisation`);
+            lexKeys.add(k);
+            if (keys.has(k)) warn(at, `lexicon "${x}" duplicates ${keys.get(k)} (the cluster wins)`);
+            if (rejectKeys.has(k)) warn(at, `lexicon "${x}" is also on the reject list (the reject wins)`);
+          });
+        }
+      }
     });
   }
 }

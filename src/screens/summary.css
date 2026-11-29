@@ -9,6 +9,10 @@
   color: var(--fg);
 }
 
+/* one continuous page: the first view fills the sheet, the duel and the ledger follow in the same scroll */
+.ui-screen.sum { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.sum-first { position: relative; height: 100%; }
+
 .sum-art {
   position: absolute;
   top: 0;
@@ -136,16 +140,66 @@
   color: var(--muted);
 }
 
+/* the cue to the ledger: a quiet line at the foot of the first view */
+.sum-cue {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s-3);
+  transform: translateX(-50%);
+  display: inline-flex;
+  gap: var(--s-2);
+  align-items: baseline;
+  padding: var(--s-2) var(--s-3);
+  font: var(--type-small);
+  color: var(--muted);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-short) var(--ease-ink), color var(--t-short) var(--ease-ink), visibility 0s linear var(--t-short);
+}
+.sum-cue[hidden] { display: none; }
+.sum.is-settled .sum-cue { opacity: 1; visibility: visible; transition: opacity var(--t-medium) var(--ease-ink) 400ms, color var(--t-short) var(--ease-ink); }
+.sum-cue:hover { color: var(--fg); }
+.sum-cue:focus-visible { color: var(--fg); outline-offset: 2px; }
+.sum-cue-arrow { display: inline-block; animation: sum-nudge 2.4s var(--ease-ink) infinite; }
+@keyframes sum-nudge { 0%, 70%, 100% { transform: translateY(0); } 85% { transform: translateY(3px); } }
+
+/* ── below the first view ── */
+.sum-more {
+  position: relative;
+  width: min(1100px, calc(100% - 2 * var(--margin)));
+  margin: 0 auto;
+  scroll-margin-top: var(--s-5);
+}
+.sum-duel { padding-top: var(--s-8); display: grid; gap: var(--s-5); }
+.sum-h2 { font: var(--type-title); letter-spacing: var(--track-title); color: var(--fg); }
+.duel-embed { display: grid; gap: var(--s-3); }
+.duel-verdict { font: var(--type-prompt); letter-spacing: var(--track-prompt); color: var(--fg); }
+.sum-duel-foot { display: flex; justify-content: flex-end; }
+.sum-ledger { padding-top: var(--s-8); }
+.sum-ledger .led-sheet { width: 100%; }
+
 /* reduced motion: no fades */
 .sum.is-still .sum-text,
-.sum.is-still .sum-side { transition: none; }
+.sum.is-still .sum-side,
+.sum.is-still .sum-cue { transition: none; }
+.sum.is-still .sum-cue-arrow { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sum-cue-arrow { animation: none; } }
 
 /* narrow screens: stack below the painting, the page scrolls */
-.sum.is-narrow { position: relative; min-height: 100%; padding-bottom: var(--s-6); }
+.sum.is-narrow { padding-bottom: var(--s-6); }
+.sum.is-narrow .sum-first { height: auto; }
 .sum.is-narrow .sum-art { position: relative; }
 .sum.is-narrow .sum-text { position: relative; top: auto; left: auto; margin: var(--s-5) var(--margin) 0; }
 .sum.is-narrow .sum-side { position: relative; right: auto; bottom: auto; justify-items: start; margin: var(--s-5) var(--margin) 0; }
 .sum.is-narrow .sum-actions { justify-content: flex-start; }
+.sum.is-narrow .sum-cue { position: relative; left: auto; bottom: auto; transform: none; margin: var(--s-5) var(--margin) 0; padding-left: 0; }
+
+@media (max-width: 1023.98px) {
+  .ui-screen.sum { overflow: visible; }
+  .sum-first { height: auto; min-height: calc(100dvh - var(--frame-top) - var(--frame-bottom)); }
+  .sum-more { scroll-margin-top: calc(var(--frame-top) + var(--s-4)); }
+  .sum-ledger .led-sheet { padding: var(--s-6) var(--s-5); }
+}
 
 @media (max-width: 1180px) {
   .sum-actions { display: grid; grid-template-columns: repeat(2, auto); }

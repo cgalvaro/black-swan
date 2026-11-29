@@ -27,6 +27,8 @@ export default function mountDuel(root, ctx) {
   root.classList.add('duel');
   /** @type {SwanHandle[]} */
   const swans = [];
+  const boardParts = makeParts(ctx, t, swans);
+  const { rowLabel, miniCell, emptyCell, waterRow, total, smear } = boardParts;
   const card = engine.duel.decode(String(ctx.params.code || ''));
   const todayNo = card ? engine.today(card.lang, now).puzzleNo : 0;
 
@@ -44,6 +46,8 @@ export default function mountDuel(root, ctx) {
   // ═════════════ before the visitor has played ═════════════
   function preview() {
     const isToday = info.isToday;
+    // the visitor has not played: keep this link so the summary can show the comparison afterwards
+    engine.store.rememberDuel(card.lang, card.puzzleNo, String(ctx.params.code || ''));
     const otherLang = card.lang !== ctx.lang;
     const head = h('header', { class: 'duel-head' },
       h('p', { class: 'duel-kicker' }, h('b', null, t('no', { n: card.puzzleNo })), h('span', null, dateText)),
@@ -91,21 +95,7 @@ export default function mountDuel(root, ctx) {
       h('h1', { class: 'duel-title duel-title--verdict', 'aria-live': 'polite' }, line),
       h('p', { class: 'duel-lead' }, t(sunday ? 'sub.sunday' : 'sub')));
 
-    const mySheets = me.sheets.slice(0, 7);
-    const themWin = card.total > me.total, youWin = me.total > card.total;
-    const board = h('section', { class: 'duel-board scope-paper ink-paper' },
-      rowLabel(t('them'), 'them'),
-      ...card.sheets.map((s, i) => miniCell(s.tier, s.seal, 'them', i)),
-      h('div', { class: ['duel-total', 'duel-total--them', themWin && 'is-ahead', youWin && 'is-behind'] }, total(card.total)),
-      waterRow(Array.from({ length: 7 }, (_, i) => {
-        const a = card.sheets[i]?.metres ?? 0, b = mySheets[i]?.metres ?? 0;
-        return h('div', { class: 'duel-m', role: 'img', 'aria-label': t('cell', { n: i + 1, a: ctx.fmt.metres(a), b: ctx.fmt.metres(b) }) },
-          h('span', { class: ['duel-m-v', a > b && 'is-far', a < b && 'is-near'] }, ctx.fmt.metres(a)),
-          h('span', { class: ['duel-m-v', b > a && 'is-far', b < a && 'is-near'] }, ctx.fmt.metres(b)));
-      })),
-      rowLabel(t('you'), 'you'),
-      ...mySheets.map((s, i) => miniCell(s.tier, s.seal, 'you', i)),
-      h('div', { class: ['duel-total', 'duel-total--you', youWin && 'is-ahead', themWin && 'is-behind'] }, total(me.total)));
+    const board = duelBoard(ctx, card, me, swans, t, boardParts);
 
     const copy = button({ label: t('copy'), variant: 'ink', key: 'D', onClick: () => doCopy(me) });
     const openBtn = button({ label: t('open'), variant: 'line', key: T('key.enter'), onClick: () => ctx.navigate(`/summary?day=${me.puzzleNo}`) });
@@ -143,7 +133,27 @@ export default function mountDuel(root, ctx) {
     return { onKey(e) { if (e.key === 'Enter' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { /** @type {HTMLElement} */ (back).click(); return true; } return false; } };
   }
 
-  // ═════════════ parts ═════════════
+  return {
+    unmount() { swans.forEach((s) => s.destroy()); },
+    onKey(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+      if ((e.key === 'd' || e.key === 'D') && copyLink) { copyLink(); return true; }
+      if (e.key === 'Enter' && primary) {
+        const a = document.activeElement;
+        if (a && a !== root && a !== document.body && a.tagName === 'BUTTON') return false; // the focused button handles it
+        primary(); return true;
+      }
+      return false;
+    },
+  };
+}
+
+/**
+ * The pieces of the duel board, bound to a context, a string table and the list the swans are kept in.
+ * @param {import('../types').AppContext} ctx @param {(k: string, v?: Record<string, any>) => string} t @param {SwanHandle[]} swans
+ */
+function makeParts(ctx, t, swans) {
+  const T = ctx.t;
   function rowLabel(text, who) {
     return h('div', { class: `duel-label duel-label--${who}` }, text);
   }
@@ -176,19 +186,55 @@ export default function mountDuel(root, ctx) {
       Array.from({ length: n }, (_, i) => brushBar({ value: [0.92, 0.78, 0.86, 0.6][i % 4], tone: 4, seed: seed + i * 13 })));
   }
 
-  return {
-    unmount() { swans.forEach((s) => s.destroy()); },
-    onKey(e) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
-      if ((e.key === 'd' || e.key === 'D') && copyLink) { copyLink(); return true; }
-      if (e.key === 'Enter' && primary) {
-        const a = document.activeElement;
-        if (a && a !== root && a !== document.body && a.tagName === 'BUTTON') return false; // the focused button handles it
-        primary(); return true;
-      }
-      return false;
-    },
-  };
+
+  return { rowLabel, miniCell, emptyCell, waterRow, total, smear };
+}
+
+/**
+ * Both days face to face: their seven swans on the water line, yours reflected beneath it.
+ * @param {import('../types').AppContext} ctx @param {DuelCard} card @param {DayResult} me
+ * @param {SwanHandle[]} swans @param {(k: string, v?: Record<string, any>) => string} t @param {ReturnType<typeof makeParts>} parts
+ */
+function duelBoard(ctx, card, me, swans, t, parts) {
+  const { rowLabel, miniCell, waterRow, total } = parts;
+  const mySheets = me.sheets.slice(0, 7);
+  const themWin = card.total > me.total, youWin = me.total > card.total;
+  return h('section', { class: 'duel-board scope-paper ink-paper' },
+    rowLabel(t('them'), 'them'),
+    ...card.sheets.map((s, i) => miniCell(s.tier, s.seal, 'them', i)),
+    h('div', { class: ['duel-total', 'duel-total--them', themWin && 'is-ahead', youWin && 'is-behind'] }, total(card.total)),
+    waterRow(Array.from({ length: 7 }, (_, i) => {
+      const a = card.sheets[i]?.metres ?? 0, b = mySheets[i]?.metres ?? 0;
+      return h('div', { class: 'duel-m', role: 'img', 'aria-label': t('cell', { n: i + 1, a: ctx.fmt.metres(a), b: ctx.fmt.metres(b) }) },
+        h('span', { class: ['duel-m-v', a > b && 'is-far', a < b && 'is-near'] }, ctx.fmt.metres(a)),
+        h('span', { class: ['duel-m-v', b > a && 'is-far', b < a && 'is-near'] }, ctx.fmt.metres(b)));
+    })),
+    rowLabel(t('you'), 'you'),
+    ...mySheets.map((s, i) => miniCell(s.tier, s.seal, 'you', i)),
+    h('div', { class: ['duel-total', 'duel-total--you', youWin && 'is-ahead', themWin && 'is-behind'] }, total(me.total)));
+}
+
+/**
+ * The duel's comparison rendered into `host` (the verdict line, then the board), for the summary page.
+ * The #/duel route shows the same board under its own heading and actions.
+ * @param {HTMLElement} host @param {import('../types').AppContext} ctx @param {{ card: DuelCard, me: DayResult }} opts
+ * @returns {{ destroy(): void }}
+ */
+export function renderDuel(host, ctx, { card, me }) {
+  const t = withTable(ctx, S);
+  /** @type {SwanHandle[]} */
+  const swans = [];
+  const parts = makeParts(ctx, t, swans);
+  const diff = me.total - card.total;
+  const key = diff > 0 ? 'win' : diff < 0 ? 'lose' : 'tie';
+  const sunday = me.mode === 'white';
+  const line = t(sunday ? `${key}.sunday` : key, { m: ctx.fmt.metres(Math.abs(diff)) });
+  const wrap = h('div', { class: 'duel-embed' },
+    h('p', { class: 'duel-verdict', 'aria-live': 'polite' }, line),
+    h('p', { class: 'duel-lead' }, t(sunday ? 'sub.sunday' : 'sub')),
+    duelBoard(ctx, card, me, swans, t, parts));
+  host.append(wrap);
+  return { destroy() { swans.forEach((x) => x.destroy()); wrap.remove(); } };
 }
 
 function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
