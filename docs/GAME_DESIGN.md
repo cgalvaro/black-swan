@@ -51,7 +51,7 @@ With the timer off the sheet simply waits for `Enter`.
 
 ### 3.1 The flock
 
-Every prompt ships with a flock table: the answers of 1,000 simulated minds, grouped into clusters with counts (see `CONTENT_GUIDE.md`). `share = cluster count / 1,000`.
+Every prompt ships with a flock table: the answers of 2,000 simulated minds, grouped into clusters with counts (see `CONTENT_GUIDE.md`). `share = cluster count / 2,000`.
 
 ### 3.2 Distance
 
@@ -64,8 +64,9 @@ Every prompt ships with a flock table: the answers of 1,000 simulated minds, gro
 | 10% | 100 |
 | 3% | 152 |
 | 0.5% | 230 |
-| 0.1% (1 of 1,000) | 300 |
-| nobody | 400 |
+| 0.1% (2 of 2,000) | 300 |
+| 0.05% (1 of 2,000) | 330 |
+| nobody (the "only one" tier) | 400 |
 
 ### 3.3 Tiers: the five inks
 
@@ -115,7 +116,7 @@ A Black swan day is the only time the painting receives the large vermilion seal
 
 ### 3.6 Percentile
 
-The engine simulates the day totals of the 1,000 flock minds (70% answer the first thing that comes to mind, 25% are average, 5% think sideways) and reports "Further out than N% of the flock." The simulation is seeded by day, so everyone sees the same curve.
+The engine simulates the day totals of the 2,000 flock minds (70% answer the first thing that comes to mind, 25% are average, 5% think sideways) and reports "Further out than N% of the flock." The simulation is seeded by day, so everyone sees the same curve.
 
 ### 3.7 Streak
 
@@ -166,7 +167,7 @@ Short, dry, calm. The game speaks in the language of the lake and the brush: flo
 | seal.hit | Sealed. A quarter more. | Sellado. Un cuarto más. |
 | seal.miss | The seal smudged. | El sello se corrió. |
 | reveal.share | {pct} of the flock said the same. | El {pct} de la bandada dijo lo mismo. |
-| reveal.count | {n} of 1,000 | {n} de 1.000 |
+| reveal.count | {n} of 2,000 | {n} de 2.000 |
 | reveal.only | Nobody else on the lake said this. | Nadie más en el lago dijo esto. |
 | reveal.uncharted | The flock never said it. Counted as grey, unconfirmed. | La bandada no lo dijo. Cuenta como gris, sin confirmar. |
 | reveal.trap | Too clever. | Demasiado listo. |
@@ -184,8 +185,8 @@ Short, dry, calm. The game speaks in the language of the lake and the brush: flo
 | summary.next | Next sheet in {time} | Próxima hoja en {time} |
 | ledger.title | The ledger | El registro |
 | ledger.gem | The black swan was | El cisne negro era |
-| ledger.said | {n} of 1,000 said it | {n} de 1.000 lo dijeron |
-| about.flock | The flock is 1,000 simulated minds. They answered every prompt before you did. | La bandada son 1.000 mentes simuladas. Respondieron a cada pregunta antes que tú. |
+| ledger.said | {n} of 2,000 said it | {n} de 2.000 lo dijeron |
+| about.flock | The flock is 2,000 simulated minds. They answered every prompt before you did. | La bandada son 2.000 mentes simuladas. Respondieron a cada pregunta antes que tú. |
 
 Tier names: White, Pale, Grey, Dusk, Black, Only one, Uncharted, Off the lake / Blanco, Pálido, Gris, Ocaso, Negro, Único, Sin cartografiar, Fuera del lago.
 

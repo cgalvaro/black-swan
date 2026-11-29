@@ -24,14 +24,16 @@ test('metres table from GAME_DESIGN 3.2', () => {
   assert.equal(metresFor(0.005), 230);
   assert.equal(metresFor(0.001), 300);
   assert.equal(metresFor(0), 400);
+  assert.equal(metresFor(1 / 2000), 330);
+  assert.equal(metresFor(0.0001), 400); // cap (1 of 2,000 is 330)
   assert.equal(metresFor(0.00001), 400); // cap
 });
 
 test('tier boundaries by flock count', () => {
   /** @type {[number, string][]} */
-  const cases = [[1000, 'white'], [250, 'white'], [249, 'pale'], [100, 'pale'], [99, 'grey'],
-    [30, 'grey'], [29, 'dusk'], [5, 'dusk'], [4, 'black'], [1, 'black']];
-  for (const [w, tier] of cases) assert.equal(tierFor(w / 1000), tier, `w=${w}`);
+  const cases = [[2000, 'white'], [500, 'white'], [499, 'pale'], [200, 'pale'], [199, 'grey'],
+    [60, 'grey'], [59, 'dusk'], [10, 'dusk'], [9, 'black'], [1, 'black']];
+  for (const [w, tier] of cases) assert.equal(tierFor(w / 2000), tier, `w=${w}`);
 });
 
 test('tones and tide levels per tier in black mode', () => {
@@ -115,7 +117,7 @@ test('sheet result copies the verdict', () => {
   assert.equal(s.promptId, 'en-01-2');
   assert.equal(s.display, 'Sheepdog');
   assert.equal(s.gem, true);
-  assert.equal(s.count, 2);
+  assert.equal(s.count, 4);
 });
 
 test('day titles', () => {
@@ -127,6 +129,6 @@ test('day titles', () => {
 
 test('constants', () => {
   assert.equal(engine.SEALS_PER_DAY, 3);
-  assert.equal(engine.FLOCK_SIZE, 1000);
+  assert.equal(engine.FLOCK_SIZE, 2000);
   assert.equal(4 * 300 + 3 * Math.round(300 * 1.25), 2325);
 });

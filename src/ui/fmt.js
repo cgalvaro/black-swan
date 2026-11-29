@@ -40,11 +40,12 @@ export function createFmt(getLang) {
     int: (n) => formatInt(n, L()),
     /** 1180 -> "1,180 m" / "1.180 m" (no-break space) */
     metres: (n) => formatInt(n, L()) + NBSP + 'm',
-    /** share 0..1 -> "0.4%" / "0,4 %". Under 10% keeps one decimal when it matters. */
+    /** share 0..1 -> "0.4%" / "0,4 %". Under 10% keeps one decimal when it matters; under 0.1% two (1 of 2,000 = 0.05%). */
     pct(share) {
       const p = Math.max(0, Number(share) || 0) * 100;
       let s;
       if (p === 0) s = '0';
+      else if (p < 0.1) s = String(Math.max(0.01, Math.round(p * 100) / 100));
       else if (p < 10) {
         const v = Math.max(0.1, Math.round(p * 10) / 10);
         s = Number.isInteger(v) ? String(v) : v.toFixed(1);

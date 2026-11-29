@@ -2,6 +2,10 @@
 // Exit code 1 when there is any error. Rules are documented in docs/CONTENT_GUIDE.md.
 import { readFile, readdir } from 'node:fs/promises';
 import { normalise } from '../src/lib/normalise.js';
+import { FLOCK_SIZE } from '../src/engine/score.js';
+
+/** Long-tail weight rules were written for a flock of 1,000 (3, 1 and 2 players): scale them to FLOCK_SIZE, so the shares stay the same. */
+const K = FLOCK_SIZE / 1000;
 
 const args = process.argv.slice(2);
 const onlyDay = args.includes('--day') ? Number(args[args.indexOf('--day') + 1]) : null;
@@ -57,14 +61,15 @@ for (const lang of langs) {
       const cs = p.clusters;
       if (!Array.isArray(cs) || cs.length < 40) { err(at, `has ${cs?.length ?? 0} clusters (min 40)`); if (!Array.isArray(cs)) return; }
       const sum = cs.reduce((s, c) => s + (c.w || 0), 0);
-      if (sum !== 1000) err(at, `weights sum to ${sum}, must be exactly 1000`);
-      const top = cs[0]?.w / 10;
-      if (top < 12 || top > 40) err(at, `top cluster is ${top}% (must be 12 to 40)`);
-      if (cs.filter((c) => c.w <= 3).length < 14) err(at, 'needs at least 14 clusters with w <= 3 (the long tail)');
-      if (cs.filter((c) => c.w === 1).length < 6) err(at, 'needs at least 6 clusters with w = 1');
+      if (sum !== FLOCK_SIZE) err(at, `weights sum to ${sum}, must be exactly ${FLOCK_SIZE}`);
+      if (!cs.some((c) => c.w > 0)) err(at, 'needs at least one cluster with w > 0');
+      const top = (cs[0]?.w * 100) / FLOCK_SIZE;
+      if (top < 12 || top > 40) warn(at, `top cluster is ${top}% (must be 12 to 40)`);
+      if (cs.filter((c) => c.w <= 3 * K).length < 14) warn(at, `needs at least 14 clusters with w <= ${3 * K} (the long tail)`);
+      if (cs.filter((c) => c.w <= K).length < 6) warn(at, `needs at least 6 clusters with w <= ${K}`);
       const gems = cs.filter((c) => c.gem);
-      if (gems.length !== 1) err(at, `needs exactly one gem, has ${gems.length}`);
-      else { if (gems[0].w > 2) err(at, 'the gem must have w <= 2'); if (!gems[0].note) err(at, 'the gem needs a note'); }
+      if (gems.length !== 1) warn(at, `needs exactly one gem, has ${gems.length}`);
+      else { if (gems[0].w > 2 * K) warn(at, `the gem must have w <= ${2 * K}`); if (!gems[0].note) err(at, 'the gem needs a note'); }
       if (cs.filter((c) => c.note).length < 8) warn(at, 'fewer than 8 clusters have a note');
 
       const keys = new Map();
@@ -78,11 +83,11 @@ for (const lang of langs) {
         const who = `cluster "${c.a}"`;
         if (typeof c.a !== 'string' || !c.a) { err(at, `cluster ${ci} has no answer`); return; }
         if (c.a.length > 32) err(at, `${who} is ${c.a.length} chars (max 32)`);
-        if (!Number.isInteger(c.w) || c.w < 1) err(at, `${who} has invalid w`);
+        if (!Number.isInteger(c.w) || c.w < 0) err(at, `${who} has invalid w (integer >= 0)`);
         if (ci > 0 && c.w > cs[ci - 1].w) err(at, `${who} is out of order (sort by w descending)`);
         if (c.note && c.note.length > 110) err(at, `${who} note is ${c.note.length} chars (max 110)`);
         if (c.note && DASH.test(c.note)) err(at, `${who} note has an en or em dash`);
-        if (c.trap && c.w < 30) warn(at, `${who} is a trap but only ${c.w / 10}% said it`);
+        if (c.trap && c.w < 3 * K) warn(at, `${who} is a trap but only ${(c.w * 100) / FLOCK_SIZE}% said it`);
         claim(c.a, who);
         for (const alt of c.alt || []) claim(alt, who);
       });

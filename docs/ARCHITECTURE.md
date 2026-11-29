@@ -107,7 +107,7 @@ The router loads screen modules with dynamic `import()`. A missing module shows 
 - **Tiers** from share: 25%, 10%, 3%, 0.5% boundaries (see `GAME_DESIGN.md` 3.3). Metres `round(100 * log10(1/share))`, cap 400. Uncharted: 150 m, tone 2, level .52, provisional. Miss: tier `off`, 0 m, level 0.
 - **White mode.** `closeness = share / topShare`; metres `round(400 * sqrt(closeness))`; level and tone by closeness: `>= .7` → 1 and tone 4; `>= .35` → .76 and 3; `>= .12` → .52 and 2; `>= .03` → .28 and 1; else 0 and 0. `tier` stays the rarity tier. Uncharted: 20 m.
 - **Seal.** A call hits when `call === tone of the rarity tier` (white 0, pale 1, grey 2, dusk 3, black and only 4, uncharted 2). Hit: `metres = round(baseMetres * 1.25)`. In white mode the call is still about the rarity tier.
-- **Flock simulation** for the percentile: 1,000 minds, lateral score 1 to 5 with probabilities .40, .30, .25, .04, .01; each mind samples one cluster per prompt with weights `w ^ gamma`, gamma 1.35, 1.15, 1, .7, .45; seeded by `lang:puzzleNo`.
+- **Flock simulation** for the percentile: 2,000 minds, lateral score 1 to 5 with probabilities .40, .30, .25, .04, .01; each mind samples one cluster per prompt with weights `w ^ gamma`, gamma 1.35, 1.15, 1, .7, .45; seeded by `lang:puzzleNo`.
 - **Duel code:** base64url of a compact string; must round-trip and reject garbage by returning null.
 - **Remote judge hook:** `engine.setJudge(async (prompt, raw, lang) => ({ valid, canonical }))` is optional and unused by default; when set, uncharted answers resolve through it. Document it; do not build a server.
 

@@ -44,7 +44,7 @@ Themes: `everyday`, `food`, `travel`, `science`, `history`, `culture`, `sport`, 
 
 ## 3. The flock table
 
-For every prompt you write the answers of **1,000 simulated people**. You are simulating a real crowd, and real crowds are lazy: about 70% say the first thing that comes to mind, 25% think for a second, 5% think sideways. Do not make the flock clever. The head of the table must look like what people on a bus would actually say.
+For every prompt you write the answers of **2,000 simulated people**. You are simulating a real crowd, and real crowds are lazy: about 70% say the first thing that comes to mind, 25% think for a second, 5% think sideways. Do not make the flock clever. The head of the table must look like what people on a bus would actually say.
 
 ```json
 {
@@ -54,10 +54,10 @@ For every prompt you write the answers of **1,000 simulated people**. You are si
   "level": "hard",
   "text": "A famous thing that was invented by accident.",
   "clusters": [
-    { "a": "Penicillin", "w": 236, "alt": ["penicilin", "antibiotics", "the antibiotic"] },
-    { "a": "The microwave oven", "w": 121, "alt": ["microwave", "microwaves"], "note": "A radar engineer noticed the chocolate bar in his pocket had melted." },
-    { "a": "Post-it notes", "w": 98, "alt": ["post it", "postit", "sticky notes", "post-its"] },
-    { "a": "Play-Doh", "w": 2, "alt": ["playdoh", "play doh", "plasticine"], "gem": true, "note": "It was sold as wallpaper cleaner until children got hold of it." }
+    { "a": "Penicillin", "w": 472, "alt": ["penicilin", "antibiotics", "the antibiotic"] },
+    { "a": "The microwave oven", "w": 242, "alt": ["microwave", "microwaves"], "note": "A radar engineer noticed the chocolate bar in his pocket had melted." },
+    { "a": "Post-it notes", "w": 196, "alt": ["post it", "postit", "sticky notes", "post-its"] },
+    { "a": "Play-Doh", "w": 4, "alt": ["playdoh", "play doh", "plasticine"], "gem": true, "note": "It was sold as wallpaper cleaner until children got hold of it." }
   ],
   "rejects": [
     { "match": ["the wheel", "fire"], "why": "Nobody knows how that one happened." }
@@ -68,10 +68,11 @@ For every prompt you write the answers of **1,000 simulated people**. You are si
 ### 3.1 Rules the validator enforces
 
 - At least **40 clusters** per prompt (aim for 45 to 60).
-- Weights `w` are integers of at least 1, sorted descending, and **sum to exactly 1000**.
-- The top cluster holds **12% to 40%** (`w` 120 to 400).
-- At least **14 clusters with `w` of 3 or less**, and at least **6 with `w` of 1**: this long tail is where black swans live.
-- **Exactly one `gem`**, with `w` of 1 or 2 and a `note`.
+- Weights `w` are integers of at least 0 (at least one above 0), sorted descending, and **sum to exactly 2,000**.
+- The top cluster holds **12% to 40%** (`w` 240 to 800).
+- At least **14 clusters with `w` of 6 or less** (0.3%), and at least **6 with `w` of 2 or less** (0.1%): this long tail is where black swans live.
+- A cluster with `w` 0 (nobody in the simulation said it) still matches by answer, alias and fuzzy, and shows its note, but scores as uncharted like a lexicon answer and is left out of the flock distribution, top answers and the percentile.
+- **Exactly one `gem`**, with `w` of 4 or less (0.2%) and a `note`.
 - Cluster text `a`: at most 32 characters, sentence case, as you would display it ("The microwave oven", "Ship in a bottle").
 - No answer or alias may collide with another cluster's after normalisation (the normaliser lowercases, strips accents, punctuation and leading articles, and crudely singularises, so "Keys", "the key" and "key" are the same).
 - Notes at most 110 characters, reject reasons at most 80. No en or em dashes anywhere.
@@ -79,9 +80,9 @@ For every prompt you write the answers of **1,000 simulated people**. You are si
 
 ### 3.2 Shaping a believable distribution
 
-- The curve is steep, then long. A typical shape for 50 clusters: 220, 140, 95, 70, 55, 45, 38, 32, 27, 23, 20, 17, 15, 13, 11, 10, 9, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1 ... Vary it by prompt: a riddle with a famous answer has a taller head; a wide-open warm-up is flatter.
+- The curve is steep, then long. A typical shape for 50 clusters: 440, 280, 190, 140, 110, 90, 76, 64, 54, 46, 40, 34, 30, 26, 22, 20, 18, 16, 14, 12, 12, 10, 10, 8, 8, 8, 6, 6, 6, 6, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2 ... Vary it by prompt: a riddle with a famous answer has a taller head; a wide-open warm-up is flatter.
 - The top answers are the obvious ones, not the best ones.
-- Put the wonderful answers in the tail at `w` 1 to 5.
+- Put the wonderful answers in the tail at `w` 2 to 10 (0.1% to 0.5%). The current counts are interim, scaled from the earlier tables; a later simulation will give true counts, down to 1 (0.05%, which scores 330 m; only the "only one" tier scores the 400 m cap).
 - Think about who knows what: regional answers, professional answers, generational answers each get a few people.
 - For Spanish, simulate a Spanish-speaking flock (mostly Spain, some Latin America). Answers, brands, foods and references must be the ones that crowd would give. Write natively; do not translate the English days.
 
@@ -102,7 +103,7 @@ The famously obscure answer that everyone reaches for to look clever, and that t
 
 ### 3.6 The gem (`gem: true`)
 
-The answer you would be proudest to have given: real, verifiable, surprising, and obviously right once you hear it. One per prompt, `w` 1 or 2, with its story as the note.
+The answer you would be proudest to have given: real, verifiable, surprising, and obviously right once you hear it. One per prompt, `w` 20 or less, with its story as the note.
 
 ### 3.7 Rejects
 
@@ -110,7 +111,7 @@ Answers that look plausible but are wrong, with a dry reason: the thing the prom
 
 ### 3.8 The lexicon (`lexicon`, optional)
 
-The answer list is closed: a typed answer counts only if it is a cluster answer, an alias, or an entry of the prompt's `lexicon`. The lexicon holds extra valid answers that none of the thousand simulated players gave, so a real, sensible answer is not rejected just because the flock missed it. A lexicon hit scores as uncharted (150 m, provisional), never from the flock. Entries also feed the autocomplete.
+The answer list is closed: a typed answer counts only if it is a cluster answer, an alias, or an entry of the prompt's `lexicon`. The lexicon holds extra valid answers that none of the two thousand simulated players gave, so a real, sensible answer is not rejected just because the flock missed it. A lexicon hit scores as uncharted (150 m, provisional), never from the flock. Entries also feed the autocomplete.
 
 ```json
 "lexicon": ["Ice cube tray", "Broken umbrella", "Spare fuse"]

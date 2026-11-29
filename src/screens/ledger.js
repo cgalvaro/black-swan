@@ -149,7 +149,7 @@ export function renderLedger(host, ctx, { result, day, embedded = false }) {
   const pctText = sunday ? t('led.percentile.sunday', { n: pct }) : T('summary.percentile', { n: pct });
 
   const gems = engine.gems(day);
-  /** "n of 1,000 said it", singular when it was one. @param {number} n */
+  /** "n of 2,000 said it", singular when it was one. @param {number} n */
   const saidN = (n) => (n === 1 ? t('led.said.one') : T('ledger.said', { n: ctx.fmt.int(n) }));
   const prompts = day.prompts;
   /** @type {(HTMLElement & { more: HTMLElement, setOpen(v: boolean): void })[]} */
@@ -237,8 +237,8 @@ export function renderLedger(host, ctx, { result, day, embedded = false }) {
    * @param {Prompt} p @param {SheetResult} s
    */
   function topTen(p, s) {
-    const sorted = [...p.clusters].sort((a, b) => b.w - a.w);
-    const size = sorted.reduce((n, c) => n + c.w, 0) || 1000;
+    const sorted = p.clusters.filter((c) => c.w > 0).sort((a, b) => b.w - a.w);
+    const size = sorted.reduce((n, c) => n + c.w, 0) || engine.FLOCK_SIZE;
     const topShare = sorted[0] ? sorted[0].w / size : 1;
     const isMine = (c) => !!s.display && (c.a === s.display);
     const pick = sorted.slice(0, 10);

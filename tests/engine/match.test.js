@@ -226,12 +226,12 @@ test('verdict carries note, gem, trap and the four heaviest clusters', () => {
   assert.equal(g.tier, 'black');
   assert.match(g.note ?? '', /decades/);
   assert.equal(ok(drawer, 'warranty card').trap, true);
-  assert.equal(g.flockSize, 1000);
+  assert.equal(g.flockSize, 2000);
   assert.deepEqual(g.top, [
-    { a: 'Batteries', share: 0.2, count: 200, tone: 1 },
-    { a: 'Keys', share: 0.15, count: 150, tone: 1 },
-    { a: 'Rubber bands', share: 0.1, count: 100, tone: 1 },
-    { a: 'Takeaway menus', share: 0.09, count: 90, tone: 2 },
+    { a: 'Batteries', share: 0.2, count: 400, tone: 1 },
+    { a: 'Keys', share: 0.15, count: 300, tone: 1 },
+    { a: 'Rubber bands', share: 0.1, count: 200, tone: 1 },
+    { a: 'Takeaway menus', share: 0.09, count: 180, tone: 2 },
   ]);
 });
 
@@ -257,4 +257,36 @@ test('remote judge hook resolves uncharted answers only when set', async () => {
   } finally {
     setJudge(null);
   }
+});
+
+test('w:0 cluster matches like any cluster but scores as uncharted, and stays out of the flock stats', async () => {
+  const { flockTotals } = await import('../../src/engine/flock.js');
+  const { topRows, promptStats } = await import('../../src/engine/score.js');
+  /** @type {Prompt} */
+  const p = {
+    id: 'en-z-1', theme: 'everyday', kind: 'open', level: 'warm', text: 'Something in a drawer.',
+    clusters: [
+      { a: 'Keys', w: 1400, alt: ['spare keys'] }, { a: 'Batteries', w: 600 },
+      { a: 'Dead mouse', w: 0, alt: ['old mouse'], note: 'Nobody in the flock said it.', gem: true },
+    ],
+  };
+  const v = ok(p, 'old mouse');
+  assert.equal(v.tier, 'uncharted');
+  assert.equal(v.baseMetres, 150);
+  assert.equal(v.provisional, true);
+  assert.equal(v.count, 0);
+  assert.equal(v.share, 0);
+  assert.equal(v.display, 'Dead mouse');
+  assert.equal(v.note, 'Nobody in the flock said it.');
+  assert.equal(v.gem, true);
+  assert.equal(ok(p, 'dead mose').tier, 'uncharted'); // fuzzy
+  assert.ok(suggest(p, 'en', 'dead', 5).some((s) => (typeof s === 'string' ? s : s.display) === 'Dead mouse'));
+  // white mode: top share ignores it, the verdict is the uncharted white score
+  assert.equal(ok(p, 'old mouse', 'en', 'white').baseMetres, 20);
+  // distributions
+  assert.equal(promptStats(p).sorted.length, 2);
+  assert.equal(promptStats(p).size, 2000);
+  assert.ok(!topRows(p, 'black').some((r) => r.a === 'Dead mouse'));
+  assert.equal(v.top.length, 2);
+  assert.equal(flockTotals({ lang: 'en', day: 99, prompts: [p] }, 'black').length, 2000);
 });

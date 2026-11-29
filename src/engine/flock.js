@@ -1,11 +1,11 @@
 // @ts-check
 // The simulated flock's day totals, for the percentile. ARCHITECTURE 3.3.
 import { rng } from '../lib/rng.js';
-import { promptStats, scoreShare } from './score.js';
+import { FLOCK_SIZE, promptStats, scoreShare } from './score.js';
 /** @typedef {import('../types').DayContent} DayContent */
 /** @typedef {import('../types').Mode} Mode */
 
-const MINDS = 1000;
+const MINDS = FLOCK_SIZE;
 /** Lateral score 1..5: probability and sampling exponent. */
 const LATERAL_P = [0.40, 0.30, 0.25, 0.04, 0.01];
 const GAMMA = [1.35, 1.15, 1, 0.7, 0.45];
@@ -20,7 +20,7 @@ export function flockSeed(day) {
 }
 
 /**
- * Simulated day totals of the 1,000 flock minds, ascending. Deterministic per day and mode.
+ * Simulated day totals of the 2,000 flock minds, ascending. Deterministic per day and mode.
  * @param {DayContent} day @param {Mode} mode
  * @returns {number[]}
  */

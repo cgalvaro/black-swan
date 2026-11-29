@@ -10,7 +10,7 @@ export const STRINGS = {
     'how.lead': 'Seven prompts a day, the same for everyone. Answer what nobody else would. A new day starts at midnight in Madrid.',
 
     'how.tide.h': 'The tide',
-    'how.tide.p': 'Every answer is weighed against the flock: 1,000 minds who answered first. The fewer of them said what you said, the further your swan drifts and the higher the ink climbs.',
+    'how.tide.p': 'Every answer is weighed against the flock: 2,000 minds who answered first. The fewer of them said what you said, the further your swan drifts and the higher the ink climbs.',
     'how.tide.try': 'Press 1 to 5 and watch the tide.',
     'how.demo.prompt': 'Something that has a neck but no head.',
     'how.demo.a0': 'A bottle', 'how.demo.a1': 'A shirt', 'how.demo.a2': 'A guitar', 'how.demo.a3': 'A lute', 'how.demo.a4': 'A volcano',
@@ -47,7 +47,7 @@ export const STRINGS = {
     'how.trap.p': 'Some answers are famous for being obscure, so everybody reaches for them. The share already punishes them. The verdict just says so, and the wash gets a blot.',
 
     'how.gem.h': 'The gem',
-    'how.gem.p': 'Each prompt hides one black swan: a true, delightful answer only one or two of the flock found. Land on it and its note appears. Everyone sees it in the ledger at the end of the day.',
+    'how.gem.p': 'Each prompt hides one black swan: a true, delightful answer only a handful of the flock found. Land on it and its note appears. Everyone sees it in the ledger at the end of the day.',
     'how.gem.note': 'A volcano’s neck is the plug of rock left standing when the cone wears away.',
     'how.trap.ex': 'A Klein bottle. {pct} of the flock reached for it too.',
 
@@ -114,7 +114,7 @@ export const STRINGS = {
     'how.lead': 'Siete preguntas al día, las mismas para todos. Responde lo que nadie más diría. Cada día empieza a medianoche, hora de Madrid.',
 
     'how.tide.h': 'La marea',
-    'how.tide.p': 'Cada respuesta se pesa contra la bandada: 1.000 mentes que respondieron antes. Cuantas menos dijeron lo mismo que tú, más se aleja tu cisne y más sube la tinta.',
+    'how.tide.p': 'Cada respuesta se pesa contra la bandada: 2.000 mentes que respondieron antes. Cuantas menos dijeron lo mismo que tú, más se aleja tu cisne y más sube la tinta.',
     'how.tide.try': 'Pulsa del 1 al 5 y mira subir la marea.',
     'how.demo.prompt': 'Algo que tiene cuello pero no cabeza.',
     'how.demo.a0': 'Una botella', 'how.demo.a1': 'Una camisa', 'how.demo.a2': 'Una guitarra', 'how.demo.a3': 'Un laúd', 'how.demo.a4': 'Un volcán',
@@ -151,7 +151,7 @@ export const STRINGS = {
     'how.trap.p': 'Hay respuestas famosas por rebuscadas, y por eso todo el mundo las busca. La cuota ya las castiga. El veredicto solo lo dice, y la aguada lleva un borrón.',
 
     'how.gem.h': 'La joya',
-    'how.gem.p': 'Cada pregunta esconde un cisne negro: una respuesta cierta y preciosa que solo encontraron una o dos mentes de la bandada. Si caes en ella, aparece su nota. Todos la ven en el registro al final del día.',
+    'how.gem.p': 'Cada pregunta esconde un cisne negro: una respuesta cierta y preciosa que solo encontraron unas pocas mentes de la bandada. Si caes en ella, aparece su nota. Todos la ven en el registro al final del día.',
     'how.gem.note': 'El cuello de un volcán es el tapón de roca que queda en pie cuando el cono se desgasta.',
     'how.trap.ex': 'Una botella de Klein. El {pct} de la bandada también fue a por ella.',
 

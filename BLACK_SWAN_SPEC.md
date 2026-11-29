@@ -84,7 +84,7 @@ We will have no real players at launch, so the distribution of answers comes fro
 
 ### 4.1 Personas
 
-- Keep a fixed library of **1,000 personas** per language. Each one has an age band, country or region, profession, education, 2 or 3 interests, a "lateral thinking" score from 1 to 5, and a writing style (terse, verbose, typo-prone).
+- Keep a fixed library of **2,000 personas** per language. Each one has an age band, country or region, profession, education, 2 or 3 interests, a "lateral thinking" score from 1 to 5, and a writing style (terse, verbose, typo-prone).
 - Shape the distribution on purpose. Real crowds are lazy: about 70% of personas should be "first thing that comes to mind" players (lateral 1 or 2), 25% average (lateral 3), and 5% creative (lateral 4 or 5).
 - Each persona keeps the same profile every day. That makes the Flock consistent over time and lets you show "your flock-mates" later.
 
@@ -92,7 +92,7 @@ We will have no real players at launch, so the distribution of answers comes fro
 
 - For each prompt, run **every persona** with a short system prompt: their profile, plus "Answer in 1 to 4 words. Say the first thing you would actually say. Do not try to be clever unless your profile says you are."
 - **Mix models** to avoid a single-model monoculture. Use at least 3 model families or sizes, and set temperature from the lateral score (0.6 for lateral 1, up to 1.1 for lateral 5).
-- Use the batch API, run it nightly for the next 7 days, and cache the results. The cost is about 7 prompts × 1,000 personas × 2 languages of very short completions per day.
+- Use the batch API, run it nightly for the next 7 days, and cache the results. The cost is about 7 prompts × 2,000 personas × 2 languages of very short completions per day.
 - **Anti-cleverness guard:** LLMs drift toward "interesting" answers. After generation, compare the result to the dictionary's frequency prior (5.4). If the top cluster holds less than 12% of the Flock, re-run the lateral 1 and 2 personas at a lower temperature until the head of the distribution looks human.
 
 ### 4.3 Calibration
@@ -105,8 +105,8 @@ We will have no real players at launch, so the distribution of answers comes fro
 `share = (w_ai · ai_count + w_h · human_count + α · prior) / (w_ai · N_ai + w_h · N_h + α)`
 
 - `w_ai` starts at 1. Once a prompt has more than 300 real answers, `w_h` rises so that humans dominate.
-- Until a prompt reaches 1,000 human answers, scores are **provisional**. Recompute at day close and notify the player when their tier changed ("Your 'ship in a bottle' turned black overnight").
-- Be honest in the UI. The About page says: "The flock is 1,000 simulated minds plus every real player."
+- Until a prompt reaches 2,000 human answers, scores are **provisional**. Recompute at day close and notify the player when their tier changed ("Your 'ship in a bottle' turned black overnight").
+- Be honest in the UI. The About page says: "The flock is 2,000 simulated minds plus every real player."
 
 ---
 
@@ -373,7 +373,7 @@ day_results(user_id, day_id, total_m, title, percentile, share_text)
 ## 11. MVP checklist
 
 - [ ] Dictionary v1 loaded (EN and ES), with lemmatising, synonyms and categories working
-- [ ] Persona library (1,000 per language) and a nightly Flock run with the anti-cleverness guard
+- [ ] Persona library (2,000 per language) and a nightly Flock run with the anti-cleverness guard
 - [ ] Human pilot calibration with ρ ≥ 0.7
 - [ ] Daily loop end to end, fully playable from the keyboard
 - [ ] Validation, clustering, long-tail prior and provisional scoring

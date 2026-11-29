@@ -28,7 +28,7 @@ export type Theme =
 export interface Cluster {
   /** Canonical answer as displayed, sentence case, no trailing period. Max 32 chars. */
   a: string;
-  /** How many of the 1,000 flock minds gave this answer. Integer >= 1. */
+  /** How many of the 2,000 flock minds gave this answer. Integer >= 1. */
   w: number;
   /** Other spellings, synonyms and phrasings that count as this answer. */
   alt?: string[];
@@ -56,7 +56,7 @@ export interface Prompt {
   level: 'warm' | 'medium' | 'hard' | 'lateral';
   /** Sentence case, ends with a period. Max 90 chars. */
   text: string;
-  /** Sorted by w descending. Weights sum to exactly 1000. */
+  /** Sorted by w descending. Weights sum to exactly 2000. */
   clusters: Cluster[];
   rejects?: Reject[];
   /** Extra valid answers nobody in the flock gave: display form, sentence case, 32 chars max. Scored as uncharted. */
@@ -194,7 +194,7 @@ export interface DuelCard { lang: Lang; puzzleNo: number; total: number; title: 
 export interface Engine {
   readonly EPOCH: string;        // '2026-07-10'
   readonly SEALS_PER_DAY: number; // 3
-  readonly FLOCK_SIZE: number;    // 1000
+  readonly FLOCK_SIZE: number;    // 2000
   today(lang: Lang, now?: Date): DayInfo;
   dayInfo(lang: Lang, puzzleNo: number, now?: Date): DayInfo;
   /** Puzzle numbers available in the archive, most recent first (excludes today). */
@@ -208,7 +208,7 @@ export interface Engine {
   /** Apply the player's call (or null) and produce the stored sheet. */
   seal(verdict: Verdict, call: Tone | null): SheetResult;
   titleFor(total: number): TitleId;
-  /** Simulated day totals of the 1,000 flock minds, ascending. Deterministic per day. */
+  /** Simulated day totals of the 2,000 flock minds, ascending. Deterministic per day. */
   flockTotals(day: DayContent, mode: Mode): number[];
   percentile(day: DayContent, mode: Mode, total: number): number;
   finish(info: DayInfo, day: DayContent, session: Session): DayResult;

@@ -34,7 +34,7 @@ export const STRINGS = {
     'seal.miss': 'The seal smudged.',
 
     'reveal.share': '{pct} of the flock said the same.',
-    'reveal.count': '{n} of 1,000',
+    'reveal.count': '{n} of 2,000',
     'reveal.only': 'Nobody else on the lake said this.',
     'reveal.uncharted': 'The flock never said it. Counted as grey, unconfirmed.',
     'reveal.trap': 'Too clever.',
@@ -56,9 +56,9 @@ export const STRINGS = {
 
     'ledger.title': 'The ledger',
     'ledger.gem': 'The black swan was',
-    'ledger.said': '{n} of 1,000 said it',
+    'ledger.said': '{n} of 2,000 said it',
 
-    'about.flock': 'The flock is 1,000 simulated minds. They answered every prompt before you did.',
+    'about.flock': 'The flock is 2,000 simulated minds. They answered every prompt before you did.',
 
     // tiers (names) and the five inks
     'tier.white': 'White', 'tier.pale': 'Pale', 'tier.grey': 'Grey', 'tier.dusk': 'Dusk',
@@ -143,7 +143,7 @@ export const STRINGS = {
     'seal.miss': 'El sello se corrió.',
 
     'reveal.share': 'El {pct} de la bandada dijo lo mismo.',
-    'reveal.count': '{n} de 1.000',
+    'reveal.count': '{n} de 2.000',
     'reveal.only': 'Nadie más en el lago dijo esto.',
     'reveal.uncharted': 'La bandada no lo dijo. Cuenta como gris, sin confirmar.',
     'reveal.trap': 'Demasiado listo.',
@@ -165,9 +165,9 @@ export const STRINGS = {
 
     'ledger.title': 'El registro',
     'ledger.gem': 'El cisne negro era',
-    'ledger.said': '{n} de 1.000 lo dijeron',
+    'ledger.said': '{n} de 2.000 lo dijeron',
 
-    'about.flock': 'La bandada son 1.000 mentes simuladas. Respondieron a cada pregunta antes que tú.',
+    'about.flock': 'La bandada son 2.000 mentes simuladas. Respondieron a cada pregunta antes que tú.',
 
     'tier.white': 'Blanco', 'tier.pale': 'Pálido', 'tier.grey': 'Gris', 'tier.dusk': 'Ocaso',
     'tier.black': 'Negro', 'tier.only': 'Único', 'tier.uncharted': 'Sin cartografiar', 'tier.off': 'Fuera del lago',

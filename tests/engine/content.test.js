@@ -21,7 +21,7 @@ for (const lang of /** @type {const} */ (['en', 'es'])) {
         for (const c of p.clusters) {
           for (const raw of [c.a, ...(c.alt || [])]) {
             const j = judge(p, raw, lang, 'black');
-            const got = j.kind === 'accept' ? j.verdict.canonical : `reject:${j.reason}`;
+            const got = j.kind === 'accept' ? (j.verdict.canonical ?? j.verdict.display) : `reject:${j.reason}`;
             if (got !== c.a) problems.push(`${p.id} "${raw}" -> ${got} (expected ${c.a})`);
           }
         }

@@ -10,7 +10,7 @@
 /** @typedef {import('../types').TopRow} TopRow */
 /** @typedef {import('../types').SheetResult} SheetResult */
 
-export const FLOCK_SIZE = 1000;
+export const FLOCK_SIZE = 2000;
 export const SEALS_PER_DAY = 3;
 export const UNCHARTED_METRES = 150;
 export const UNCHARTED_METRES_WHITE = 20;
@@ -32,7 +32,7 @@ export function tierFor(share) {
   return 'black';
 }
 
-/** Black-mode metres: round(100 log10(1/share)), capped at 400. @param {number} share */
+/** Black-mode metres: round(100 log10(1/share)), capped at 400 (1 of FLOCK_SIZE = 2,000 is exactly 400). @param {number} share */
 export function metresFor(share) {
   if (!(share > 0)) return 400;
   return Math.min(400, Math.round(100 * Math.log10(1 / share)));
@@ -63,13 +63,13 @@ export function scoreShare(share, topShare, mode) {
   return { tier, tone, level: TONE_LEVEL[tone], metres: metresFor(share) };
 }
 
-/** Flock size and clusters sorted by weight, cached per prompt. */
+/** Flock size and the voted clusters (w > 0) sorted by weight, cached per prompt. A w:0 cluster nobody said is left out. */
 const statsCache = new WeakMap();
 /** @param {Prompt} prompt @returns {{ size: number, sorted: Cluster[] }} */
 export function promptStats(prompt) {
   let s = statsCache.get(prompt);
   if (!s) {
-    const sorted = [...prompt.clusters].sort((a, b) => b.w - a.w);
+    const sorted = prompt.clusters.filter((c) => c.w > 0).sort((a, b) => b.w - a.w);
     const size = sorted.reduce((t, c) => t + c.w, 0) || FLOCK_SIZE;
     s = { size, sorted };
     statsCache.set(prompt, s);
@@ -94,6 +94,14 @@ export function topRows(prompt, mode) {
  * @returns {Verdict}
  */
 export function clusterVerdict(prompt, raw, c, matchKind, mode) {
+  if (!(c.w > 0)) {
+    // nobody in the flock said it: it still matches and keeps its note, but scores like a lexicon hit
+    const u = unlistedVerdict(prompt, raw, mode, 'uncharted', c.a);
+    u.matchKind = matchKind;
+    u.gem = !!c.gem;
+    if (c.note) u.note = c.note;
+    return u;
+  }
   const { size, sorted } = promptStats(prompt);
   const share = c.w / size;
   const s = scoreShare(share, sorted[0].w / size, mode);
